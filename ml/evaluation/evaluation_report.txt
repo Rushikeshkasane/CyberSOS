@@ -1,0 +1,22 @@
+SMS SPAM MODEL EVALUATION
+
+Accuracy: 97.77%
+
+              precision    recall  f1-score   support
+
+         Ham       0.99      0.99      0.99       904
+        Spam       0.90      0.92      0.91       128
+
+    accuracy                           0.98      1032
+   macro avg       0.94      0.95      0.95      1032
+weighted avg       0.98      0.98      0.98      1032
+
+Confusion Matrix:
+[[891  13]
+ [ 10 118]]
+
+Error Analysis:
+True Negatives: 891
+False Positives: 13
+False Negatives: 10
+True Positives: 118
