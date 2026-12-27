@@ -80,7 +80,9 @@ else:
         .str.strip()
         .map({
             "ham": 0,
-            "spam": 1
+            "spam": 1,
+            "0": 0,
+            "1": 1
         })
     )
 
@@ -97,6 +99,30 @@ df["label"] = df["label"].astype(int)
 if df["label"].nunique() != 2:
     raise ValueError(
         "Dataset must contain both ham (0) and spam (1) messages."
+    )
+
+# Remove normalized duplicate messages before splitting so copies cannot
+# appear in both the training and held-out sets. Exclude conflicting labels.
+df["_dedupe_key"] = (
+    df["message"]
+    .str.lower()
+    .str.replace(r"\s+", " ", regex=True)
+    .str.strip()
+)
+label_counts = df.groupby("_dedupe_key")["label"].nunique()
+conflicting_keys = label_counts[label_counts > 1].index
+before_deduplication = len(df)
+df = df[~df["_dedupe_key"].isin(conflicting_keys)]
+df = df.drop_duplicates(subset=["_dedupe_key"]).drop(columns=["_dedupe_key"])
+
+print(
+    "Duplicate/conflicting messages removed:",
+    before_deduplication - len(df)
+)
+
+if df["label"].nunique() != 2:
+    raise ValueError(
+        "After duplicate removal, the dataset must contain both ham and spam."
     )
 
 print("\nCleaned dataset shape:", df.shape)
@@ -129,6 +155,14 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 print("\nTraining samples:", len(X_train))
 print("Testing samples:", len(X_test))
+print(
+    "\nTraining class counts:",
+    y_train.value_counts().rename(index={0: "Ham", 1: "Spam"}).to_dict()
+)
+print(
+    "Held-out class counts:",
+    y_test.value_counts().rename(index={0: "Ham", 1: "Spam"}).to_dict()
+)
 
 
 # ==========================================
