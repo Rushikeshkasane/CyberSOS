@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie Review Sentiment</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">MOVIE REVIEW ANALYZER</p>
+    <h1>How did the movie make you feel?</h1>
+    <p class="intro">Enter a review and the trained model will predict its sentiment.</p>
+
+    <form id="review-form">
+      <label for="review-text">Your review</label>
+      <textarea id="review-text" name="text" rows="6"
+        placeholder="Write a few sentences about the movie..." required></textarea>
+      <button id="predict-button" type="submit">Predict sentiment</button>
+    </form>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <h2>Prediction</h2>
+      <p id="result-text"></p>
+    </section>
+  </main>
+</body>
+</html>
