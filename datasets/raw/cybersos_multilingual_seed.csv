@@ -1,0 +1,81 @@
+﻿text,label,language,category,source,scenario_id
+Your account will be blocked today. Send your OTP to this number.,scam,english,bank,synthetic,scenario_01
+Your account is active. Never share your OTP with anyone.,safe,english,bank,synthetic,scenario_01
+आज आपका खाता बंद हो जाएगा। इस नंबर पर OTP भेजें।,scam,hindi,bank,synthetic,scenario_01
+आपका खाता चालू है। किसी को OTP न बताएं।,safe,hindi,bank,synthetic,scenario_01
+आज तुमचे खाते बंद होईल. या नंबरवर OTP पाठवा.,scam,marathi,bank,synthetic,scenario_01
+तुमचे खाते सुरू आहे. कोणालाही OTP सांगू नका.,safe,marathi,bank,synthetic,scenario_01
+Aaj tumcha account block hoil. Ya number var OTP pathva.,scam,roman_marathi,bank,synthetic,scenario_01
+Tumcha account chalu aahe. Konalahi OTP sangu naka.,safe,roman_marathi,bank,synthetic,scenario_01
+Complete KYC by paying a fee to this personal account or your wallet will be frozen.,scam,english,kyc,synthetic,scenario_02
+Your KYC appointment is tomorrow at the branch. No payment is required.,safe,english,kyc,synthetic,scenario_02
+KYC के लिए इस निजी खाते में फीस भेजें वरना वॉलेट बंद होगा।,scam,hindi,kyc,synthetic,scenario_02
+आपकी KYC अपॉइंटमेंट कल है। कोई फीस नहीं है।,safe,hindi,kyc,synthetic,scenario_02
+"KYC साठी या वैयक्तिक खात्यावर पैसे पाठवा, नाहीतर वॉलेट बंद होईल.",scam,marathi,kyc,synthetic,scenario_02
+तुमची KYC भेट उद्या आहे. शुल्क नाही.,safe,marathi,kyc,synthetic,scenario_02
+KYC sathi ya personal account var paise pathva nahi tar wallet band hoil.,scam,roman_marathi,kyc,synthetic,scenario_02
+Tumchi KYC appointment udya aahe. Fee nahi.,safe,roman_marathi,kyc,synthetic,scenario_02
+You won a lottery. Pay a release fee to collect your prize.,scam,english,prize,synthetic,scenario_03
+The college prize ceremony is Friday. Winners can collect certificates at the office.,safe,english,prize,synthetic,scenario_03
+आपने लॉटरी जीती है। इनाम पाने के लिए पहले फीस भेजें।,scam,hindi,prize,synthetic,scenario_03
+कॉलेज में पुरस्कार समारोह शुक्रवार को है। प्रमाणपत्र कार्यालय से लें।,safe,hindi,prize,synthetic,scenario_03
+तुम्हाला लॉटरी लागली आहे. बक्षीस मिळवण्यासाठी आधी शुल्क भरा.,scam,marathi,prize,synthetic,scenario_03
+महाविद्यालयात शुक्रवारी बक्षीस समारंभ आहे. प्रमाणपत्र कार्यालयातून घ्या.,safe,marathi,prize,synthetic,scenario_03
+Tumhala lottery lagli aahe. Prize milvayla aadhi fee bhara.,scam,roman_marathi,prize,synthetic,scenario_03
+College madhe Shukravari bakshis samarambh aahe. Certificate office madhun ghya.,safe,roman_marathi,prize,synthetic,scenario_03
+Your parcel is held. Send a redelivery fee to my personal UPI ID.,scam,english,delivery,synthetic,scenario_04
+Your parcel is out for delivery. Track it in the shopping app.,safe,english,delivery,synthetic,scenario_04
+आपका पार्सल रुका है। दोबारा डिलीवरी के लिए मेरे निजी UPI पर पैसे भेजें।,scam,hindi,delivery,synthetic,scenario_04
+आपका पार्सल डिलीवरी पर है। ऐप में ट्रैक करें।,safe,hindi,delivery,synthetic,scenario_04
+तुमचे पार्सल अडले आहे. पुन्हा वितरणासाठी माझ्या वैयक्तिक UPI वर पैसे पाठवा.,scam,marathi,delivery,synthetic,scenario_04
+तुमचे पार्सल वितरणासाठी निघाले आहे. अॅपमध्ये तपासा.,safe,marathi,delivery,synthetic,scenario_04
+Tumcha parcel hold aahe. Delivery sathi majhya personal UPI var paise pathva.,scam,roman_marathi,delivery,synthetic,scenario_04
+Tumcha parcel delivery la nighala aahe. App madhe track kara.,safe,roman_marathi,delivery,synthetic,scenario_04
+Scan this QR and enter your UPI PIN to receive your refund.,scam,english,upi,synthetic,scenario_05
+Your refund is processing. You do not need to enter a UPI PIN to receive it.,safe,english,upi,synthetic,scenario_05
+रिफंड पाने के लिए यह QR स्कैन करके UPI PIN डालें।,scam,hindi,upi,synthetic,scenario_05
+आपका रिफंड प्रोसेस हो रहा है। इसे पाने के लिए UPI PIN की जरूरत नहीं है।,safe,hindi,upi,synthetic,scenario_05
+परतावा मिळवण्यासाठी हा QR स्कॅन करून UPI PIN टाका.,scam,marathi,upi,synthetic,scenario_05
+तुमचा परतावा प्रक्रियेत आहे. तो मिळवण्यासाठी UPI PIN लागत नाही.,safe,marathi,upi,synthetic,scenario_05
+Refund milvayla ha QR scan karun UPI PIN taka.,scam,roman_marathi,upi,synthetic,scenario_05
+Tumcha refund process hot aahe. To milvayla UPI PIN lagat nahi.,safe,roman_marathi,upi,synthetic,scenario_05
+Pay a registration deposit to secure your guaranteed job today.,scam,english,job,synthetic,scenario_06
+Your interview is scheduled for today. We do not charge candidates any fees.,safe,english,job,synthetic,scenario_06
+नौकरी पक्की करने के लिए आज रजिस्ट्रेशन जमा राशि भेजें।,scam,hindi,job,synthetic,scenario_06
+आज आपका इंटरव्यू है। हम उम्मीदवारों से फीस नहीं लेते।,safe,hindi,job,synthetic,scenario_06
+नोकरी निश्चित करण्यासाठी आज नोंदणी ठेव रक्कम पाठवा.,scam,marathi,job,synthetic,scenario_06
+आज तुमची मुलाखत आहे. आम्ही उमेदवारांकडून शुल्क घेत नाही.,safe,marathi,job,synthetic,scenario_06
+Nokri pakki karnyasathi aaj registration deposit pathva.,scam,roman_marathi,job,synthetic,scenario_06
+Aaj tumchi interview aahe. Aamhi candidates kadun fee ghet nahi.,safe,roman_marathi,job,synthetic,scenario_06
+I am your manager. Buy gift cards now and send me the codes privately.,scam,english,impersonation,synthetic,scenario_07
+The manager moved our meeting to 3 PM. Please check the calendar.,safe,english,impersonation,synthetic,scenario_07
+मैं आपका मैनेजर हूं। अभी गिफ्ट कार्ड खरीदकर कोड निजी तौर पर भेजें।,scam,hindi,impersonation,synthetic,scenario_07
+मैनेजर ने मीटिंग 3 बजे कर दी है। कैलेंडर देखें।,safe,hindi,impersonation,synthetic,scenario_07
+मी तुमचा मॅनेजर आहे. आत्ताच गिफ्ट कार्ड घेऊन कोड मला पाठवा.,scam,marathi,impersonation,synthetic,scenario_07
+मॅनेजरने बैठक तीन वाजता ठेवली आहे. कॅलेंडर तपासा.,safe,marathi,impersonation,synthetic,scenario_07
+Mi tumcha manager aahe. Ata gift cards gheun codes mala pathva.,scam,roman_marathi,impersonation,synthetic,scenario_07
+Manager ne meeting teen vajta thevli aahe. Calendar paha.,safe,roman_marathi,impersonation,synthetic,scenario_07
+I am tech support. Install this remote access app and tell me the access code to unlock your account.,scam,english,support,synthetic,scenario_08
+Support ticket received. We will reply through the official help portal.,safe,english,support,synthetic,scenario_08
+मैं सपोर्ट से हूं। खाता खोलने के लिए रिमोट ऐप इंस्टॉल करें और कोड बताएं।,scam,hindi,support,synthetic,scenario_08
+आपकी शिकायत मिली। हम आधिकारिक पोर्टल पर जवाब देंगे।,safe,hindi,support,synthetic,scenario_08
+मी सपोर्टमधून बोलतोय. खाते उघडण्यासाठी रिमोट अॅप टाका आणि कोड सांगा.,scam,marathi,support,synthetic,scenario_08
+तुमची तक्रार मिळाली. अधिकृत पोर्टलवर उत्तर देऊ.,safe,marathi,support,synthetic,scenario_08
+Mi support madhun boltoy. Account unlock sathi remote app taka ani code sanga.,scam,roman_marathi,support,synthetic,scenario_08
+Tumchi takrar milali. Official portal var uttar deu.,safe,roman_marathi,support,synthetic,scenario_08
+Your discount voucher is waiting. Send a small verification payment to unlock it.,scam,english,promotion,synthetic,scenario_09
+Weekend sale starts Saturday. Visit our store for discounts.,safe,english,promotion,synthetic,scenario_09
+आपका डिस्काउंट वाउचर तैयार है। इसे खोलने के लिए छोटा सत्यापन भुगतान भेजें।,scam,hindi,promotion,synthetic,scenario_09
+सप्ताहांत सेल शनिवार से है। छूट के लिए दुकान आएं।,safe,hindi,promotion,synthetic,scenario_09
+तुमचे सवलत कूपन तयार आहे. ते उघडण्यासाठी पडताळणीचे पैसे पाठवा.,scam,marathi,promotion,synthetic,scenario_09
+शनिवारपासून सवलत सुरू आहे. दुकानात या.,safe,marathi,promotion,synthetic,scenario_09
+Tumcha discount voucher tayar aahe. Unlock sathi verification payment pathva.,scam,roman_marathi,promotion,synthetic,scenario_09
+Shanivar pasun sale aahe. Savalatisathi dukanat ya.,safe,roman_marathi,promotion,synthetic,scenario_09
+This is your friend with a new number. I am stuck; transfer money now without calling me.,scam,english,personal,synthetic,scenario_10
+I changed my number. Call me when you are free so we can catch up.,safe,english,personal,synthetic,scenario_10
+"मैं आपका दोस्त हूं, नया नंबर है। मुश्किल में हूं, बिना कॉल किए अभी पैसे भेजो।",scam,hindi,personal,synthetic,scenario_10
+मेरा नंबर बदल गया है। समय मिले तो कॉल करना।,safe,hindi,personal,synthetic,scenario_10
+"मी तुमचा मित्र आहे, नवीन नंबर आहे. अडचणीत आहे, फोन न करता आत्ता पैसे पाठवा.",scam,marathi,personal,synthetic,scenario_10
+माझा नंबर बदलला आहे. वेळ मिळाला की फोन कर.,safe,marathi,personal,synthetic,scenario_10
+"Mi tumcha mitra aahe, navin number aahe. Adchanit aahe, call na karta paise pathva.",scam,roman_marathi,personal,synthetic,scenario_10
+Majha number badalla aahe. Vel milala ki call kar.,safe,roman_marathi,personal,synthetic,scenario_10

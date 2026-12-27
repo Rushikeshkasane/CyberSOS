@@ -1,0 +1,281 @@
+{
+  "input_path": "C:\\Users\\Rushikesh Kasane\\CyberSOS\\datasets\\evaluation\\independent_messages.csv",
+  "eligible_rows_evaluated_by_both_models": 4,
+  "target_mapping": {
+    "legitimate": [
+      "legitimate",
+      "safe"
+    ],
+    "scam": [
+      "scam",
+      "scam / fraud",
+      "scam/fraud"
+    ],
+    "spam_ham_conversion": false
+  },
+  "experimental_classifier": {
+    "artifact": "ml\\models\\three_class_multilingual_experimental_model.joblib",
+    "preprocessing_artifact": "ml\\models\\three_class_multilingual_experimental_vectorizer.joblib",
+    "preprocessing": "Loaded fitted TfidfVectorizer.transform(); lowercase=True, word ngrams (1, 2), max_features=50000, sublinear_tf=True.",
+    "decision": "Scam only when the existing 3-class predict result is class 2.",
+    "metrics": {
+      "overall": {
+        "rows": 4,
+        "accuracy": 0.75,
+        "scam_precision": 0.6666666666666666,
+        "scam_recall": 1.0,
+        "scam_f1": 0.8,
+        "false_positives": 1,
+        "false_negatives": 0,
+        "confusion_matrix_labels_0_1": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "by_language": {
+        "English": {
+          "rows": 2,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "confusion_matrix_labels_0_1": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "Hindi": {
+          "rows": 1,
+          "accuracy": 0.0,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "false_positives": 1,
+          "false_negatives": 0,
+          "confusion_matrix_labels_0_1": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "Marathi": {
+          "rows": 1,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "confusion_matrix_labels_0_1": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "multilingual_v2_candidate": {
+    "artifact": "ml\\models\\multilingual_v2\\candidate.joblib",
+    "preprocessing": "Loaded fitted candidate Pipeline; text-only TF-IDF and LogisticRegression.",
+    "decision_threshold": 0.93,
+    "threshold_source": "manifest.json; not retuned on independent test data",
+    "metrics": {
+      "overall": {
+        "rows": 4,
+        "accuracy": 0.5,
+        "scam_precision": 0.0,
+        "scam_recall": 0.0,
+        "scam_f1": 0.0,
+        "false_positives": 0,
+        "false_negatives": 2,
+        "confusion_matrix_labels_0_1": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "by_language": {
+        "English": {
+          "rows": 2,
+          "accuracy": 0.5,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "false_positives": 0,
+          "false_negatives": 1,
+          "confusion_matrix_labels_0_1": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "Hindi": {
+          "rows": 1,
+          "accuracy": 1.0,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "confusion_matrix_labels_0_1": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "Marathi": {
+          "rows": 1,
+          "accuracy": 0.0,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "false_positives": 0,
+          "false_negatives": 1,
+          "confusion_matrix_labels_0_1": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sample_counts": {
+    "input_path": "C:\\Users\\Rushikesh Kasane\\CyberSOS\\datasets\\evaluation\\independent_messages.csv",
+    "encoding": "UTF-8",
+    "rows_before_cleaning": 4,
+    "rows_eligible_for_both_models": 4,
+    "rows_excluded": 0,
+    "required_missing_or_empty_values": {
+      "text": 0,
+      "label": 0,
+      "language": 0
+    },
+    "missing_values_by_column": {
+      "text": 0,
+      "label": 0,
+      "language": 0,
+      "scenario_id": 0,
+      "source": 0
+    },
+    "duplicate_normalized_text_groups": 0,
+    "duplicate_rows_beyond_first": 0,
+    "conflicting_normalized_text_groups": 0,
+    "same_label_duplicate_rows_excluded": 0,
+    "unmapped_label_counts": {},
+    "raw_label_counts": {
+      "legitimate": 2,
+      "scam": 2
+    },
+    "eligible_label_counts": {
+      "legitimate": 2,
+      "scam": 2
+    },
+    "eligible_language_counts": {
+      "English": 2,
+      "Hindi": 1,
+      "Marathi": 1
+    },
+    "scenario_id_column_present": true,
+    "eligible_rows_missing_scenario_id": 0,
+    "eligible_scenario_id_count": 4,
+    "label_mapping": {
+      "legitimate": [
+        "legitimate",
+        "safe"
+      ],
+      "scam": [
+        "scam",
+        "scam / fraud",
+        "scam/fraud"
+      ],
+      "spam_ham_conversion": false
+    },
+    "eligible_source_counts": {
+      "format_check": 4
+    },
+    "eligible_data_type_counts": null,
+    "exact_text_overlap_with_model_data": {
+      "experimental_train": {
+        "source_rows": 69375,
+        "test_rows_with_exact_normalized_text_overlap": 0,
+        "unique_overlapping_texts": 0
+      },
+      "experimental_validation": {
+        "source_rows": 8192,
+        "test_rows_with_exact_normalized_text_overlap": 0,
+        "unique_overlapping_texts": 0
+      },
+      "candidate_base_training": {
+        "source_rows": 50520,
+        "test_rows_with_exact_normalized_text_overlap": 0,
+        "unique_overlapping_texts": 0
+      },
+      "candidate_grouped_validation": {
+        "source_rows": 4083,
+        "test_rows_with_exact_normalized_text_overlap": 0,
+        "unique_overlapping_texts": 0
+      },
+      "candidate_synthetic_seed_training": {
+        "source_rows": 80,
+        "test_rows_with_exact_normalized_text_overlap": 0,
+        "unique_overlapping_texts": 0
+      }
+    },
+    "provenance_limitations": [
+      "The input has no source and/or data_type metadata, so real-message provenance cannot be independently verified.",
+      "Overlap detection compares exact text after Unicode NFKC, case-folding, and whitespace normalization; it does not detect paraphrases."
+    ]
+  },
+  "read_only": {
+    "models_retrained": false,
+    "thresholds_tuned": false,
+    "model_artifacts_modified": false,
+    "flask_android_or_api_modified": false
+  }
+}

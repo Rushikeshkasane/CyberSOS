@@ -1,0 +1,164 @@
+{
+  "training_data": {
+    "base_train_rows": 50520,
+    "synthetic_base_train_rows": 2725,
+    "synthetic_seed_rows": 80,
+    "total_train_rows": 50600,
+    "validation_rows": 4083,
+    "train_label_counts": {
+      "0": 44617,
+      "1": 5983
+    },
+    "validation_label_counts": {
+      "0": 4055,
+      "1": 28
+    },
+    "train_group_count": 150,
+    "validation_group_count": 2,
+    "validation_source_counts": {
+      "Kaggle_Hindi_Merged": 4043,
+      "Benchmark_Ground_Truth": 40
+    },
+    "validation_synthetic_rows": 0,
+    "validation_rows_exclude_synthetic": true,
+    "synthetic_seed_used_for_training_only": true,
+    "general_spam_class_excluded_not_mapped_to_scam": true,
+    "text_only_model_input": true
+  },
+  "validation_metrics": {
+    "word_tfidf": {
+      "title": "Word TF-IDF",
+      "default_threshold": {
+        "threshold": 0.5,
+        "accuracy": 0.7462650012245897,
+        "scam_precision": 0.015384615384615385,
+        "scam_recall": 0.5714285714285714,
+        "scam_f1": 0.0299625468164794,
+        "confusion_matrix": [
+          [
+            3031,
+            1024
+          ],
+          [
+            12,
+            16
+          ]
+        ]
+      },
+      "selected_threshold": {
+        "threshold": 0.95,
+        "accuracy": 0.9894685280431056,
+        "scam_precision": 0.2857142857142857,
+        "scam_recall": 0.35714285714285715,
+        "scam_f1": 0.31746031746031744,
+        "confusion_matrix": [
+          [
+            4030,
+            25
+          ],
+          [
+            18,
+            10
+          ]
+        ]
+      }
+    },
+    "char_tfidf": {
+      "title": "Character TF-IDF",
+      "default_threshold": {
+        "threshold": 0.5,
+        "accuracy": 0.6948322312025471,
+        "scam_precision": 0.01971608832807571,
+        "scam_recall": 0.8928571428571429,
+        "scam_f1": 0.038580246913580245,
+        "confusion_matrix": [
+          [
+            2812,
+            1243
+          ],
+          [
+            3,
+            25
+          ]
+        ]
+      },
+      "selected_threshold": {
+        "threshold": 0.93,
+        "accuracy": 0.9936321332353661,
+        "scam_precision": 0.5555555555555556,
+        "scam_recall": 0.35714285714285715,
+        "scam_f1": 0.43478260869565216,
+        "confusion_matrix": [
+          [
+            4047,
+            8
+          ],
+          [
+            18,
+            10
+          ]
+        ]
+      }
+    },
+    "word_char_tfidf": {
+      "title": "Combined word + character TF-IDF",
+      "default_threshold": {
+        "threshold": 0.5,
+        "accuracy": 0.7406318883174137,
+        "scam_precision": 0.020465116279069766,
+        "scam_recall": 0.7857142857142857,
+        "scam_f1": 0.03989120580235721,
+        "confusion_matrix": [
+          [
+            3002,
+            1053
+          ],
+          [
+            6,
+            22
+          ]
+        ]
+      },
+      "selected_threshold": {
+        "threshold": 0.95,
+        "accuracy": 0.9936321332353661,
+        "scam_precision": 0.5555555555555556,
+        "scam_recall": 0.35714285714285715,
+        "scam_f1": 0.43478260869565216,
+        "confusion_matrix": [
+          [
+            4047,
+            8
+          ],
+          [
+            18,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  "selected_candidate": {
+    "version": "multilingual_v2",
+    "selected_variant": "char_tfidf",
+    "selected_title": "Character TF-IDF",
+    "scam_threshold": 0.93,
+    "classes": {
+      "0": "Legitimate",
+      "1": "Scam / Fraud"
+    },
+    "preprocessing": "TF-IDF fitted only on grouped training partition",
+    "input": "text only",
+    "metadata_excluded_from_features": [
+      "label",
+      "language",
+      "category",
+      "source",
+      "scenario_id",
+      "split_group"
+    ],
+    "threshold_tuned_on": "source/scenario-grouped validation split",
+    "test_used_for_model_selection": false,
+    "general_spam_mapped_to_scam": false
+  }
+}

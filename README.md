@@ -60,6 +60,72 @@ The saved artifact cannot be loaded in the current Windows environment because
 Application Control blocks a scikit-learn native DLL; resolving that policy
 failure is required before the trained model can serve predictions here.
 
+## Multilingual scam candidate (review only)
+
+The optional multilingual candidate workflow does not modify the current Flask
+models or API. From the repository root in PowerShell, using the existing ML
+environment:
+
+```powershell
+.\.venv-ml\Scripts\python.exe ml\prepare_multilingual_seed.py
+.\.venv-ml\Scripts\python.exe ml\train_multilingual_candidate.py
+.\.venv-ml\Scripts\python.exe ml\evaluate_multilingual_candidate.py
+```
+
+Preparation reads `datasets/raw/cybersos_multilingual_seed.csv` as UTF-8,
+normalizes language metadata without changing message scripts, and writes the
+prepared data, ambiguous-label review rows, and audit to
+`datasets/processed/multilingual_v2`. Only explicit `safe` and `scam` labels
+are accepted; `spam` and `ham` are not mapped. Synthetic provenance and
+scenario groups are retained. The candidate workflow trains on text only,
+compares word, character, and combined TF-IDF Logistic Regression pipelines,
+and selects a threshold and feature variant on a group-disjoint validation
+partition. General-spam class 1 is excluded rather than treated as scam.
+
+The candidate pipelines and selected artifact are saved under
+`ml/models/multilingual_v2`; the evaluation report, predictions, and
+misclassified examples are saved under `reports/multilingual_v2`. In this
+checkout, the legacy test split is diagnostic only: all six source-level group
+IDs also occur in development, three normalized test messages overlap
+development, and test `data_type` is `unspecified`. There is no verified,
+independent real-message test set available. Synthetic examples are never
+reported as real-world test performance.
+
+After review, `candidate.joblib` can be loaded as a complete text-input
+pipeline, but it is binary (Legitimate / Scam-Fraud), not a drop-in replacement
+for the current three-class endpoint, which also distinguishes General Spam.
+Do not switch the Flask route until that category behavior is explicitly
+decided and tested. Keep the existing model/vectorizer paths unchanged during
+review; rollback for a future gated integration is to restore the current
+three-class model and vectorizer paths in `backend/app.py`.
+
+### Read-only independent evaluation
+
+After placing `datasets/evaluation/independent_messages.csv`, run this from the
+repository root in PowerShell:
+
+```powershell
+.\.venv-ml\Scripts\python.exe ml\evaluate_independent_multilingual.py
+```
+
+The CSV requires `text`, `label`, and `language`; `scenario_id` is preserved
+when present. By default, only exact `safe`/`legitimate` and
+`scam`/`scam/fraud` labels are mapped. Other labels, including `spam` and
+`ham`, are excluded and reported, not converted. For different explicit labels
+or column names, use `--safe-label`, `--scam-label`, `--text-column`, and
+`--label-column` (for example, `--safe-label 0 --scam-label 2` only when those
+values have that documented meaning).
+
+This evaluator loads the existing fitted vectorizer and model, uses the
+experimental classifier's class-2 decision and the candidate threshold from
+`ml/models/multilingual_v2/manifest.json`, and never retrains or tunes on the
+test file. It writes the report, predictions, errors, and excluded rows to
+`reports/multilingual_v2/independent_evaluation`; it does not modify datasets
+or model artifacts. The current `.venv-ml` has the required pandas,
+scikit-learn, and joblib packages; Flask, pyarrow, and openpyxl are not
+required by this evaluator. If the test CSV is absent, it stops with an
+explicit file-not-found error.
+
 ## Run and verify the backend
 
 ```powershell
