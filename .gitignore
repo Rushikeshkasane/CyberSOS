@@ -1,13 +1,24 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 venv/
+.venv/
 .env
 
-# Datasets - do not upload
-datasets/raw/*
-datasets/processed/*
+# IDE
+.vscode/
+.idea/
 
-# Keep folder structure
+# Keep required datasets and model artifacts in Git
+# Exclude temporary files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Keep dataset folder structure
 !datasets/raw/.gitkeep
 !datasets/processed/.gitkeep
+
+# Temporary Excel files
+~$*
