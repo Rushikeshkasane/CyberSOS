@@ -1,0 +1,89 @@
+<resources>
+    <string name="app_name">CyberSOS</string>
+    <string name="brand_name">CyberSOS 360</string>
+
+    <!-- Message Analyzer Strings -->
+    <string name="title_message_analyzer">Message Analyzer</string>
+    <string name="heading_analyze_message">Analyze a message</string>
+    <string name="helper_analyze_message">Check suspicious SMS, emails, and chat messages for common scam warning signs.</string>
+    <string name="hint_input_message">Paste or type the message you want to check&#8230;</string>
+    <string name="btn_clear">Clear</string>
+    <string name="sample_label">Try a sample message:</string>
+    <string name="chip_bank_alert">Bank Alert</string>
+    <string name="chip_prize_message">Prize Message</string>
+    <string name="chip_normal_message">Normal Message</string>
+    <string name="btn_analyze_message">Analyze Message</string>
+    <string name="status_analyzing_button">Analyzing&#8230;</string>
+    <string name="error_empty_input">Please enter a message.</string>
+    <string name="error_message_too_long">Messages must be no longer than 5,000 characters.</string>
+    <string name="assessment_overline">MESSAGE SAFETY CHECK</string>
+    <string name="assessment_complete">ANALYSIS READY</string>
+    <string name="risk_level_label">Risk level</string>
+    <string name="risk_high_label">HIGH RISK</string>
+    <string name="risk_medium_label">MEDIUM RISK</string>
+    <string name="risk_low_label">LOW RISK</string>
+    <string name="why_flagged">Why this was flagged</string>
+    <string name="no_reasons_detected">No strong scam indicators were detected by this check.</string>
+    <string name="recommended_action_title">Recommended action</string>
+    <string name="message_analyzed_title">MESSAGE ANALYZED</string>
+    <string name="show_original_message">Show original message</string>
+    <string name="hide_original_message">Hide original message</string>
+    <string name="rule_based_note">A risk level is not a confirmed fraud verdict. A low-risk result does not guarantee a message is safe.</string>
+    <string name="analysis_status_format">Analysis status: %1$s</string>
+    <string name="analysis_source_format">Source: %1$s</string>
+    <string name="desc_shield_logo">Shield Logo</string>
+    <string name="desc_risk_shield">Risk level shield</string>
+    <string name="char_count_format">%1$d characters</string>
+    <string name="error_connection_failed">We could not reach the message analyzer. Check your connection and try again.</string>
+    <string name="error_invalid_response">The analyzer returned an unexpected result. Please try again later.</string>
+    <string name="error_request_failed">We couldn’t analyze this message right now. Please try again.</string>
+
+    <!-- Login & Registration Strings -->
+    <string name="title_welcome_back">Welcome Back</string>
+    <string name="subtitle_login">Sign in to access scam detection and security tools</string>
+    <string name="heading_create_account">Create Account</string>
+    <string name="subtitle_register">Set up your secure CyberSOS 360 profile</string>
+    <string name="step1_header">Step 1 of 2: Personal Details</string>
+    <string name="step2_header">Step 2 of 2: Account Security</string>
+
+    <string name="hint_full_name">Full Name</string>
+    <string name="hint_email">Email Address</string>
+    <string name="hint_mobile">Mobile Number (Optional)</string>
+    <string name="hint_language">Preferred Language (Optional)</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Confirm Password</string>
+
+    <string name="btn_login">Sign In</string>
+    <string name="btn_continue">Continue</string>
+    <string name="btn_create_account">Create Account</string>
+    <string name="btn_go_to_register">Create Account</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_demo_account">Continue as Demo User</string>
+    <string name="demo_account_description">Demo access is local and does not require an account. Message analysis still requires the configured backend.</string>
+    <string name="btn_bypass_to_analyzer">Explore Message Analyzer Dashboard</string>
+
+    <string name="link_forgot_password">Forgot password?</string>
+    <string name="link_create_account">Don\'t have an account? Create account</string>
+    <string name="link_already_have_account">Already have an account? Sign in</string>
+    <string name="terms_privacy_agreement">I agree to the Terms of Service and Privacy Policy</string>
+
+    <string name="msg_forgot_password_pending">Password recovery feature is not yet available.</string>
+    <string name="msg_policy_pending">Legal policy screens are pending implementation.</string>
+    <string name="msg_auth_api_pending">Authentication API is pending backend implementation.</string>
+
+    <!-- Password Strength Requirements -->
+    <string name="pwd_req_title">Password Requirements</string>
+    <string name="req_min_chars">At least 12 characters</string>
+    <string name="req_uppercase">At least one uppercase letter (A-Z)</string>
+    <string name="req_lowercase">At least one lowercase letter (a-z)</string>
+    <string name="req_number">At least one number (0–9)</string>
+    <string name="req_special">At least one special character (@, #, $, %, etc.)</string>
+
+    <!-- Error Messages -->
+    <string name="error_required_name">Please enter your full name</string>
+    <string name="error_invalid_email">Please enter a valid email address</string>
+    <string name="error_invalid_mobile">Please enter a valid 10-digit mobile number</string>
+    <string name="error_password_min_length">Password must be at least 12 characters</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_terms_required">You must accept the Terms of Service and Privacy Policy</string>
+</resources>

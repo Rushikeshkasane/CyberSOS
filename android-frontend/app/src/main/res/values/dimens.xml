@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="reason_line_spacing">3dp</dimen>
+    <dimen name="reason_bottom_spacing">8dp</dimen>
+</resources>
