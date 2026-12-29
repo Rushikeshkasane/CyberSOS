@@ -1,0 +1,558 @@
+{
+  "active_flask_model_configuration_changed": false,
+  "advanced_v2_manual_regression_metrics": {
+    "accuracy": 0.9333333333333333,
+    "by_script": {
+      "devanagari": {
+        "accuracy": 1.0,
+        "confusion_matrix_ham_spam": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ],
+        "false_negatives": 0,
+        "false_positives": 0,
+        "sample_count": 11,
+        "spam_f1": 1.0,
+        "spam_precision": 1.0,
+        "spam_recall": 1.0
+      },
+      "mixed": {
+        "accuracy": 0.8666666666666667,
+        "confusion_matrix_ham_spam": [
+          [
+            6,
+            2
+          ],
+          [
+            0,
+            7
+          ]
+        ],
+        "false_negatives": 0,
+        "false_positives": 2,
+        "sample_count": 15,
+        "spam_f1": 0.875,
+        "spam_precision": 0.7777777777777778,
+        "spam_recall": 1.0
+      },
+      "roman": {
+        "accuracy": 1.0,
+        "confusion_matrix_ham_spam": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "false_negatives": 0,
+        "false_positives": 0,
+        "sample_count": 4,
+        "spam_f1": 1.0,
+        "spam_precision": 1.0,
+        "spam_recall": 1.0
+      }
+    },
+    "confusion_matrix_ham_spam": [
+      [
+        10,
+        2
+      ],
+      [
+        0,
+        18
+      ]
+    ],
+    "false_negatives": 0,
+    "false_positives": 2,
+    "sample_count": 30,
+    "spam_f1": 0.9473684210526315,
+    "spam_precision": 0.9,
+    "spam_recall": 1.0
+  },
+  "advanced_v2_same_test_metrics": {
+    "accuracy": 0.8611111111111112,
+    "by_script": {
+      "devanagari": {
+        "accuracy": 0.8333333333333334,
+        "confusion_matrix_ham_spam": [
+          [
+            54,
+            0
+          ],
+          [
+            18,
+            36
+          ]
+        ],
+        "false_negatives": 18,
+        "false_positives": 0,
+        "sample_count": 108,
+        "spam_f1": 0.8,
+        "spam_precision": 1.0,
+        "spam_recall": 0.6666666666666666
+      },
+      "mixed": {
+        "accuracy": 0.9166666666666666,
+        "confusion_matrix_ham_spam": [
+          [
+            46,
+            8
+          ],
+          [
+            1,
+            53
+          ]
+        ],
+        "false_negatives": 1,
+        "false_positives": 8,
+        "sample_count": 108,
+        "spam_f1": 0.9217391304347826,
+        "spam_precision": 0.8688524590163934,
+        "spam_recall": 0.9814814814814815
+      },
+      "roman": {
+        "accuracy": 0.8333333333333334,
+        "confusion_matrix_ham_spam": [
+          [
+            38,
+            16
+          ],
+          [
+            2,
+            52
+          ]
+        ],
+        "false_negatives": 2,
+        "false_positives": 16,
+        "sample_count": 108,
+        "spam_f1": 0.8524590163934426,
+        "spam_precision": 0.7647058823529411,
+        "spam_recall": 0.9629629629629629
+      }
+    },
+    "confusion_matrix_ham_spam": [
+      [
+        138,
+        24
+      ],
+      [
+        21,
+        141
+      ]
+    ],
+    "false_negatives": 21,
+    "false_positives": 24,
+    "sample_count": 324,
+    "spam_f1": 0.8623853211009175,
+    "spam_precision": 0.8545454545454545,
+    "spam_recall": 0.8703703703703703
+  },
+  "advanced_v2_test_comparable": true,
+  "algorithm": "LinearSVC",
+  "best_parameters": {
+    "classifier__C": 10.0,
+    "classifier__class_weight": null,
+    "features__char__min_df": 1,
+    "features__char__ngram_range": [
+      3,
+      6
+    ],
+    "features__char__sublinear_tf": true,
+    "features__word__min_df": 1,
+    "features__word__ngram_range": [
+      1,
+      2
+    ],
+    "features__word__sublinear_tf": true
+  },
+  "class_counts": {
+    "ham": 972,
+    "spam": 972
+  },
+  "cross_validation": {
+    "folds": 5,
+    "method": "StratifiedGroupKFold",
+    "metrics": {
+      "accuracy": 0.9314814814814815,
+      "spam_f1": 0.925405064963637,
+      "spam_precision": 0.8937369889573145,
+      "spam_recall": 0.9716049382716049
+    },
+    "random_search_iterations": 32,
+    "selection_metric": "spam F1"
+  },
+  "data_quality_audit": {
+    "class_counts": {
+      "ham": 972,
+      "spam": 972
+    },
+    "exact_duplicate_rows": 0,
+    "group_overlap_across_splits": false,
+    "near_duplicate_rows_at_similarity_0_86": 0,
+    "near_overlap_with_v2_data": {
+      "v3_test_near_v2_holdout": 0,
+      "v3_test_near_v2_training": 0
+    },
+    "regression_exact_overlap": 0,
+    "regression_near_duplicate_overlap": 0,
+    "row_count": 1944,
+    "script_counts_by_split": {
+      "test": {
+        "devanagari": 108,
+        "mixed": 108,
+        "roman": 108
+      },
+      "train": {
+        "devanagari": 432,
+        "mixed": 432,
+        "roman": 432
+      },
+      "validation": {
+        "devanagari": 108,
+        "mixed": 108,
+        "roman": 108
+      }
+    },
+    "split_counts": {
+      "test": {
+        "groups": 4,
+        "labels": {
+          "ham": 162,
+          "spam": 162
+        },
+        "rows": 324
+      },
+      "train": {
+        "groups": 16,
+        "labels": {
+          "ham": 648,
+          "spam": 648
+        },
+        "rows": 1296
+      },
+      "validation": {
+        "groups": 4,
+        "labels": {
+          "ham": 162,
+          "spam": 162
+        },
+        "rows": 324
+      }
+    }
+  },
+  "dataset_path": "ml_practice\\data\\marathi_sms_advanced_v3.csv",
+  "dataset_rows": 1944,
+  "features": {
+    "character_tfidf": {
+      "analyzer": "char",
+      "min_df": 1,
+      "ngram_range": [
+        3,
+        6
+      ],
+      "sublinear_tf": true
+    },
+    "linear_svc_threshold": 0.0,
+    "model_input": "SMS text only",
+    "threshold_note": "The default LinearSVC decision boundary is retained so pipeline.predict() matches evaluation predictions.",
+    "unicode_normalization": "NFC",
+    "word_tfidf": {
+      "analyzer": "word",
+      "min_df": 1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "sublinear_tf": true
+    }
+  },
+  "group_split": "Category families split before message variants were generated; all script variants of a category remain in one partition.",
+  "historical_advanced_v2_holdout_accuracy": 0.97,
+  "historical_v2_holdout_comparability": "Not directly comparable: the earlier 97% result used a different synthetic holdout, which had already been inspected.",
+  "label_meanings": {
+    "ham": "dataset-labeled ham; not guaranteed safe",
+    "spam": "dataset-labeled spam; not confirmed fraud"
+  },
+  "limitations": [
+    "All v3 rows are synthetic; labels are spam/ham, not verified fraud.",
+    "The synthetic test shares the synthetic-data design process and cannot establish real-world accuracy.",
+    "The category-level synthetic test partition was previously viewed for an earlier v3 candidate, so it is not a fully blind final test.",
+    "The 30-message regression file is a small manually authored diagnostic set.",
+    "The classifier is sensitive to script, spelling, and distribution shifts.",
+    "A 97% historical v2 score on a different synthetic holdout is not directly comparable to v3 test metrics."
+  ],
+  "manual_regression_metrics": {
+    "accuracy": 0.9333333333333333,
+    "by_script": {
+      "devanagari": {
+        "accuracy": 1.0,
+        "confusion_matrix_ham_spam": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ],
+        "false_negatives": 0,
+        "false_positives": 0,
+        "sample_count": 11,
+        "spam_f1": 1.0,
+        "spam_precision": 1.0,
+        "spam_recall": 1.0
+      },
+      "mixed": {
+        "accuracy": 1.0,
+        "confusion_matrix_ham_spam": [
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ],
+        "false_negatives": 0,
+        "false_positives": 0,
+        "sample_count": 15,
+        "spam_f1": 1.0,
+        "spam_precision": 1.0,
+        "spam_recall": 1.0
+      },
+      "roman": {
+        "accuracy": 0.5,
+        "confusion_matrix_ham_spam": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "false_negatives": 2,
+        "false_positives": 0,
+        "sample_count": 4,
+        "spam_f1": 0.6666666666666666,
+        "spam_precision": 1.0,
+        "spam_recall": 0.5
+      }
+    },
+    "confusion_matrix_ham_spam": [
+      [
+        12,
+        0
+      ],
+      [
+        2,
+        16
+      ]
+    ],
+    "false_negatives": 2,
+    "false_positives": 0,
+    "sample_count": 30,
+    "spam_f1": 0.9411764705882353,
+    "spam_precision": 1.0,
+    "spam_recall": 0.8888888888888888
+  },
+  "model_artifact": "ml_practice\\saved_models\\sms_advanced_pipeline_v3.joblib",
+  "model_name": "CyberSOS Marathi experimental spam/ham LinearSVC",
+  "model_version": "advanced_v3",
+  "random_seed": 20261230,
+  "regression_rows": 30,
+  "regression_set_used_for_training_or_selection": false,
+  "synthetic_data_disclosure": "The entire v3 dataset and the final synthetic test are generated from hand-authored category/script phrase families. This does not measure real-world performance.",
+  "synthetic_test_blindness": "This category-level test partition was previously evaluated for an earlier v3 candidate. Current metrics are diagnostic, not a fully untouched final estimate.",
+  "synthetic_test_metrics": {
+    "accuracy": 0.8672839506172839,
+    "by_category": {
+      "fake_customer_care_malicious_link": {
+        "accuracy": 0.9753086419753086,
+        "confusion_matrix_ham_spam": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            79
+          ]
+        ],
+        "false_negatives": 2,
+        "false_positives": 0,
+        "sample_count": 81,
+        "spam_f1": 0.9875,
+        "spam_precision": 1.0,
+        "spam_recall": 0.9753086419753086
+      },
+      "genuine_delivery_notification": {
+        "accuracy": 0.8148148148148148,
+        "confusion_matrix_ham_spam": [
+          [
+            66,
+            15
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "false_negatives": 0,
+        "false_positives": 15,
+        "sample_count": 81,
+        "spam_f1": 0.0,
+        "spam_precision": 0.0,
+        "spam_recall": 0.0
+      },
+      "genuine_payment_confirmation": {
+        "accuracy": 0.7901234567901234,
+        "confusion_matrix_ham_spam": [
+          [
+            64,
+            17
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "false_negatives": 0,
+        "false_positives": 17,
+        "sample_count": 81,
+        "spam_f1": 0.0,
+        "spam_precision": 0.0,
+        "spam_recall": 0.0
+      },
+      "lottery_prize_reward": {
+        "accuracy": 0.8888888888888888,
+        "confusion_matrix_ham_spam": [
+          [
+            0,
+            0
+          ],
+          [
+            9,
+            72
+          ]
+        ],
+        "false_negatives": 9,
+        "false_positives": 0,
+        "sample_count": 81,
+        "spam_f1": 0.9411764705882353,
+        "spam_precision": 1.0,
+        "spam_recall": 0.8888888888888888
+      }
+    },
+    "by_script": {
+      "devanagari": {
+        "accuracy": 0.8796296296296297,
+        "confusion_matrix_ham_spam": [
+          [
+            44,
+            10
+          ],
+          [
+            3,
+            51
+          ]
+        ],
+        "false_negatives": 3,
+        "false_positives": 10,
+        "sample_count": 108,
+        "spam_f1": 0.8869565217391304,
+        "spam_precision": 0.8360655737704918,
+        "spam_recall": 0.9444444444444444
+      },
+      "mixed": {
+        "accuracy": 0.8981481481481481,
+        "confusion_matrix_ham_spam": [
+          [
+            44,
+            10
+          ],
+          [
+            1,
+            53
+          ]
+        ],
+        "false_negatives": 1,
+        "false_positives": 10,
+        "sample_count": 108,
+        "spam_f1": 0.905982905982906,
+        "spam_precision": 0.8412698412698413,
+        "spam_recall": 0.9814814814814815
+      },
+      "roman": {
+        "accuracy": 0.8240740740740741,
+        "confusion_matrix_ham_spam": [
+          [
+            42,
+            12
+          ],
+          [
+            7,
+            47
+          ]
+        ],
+        "false_negatives": 7,
+        "false_positives": 12,
+        "sample_count": 108,
+        "spam_f1": 0.831858407079646,
+        "spam_precision": 0.7966101694915254,
+        "spam_recall": 0.8703703703703703
+      }
+    },
+    "confusion_matrix_ham_spam": [
+      [
+        130,
+        32
+      ],
+      [
+        11,
+        151
+      ]
+    ],
+    "false_negatives": 11,
+    "false_positives": 32,
+    "sample_count": 324,
+    "spam_f1": 0.8753623188405797,
+    "spam_precision": 0.825136612021858,
+    "spam_recall": 0.9320987654320988
+  },
+  "synthetic_test_rows": 324,
+  "training_date_utc": "2026-12-29T15:34:14.065842+00:00",
+  "training_rows": 1296,
+  "validation_metrics": {
+    "accuracy": 0.9598765432098766,
+    "confusion_matrix_ham_spam": [
+      [
+        160,
+        2
+      ],
+      [
+        11,
+        151
+      ]
+    ],
+    "false_negatives": 11,
+    "false_positives": 2,
+    "sample_count": 324,
+    "spam_f1": 0.9587301587301588,
+    "spam_precision": 0.9869281045751634,
+    "spam_recall": 0.9320987654320988
+  },
+  "validation_rows": 324
+}

@@ -1,0 +1,1108 @@
+﻿id,text,label,category,script,template_id,split
+1,₹999 गुंतवा आणि ७ दिवसांत दुप्पट मिळवा! १००% खात्रीशीर. <URL>,spam,investment_betting,devanagari,26,validation
+2,हवामान अंदाज: सांगली परिसरात सोमवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+3,"शेतकरी बांधवांसाठी ०% व्याजाने ₹10,00,000 कर्ज. फाईल चार्ज ₹5,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+4,"कॉलेजची फी ₹2,350 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.",ham,school_work,devanagari,60,test
+5,"पूजा, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹999 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+6,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 325772 द्या.,ham,otp,devanagari,44,train
+7,"ICICI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+8,डॉ. कुलकर्णी यांची अपॉइंटमेंट उद्या ११ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+9,सोसायटीची बैठक उद्या ५ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+10,"शेतकरी बांधवांसाठी ०% व्याजाने ₹25,00,000 कर्ज. फाईल चार्ज ₹50,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+11,तुमचा OTP 835392 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+12,"स्नेहा, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹25,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+13,"CIBIL खराब आहे? काळजी नको! ₹5,000 भरा आणि ₹25,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+14,"तुमच्या PNB खात्यातून ₹12,000 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+15,पालकांसाठी सूचना: रविवारी सकाळी १० वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+16,HDFC: तुमच्या खात्यात ₹999 जमा झाले आहेत.,ham,bank_alert,devanagari,47,test
+17,पालकांसाठी सूचना: आज रात्री ९:३० वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+18,"CIBIL खराब आहे? काळजी नको! ₹499 भरा आणि ₹2,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+19,"महावितरण: तुमचे या महिन्याचे वीज बिल ₹1,500 आहे. अधिकृत ॲपवरून भरता येईल.",ham,service,devanagari,52,train
+20,पालकांसाठी सूचना: शुक्रवारी सकाळी १० वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+21,तुमचे ₹999 वीज बिल थकीत दाखवत आहे. कनेक्शन वाचवण्यासाठी हे ॲप डाउनलोड करा <URL>,spam,electricity_scam,devanagari,18,train
+22,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त आज. भेट द्या: नाशिक शोरूम",spam,promotion,devanagari,31,train
+23,"ATM मधून ₹2,350 काढले गेले. शिल्लक तपासण्यासाठी PNB ॲप वापरा.",ham,bank_alert,devanagari,49,train
+24,हवामान अंदाज: बारामती परिसरात उद्या पावसाची शक्यता.,ham,community,devanagari,64,train
+25,सोसायटीची बैठक परवा सकाळी १० वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+26,"आई, मी ५ वाजता घरी पोहोचेन. जेवायला थांबू नकोस.",ham,personal,devanagari,37,validation
+27,"अरे प्रिया, शुक्रवारी दुपारी २ वाजता भेटूया का?",ham,personal,devanagari,36,train
+28,"प्रिया, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+29,Tumcha OTP 944962 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+30,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 629903 द्या.,ham,otp,devanagari,44,train
+31,"अरे पूजा, सोमवारी ५ वाजता भेटूया का?",ham,personal,devanagari,36,train
+32,"CIBIL खराब आहे? काळजी नको! ₹5,000 भरा आणि ₹1,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+33,"अरे वैशाली, रविवारी ११ वाजता भेटूया का?",ham,personal,devanagari,36,train
+34,"Abhinandan! Tumhi ₹5,00,000 che bakshis jinkle aahe. Aajach <PHONE> var call kara",spam,lottery,roman,5,validation
+35,"अश्विनी, रविवारीची मीटिंग ५ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+36,"सागर, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹12,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+37,लॉगिनसाठी पडताळणी कोड: 377370. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+38,"रमी खेळा आणि ₹2,00,000 जिंका! साइनअप बोनस ₹999 <URL>",spam,investment_betting,devanagari,28,train
+39,"CIBIL खराब आहे? काळजी नको! ₹25,000 भरा आणि ₹1,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+40,तुमचे HDFC डेबिट कार्ड ब्लॉक झाले आहे. सुरू करण्यासाठी OTP <PHONE> वर सांगा,spam,kyc_phishing,devanagari,12,train
+41,"पूजा, तुमचे ₹5,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+42,"अरे गणेश, शुक्रवारी ५ वाजता भेटूया का?",ham,personal,devanagari,36,train
+43,तुमचा गॅस सिलिंडर बुक झाला आहे. शुक्रवारी घरी पोहोचेल.,ham,service,devanagari,54,train
+44,"अरे अमित, शुक्रवारी सकाळी १० वाजता भेटूया का?",ham,personal,devanagari,36,train
+45,तुमचा OTP 391369 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+46,"Instant loan ₹1,00,000 paryant, kagadpatra nako. Aatach apply kara <URL>",spam,loan,roman,10,validation
+47,नाशिक येथे सोमवारी मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+48,"पूजा जी, तुम्ही कार जिंकली आहे! फक्त ₹999 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+49,"अमित, तुमचे ₹25,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+50,"CIBIL खराब आहे? काळजी नको! ₹1,500 भरा आणि ₹10,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+51,तुमचा गॅस सिलिंडर बुक झाला आहे. आज घरी पोहोचेल.,ham,service,devanagari,54,train
+52,456778 हा तुमच्या AXIS व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+53,"अमित, तुमचे ₹2,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+54,207175 हा तुमच्या BOI व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+55,"शेतकरी बांधवांसाठी ०% व्याजाने ₹10,00,000 कर्ज. फाईल चार्ज ₹499 पाठवा <PHONE>",spam,loan,devanagari,9,train
+56,"AXIS: तुमच्या खात्यात ₹1,500 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+57,"तुमचा मोबाईल नंबर लकी ड्रॉमध्ये निवडला गेला आहे! ₹10,00,000 मिळवण्यासाठी येथे क्लिक करा <URL>",spam,lottery,devanagari,2,train
+58,"रमी खेळा आणि ₹25,00,000 जिंका! साइनअप बोनस ₹999 <URL>",spam,investment_betting,devanagari,28,train
+59,"तुमच्या ICICI खात्यातून ₹5,000 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+60,"Abhinandan! Tumhi ₹1,00,000 che bakshis jinkle aahe. Aajach <PHONE> var call kara",spam,lottery,roman,5,validation
+61,"अरे प्रिया, रविवारी दुपारी २ वाजता भेटूया का?",ham,personal,devanagari,36,train
+62,"लाईट कनेक्शन संध्याकाळी ६ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹1,500 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+63,"प्रिया, तुमचे ₹2,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+64,"तुमच्या SBI क्रेडिट कार्डचे ₹50,000 चे बिल उद्या देय आहे.",ham,bank_alert,devanagari,48,validation
+65,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त रविवारी. भेट द्या: पुणे शोरूम",spam,promotion,devanagari,31,train
+66,"रमी खेळा आणि ₹1,00,000 जिंका! साइनअप बोनस ₹5,000 <URL>",spam,investment_betting,devanagari,28,train
+67,ICICI: तुमच्या खात्यात ₹999 जमा झाले आहेत.,ham,bank_alert,devanagari,47,test
+68,"अमित, रिपोर्ट रविवारीपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+69,Tumcha OTP 198246 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+70,"फक्त व्हिडिओ लाईक करा आणि पैसे मिळवा. दररोज ₹1,500 पर्यंत कमाई. जॉईन करा <URL>",spam,job_scam,devanagari,23,validation
+71,"CIBIL खराब आहे? काळजी नको! ₹50,000 भरा आणि ₹25,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+72,"पूजा, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹12,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+73,"पूजा, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+74,"शेतकरी बांधवांसाठी ०% व्याजाने ₹2,00,000 कर्ज. फाईल चार्ज ₹25,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+75,"अश्विनी, आजची मीटिंग सकाळी १० वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+76,"तुमच्या ICICI खात्यातून ₹12,000 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+77,"स्नेहा, उद्याची मीटिंग ५ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+78,"अरे गणेश, रविवारी रात्री ९:३० वाजता भेटूया का?",ham,personal,devanagari,36,train
+79,तुमच्या ICICI खात्यातून ₹499 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.,ham,bank_alert,devanagari,46,train
+80,"प्रिया, रिपोर्ट उद्यापर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+81,"पूजा जी, तुम्ही कार जिंकली आहे! फक्त ₹50,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+82,"Kay re पूजा, उद्या yenar ahes na? Call kar",ham,personal,devanagari,40,train
+83,"पूजा, तुमचे ₹1,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+84,"ATM मधून ₹25,000 काढले गेले. शिल्लक तपासण्यासाठी SBI ॲप वापरा.",ham,bank_alert,devanagari,49,train
+85,"HDFC: तुमचा ₹12,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+86,"शेतकरी बांधवांसाठी ०% व्याजाने ₹5,00,000 कर्ज. फाईल चार्ज ₹5,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+87,डॉ. कुलकर्णी यांची अपॉइंटमेंट आज ५ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+88,"सागर, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹499 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+89,महावितरण: तुमचे या महिन्याचे वीज बिल ₹999 आहे. अधिकृत ॲपवरून भरता येईल.,ham,service,devanagari,52,train
+90,"अरे पूजा, आज संध्याकाळी ६ वाजता भेटूया का?",ham,personal,devanagari,36,train
+91,"फलटण मध्ये स्वप्नातील प्लॉट फक्त ₹5,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+92,850800 हा तुमच्या ICICI व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+93,Tumcha OTP 850800 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+94,"IPL var paise lava ani ₹25,00,000 jinka. Aajach join kara <URL>",spam,investment_betting,roman,30,train
+95,"ATM मधून ₹25,000 काढले गेले. शिल्लक तपासण्यासाठी HDFC ॲप वापरा.",ham,bank_alert,devanagari,49,train
+96,"लाईट कनेक्शन संध्याकाळी ६ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹2,350 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+97,कोल्हापूर बाजार समिती: शुक्रवारी कांदा लिलाव दुपारी २ वाजता सुरू होईल.,ham,community,devanagari,61,train
+98,"गणेश, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹25,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+99,"लाईट कनेक्शन ५ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹50,000 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+100,"वैशाली, उद्याची मीटिंग सकाळी १० वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+101,"प्रिय ग्राहक, तुमचे SBI खाते आज बंद होईल. KYC अपडेट करण्यासाठी <URL> वर क्लिक करा",spam,kyc_phishing,devanagari,11,validation
+102,"कोल्हापूर मध्ये स्वप्नातील प्लॉट फक्त ₹2,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+103,"रमी खेळा आणि ₹1,00,000 जिंका! साइनअप बोनस ₹2,350 <URL>",spam,investment_betting,devanagari,28,train
+104,सोसायटीची बैठक शुक्रवारी ५ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+105,Tumcha OTP 717889 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+106,"तुमच्या AXIS खात्यातून ₹1,500 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+107,"ATM मधून ₹50,000 काढले गेले. शिल्लक तपासण्यासाठी AXIS ॲप वापरा.",ham,bank_alert,devanagari,49,train
+108,"लाईट कनेक्शन ५ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹1,500 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+109,"गणेश जी, तुम्ही कार जिंकली आहे! फक्त ₹25,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+110,सोसायटीची बैठक सोमवारी सकाळी १० वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+111,Tumcha OTP 688508 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+112,308496 हा तुमच्या ICICI व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+113,पालकांसाठी सूचना: उद्या दुपारी २ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+114,"गणेश जी, तुम्ही कार जिंकली आहे! फक्त ₹999 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+115,फलटण बाजार समिती: आज कांदा लिलाव ५ वाजता सुरू होईल.,ham,community,devanagari,61,train
+116,"फक्त व्हिडिओ लाईक करा आणि पैसे मिळवा. दररोज ₹25,000 पर्यंत कमाई. जॉईन करा <URL>",spam,job_scam,devanagari,23,validation
+117,तुमचा OTP 334053 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+118,850800 हा तुमच्या BOI व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+119,तुमचा गॅस सिलिंडर बुक झाला आहे. परवा घरी पोहोचेल.,ham,service,devanagari,54,train
+120,"तुमचे ₹25,000 वीज बिल थकीत दाखवत आहे. कनेक्शन वाचवण्यासाठी हे ॲप डाउनलोड करा <URL>",spam,electricity_scam,devanagari,18,train
+121,"लाईट कनेक्शन ५ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹2,350 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+122,"तुमच्या ICICI खात्यातून ₹2,350 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+123,"तुमच्या ICICI खात्यातून ₹25,000 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+124,"CIBIL खराब आहे? काळजी नको! ₹50,000 भरा आणि ₹2,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+125,"शेतकरी बांधवांसाठी ०% व्याजाने ₹1,00,000 कर्ज. फाईल चार्ज ₹999 पाठवा <PHONE>",spam,loan,devanagari,9,train
+126,सोसायटीची बैठक आज ११ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+127,तुमचा OTP 267414 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+128,"शेअर मार्केट टिप्स मोफत! रोज ₹25,000 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>",spam,investment_betting,devanagari,27,test
+129,"तुमच्या ICICI खात्यातून ₹50,000 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+130,"बारामती येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹50,000. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+131,"Kay re वैशाली, शुक्रवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+132,"Ghari basun part time kaam, roj ₹25,000 kamai. Message kara <PHONE>",spam,job_scam,roman,25,train
+133,"तुमचा मोबाईल नंबर लकी ड्रॉमध्ये निवडला गेला आहे! ₹25,00,000 मिळवण्यासाठी येथे क्लिक करा <URL>",spam,lottery,devanagari,2,train
+134,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त शुक्रवारी. भेट द्या: सोलापूर शोरूम",spam,promotion,devanagari,31,train
+135,तुमचा गॅस सिलिंडर बुक झाला आहे. रविवारी घरी पोहोचेल.,ham,service,devanagari,54,train
+136,"वैशाली, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+137,"ATM मधून ₹50,000 काढले गेले. शिल्लक तपासण्यासाठी PNB ॲप वापरा.",ham,bank_alert,devanagari,49,train
+138,हवामान अंदाज: कोल्हापूर परिसरात सोमवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+139,"अरे अश्विनी, आज ५ वाजता भेटूया का?",ham,personal,devanagari,36,train
+140,SBI: तुमचा ₹499 चा EMI यशस्वीरित्या भरला गेला.,ham,bank_alert,devanagari,50,train
+141,सांगली बाजार समिती: उद्या कांदा लिलाव सकाळी १० वाजता सुरू होईल.,ham,community,devanagari,61,train
+142,"तुमच्या BOI क्रेडिट कार्डचे ₹25,000 चे बिल सोमवारी देय आहे.",ham,bank_alert,devanagari,48,validation
+143,"क्रिप्टोमध्ये पैसे लावा, महिन्यात लखपती व्हा. माहितीसाठी <PHONE>",spam,investment_betting,devanagari,29,train
+144,बारामती बाजार समिती: परवा कांदा लिलाव सकाळी १० वाजता सुरू होईल.,ham,community,devanagari,61,train
+145,ATM मधून ₹499 काढले गेले. शिल्लक तपासण्यासाठी PNB ॲप वापरा.,ham,bank_alert,devanagari,49,train
+146,"अरे वैशाली, रविवारी रात्री ९:३० वाजता भेटूया का?",ham,personal,devanagari,36,train
+147,"ATM मधून ₹1,500 काढले गेले. शिल्लक तपासण्यासाठी AXIS ॲप वापरा.",ham,bank_alert,devanagari,49,train
+148,"ऑफर! ₹2,350 च्या खरेदीवर भेटवस्तू मोफत. आजच या <URL>",spam,promotion,devanagari,34,train
+149,"पूजा, रिपोर्ट आजपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+150,"तुमचे ₹1,500 वीज बिल थकीत दाखवत आहे. कनेक्शन वाचवण्यासाठी हे ॲप डाउनलोड करा <URL>",spam,electricity_scam,devanagari,18,train
+151,"Ghari basun part time kaam, roj ₹5,000 kamai. Message kara <PHONE>",spam,job_scam,roman,25,train
+152,हवामान अंदाज: नाशिक परिसरात आज पावसाची शक्यता.,ham,community,devanagari,64,train
+153,"CIBIL खराब आहे? काळजी नको! ₹25,000 भरा आणि ₹5,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+154,"CIBIL खराब आहे? काळजी नको! ₹999 भरा आणि ₹5,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+155,तुमचे SBI डेबिट कार्ड ब्लॉक झाले आहे. सुरू करण्यासाठी OTP <PHONE> वर सांगा,spam,kyc_phishing,devanagari,12,train
+156,"अमित, मी फलटण ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+157,डॉ. कुलकर्णी यांची अपॉइंटमेंट रविवारी रात्री ९:३० वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+158,"स्नेहा, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹1,500 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+159,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 809570 द्या.,ham,otp,devanagari,44,train
+160,उद्या पावसामुळे शाळेला सुट्टी राहील.,ham,school_work,devanagari,58,train
+161,तुमच्या AXIS क्रेडिट कार्डचे ₹999 चे बिल परवा देय आहे.,ham,bank_alert,devanagari,48,validation
+162,"लाईट कनेक्शन रात्री ९:३० वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹5,000 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+163,"राहुल, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+164,शेअर मार्केट टिप्स मोफत! रोज ₹999 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>,spam,investment_betting,devanagari,27,test
+165,"शेतकरी बांधवांसाठी ०% व्याजाने ₹1,00,000 कर्ज. फाईल चार्ज ₹2,350 पाठवा <PHONE>",spam,loan,devanagari,9,train
+166,डॉ. कुलकर्णी यांची अपॉइंटमेंट सोमवारी रात्री ९:३० वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+167,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 246316 द्या.,ham,otp,devanagari,44,train
+168,ICICI अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>,spam,kyc_phishing,devanagari,13,test
+169,फलटण येथे सोमवारी मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+170,तुमच्या BOI खात्यातून ₹499 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.,ham,bank_alert,devanagari,46,train
+171,"तुमच्या ICICI क्रेडिट कार्डचे ₹50,000 चे बिल परवा देय आहे.",ham,bank_alert,devanagari,48,validation
+172,"आई, मी दुपारी २ वाजता घरी पोहोचेन. जेवायला थांबू नकोस.",ham,personal,devanagari,37,validation
+173,"शेअर मार्केट टिप्स मोफत! रोज ₹5,000 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>",spam,investment_betting,devanagari,27,test
+174,"लाईट कनेक्शन दुपारी २ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹2,350 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+175,लॉगिनसाठी पडताळणी कोड: 719176. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+176,"फक्त व्हिडिओ लाईक करा आणि पैसे मिळवा. दररोज ₹50,000 पर्यंत कमाई. जॉईन करा <URL>",spam,job_scam,devanagari,23,validation
+177,नाशिक बाजार समिती: परवा कांदा लिलाव रात्री ९:३० वाजता सुरू होईल.,ham,community,devanagari,61,train
+178,तुमचा OTP 944962 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+179,"स्नेहा, रिपोर्ट सोमवारीपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+180,"राहुल, उद्याची मीटिंग रात्री ९:३० वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+181,"लाईट कनेक्शन ११ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹1,500 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+182,HDFC: तुमचा ₹999 चा EMI यशस्वीरित्या भरला गेला.,ham,bank_alert,devanagari,50,train
+183,पालकांसाठी सूचना: सोमवारी दुपारी २ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+184,"लाईट कनेक्शन दुपारी २ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹25,000 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+185,डॉ. कुलकर्णी यांची अपॉइंटमेंट शुक्रवारी संध्याकाळी ६ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+186,"वैशाली, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+187,हवामान अंदाज: पुणे परिसरात शुक्रवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+188,"निलेश, रविवारीची मीटिंग दुपारी २ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+189,तुमचे पार्सल सोमवारी डिलिव्हर होईल. ट्रॅक करा <URL>,ham,service,devanagari,51,train
+190,"निलेश, रिपोर्ट परवापर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+191,"सागर जी, तुम्ही कार जिंकली आहे! फक्त ₹499 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+192,"पूजा जी, तुम्ही कार जिंकली आहे! फक्त ₹1,500 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+193,"सागर, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+194,डॉ. कुलकर्णी यांची अपॉइंटमेंट रविवारी दुपारी २ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+195,"अश्विनी, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+196,"PNB: तुमचा ₹50,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+197,पुणे बाजार समिती: रविवारी कांदा लिलाव संध्याकाळी ६ वाजता सुरू होईल.,ham,community,devanagari,61,train
+198,"Kay re निलेश, उद्या yenar ahes na? Call kar",ham,personal,devanagari,40,train
+199,"तुमच्या खात्यात ₹25,000 रिफंड जमा करायचा आहे. UPI PIN टाका <URL>",spam,kyc_phishing,devanagari,15,train
+200,पुणे बाजार समिती: परवा कांदा लिलाव सकाळी १० वाजता सुरू होईल.,ham,community,devanagari,61,train
+201,"ATM मधून ₹12,000 काढले गेले. शिल्लक तपासण्यासाठी PNB ॲप वापरा.",ham,bank_alert,devanagari,49,train
+202,पालकांसाठी सूचना: आज संध्याकाळी ६ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+203,"सागर, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+204,"PNB: तुमचा ₹12,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+205,₹499 गुंतवा आणि ७ दिवसांत दुप्पट मिळवा! १००% खात्रीशीर. <URL>,spam,investment_betting,devanagari,26,validation
+206,"सांगली येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹1,500. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+207,हवामान अंदाज: सोलापूर परिसरात सोमवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+208,लॉगिनसाठी पडताळणी कोड: 688508. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+209,"AXIS: तुमचा ₹25,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+210,लॉगिनसाठी पडताळणी कोड: 498382. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+211,लाईट कनेक्शन रात्री ९:३० वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹499 भरा <URL>,spam,electricity_scam,devanagari,19,validation
+212,बारामती बाजार समिती: सोमवारी कांदा लिलाव सकाळी १० वाजता सुरू होईल.,ham,community,devanagari,61,train
+213,"सातारा मध्ये स्वप्नातील प्लॉट फक्त ₹1,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+214,"निलेश, तुमचे ₹1,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+215,"HDFC: तुमचा ₹5,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+216,BOI: तुमचा ₹999 चा EMI यशस्वीरित्या भरला गेला.,ham,bank_alert,devanagari,50,train
+217,"सागर, रिपोर्ट उद्यापर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+218,तुमचा OTP 850800 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+219,सोसायटीची बैठक उद्या सकाळी १० वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+220,308496 हा तुमच्या HDFC व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+221,Tumcha OTP 126225 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+222,"अश्विनी, तुमचे ₹1,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+223,"KBC कडून खुशखबर: तुमच्या नंबरला ₹1,00,000 बक्षीस लागले. WhatsApp करा <PHONE>",spam,lottery,devanagari,3,test
+224,"अरे सागर, उद्या सकाळी १० वाजता भेटूया का?",ham,personal,devanagari,36,train
+225,"तुमच्या PNB खात्यातून ₹50,000 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+226,सातारा येथे आज मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+227,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹12,000. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+228,पालकांसाठी सूचना: परवा रात्री ९:३० वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+229,लाईट कनेक्शन सकाळी १० वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹499 भरा <URL>,spam,electricity_scam,devanagari,19,validation
+230,तुमचा OTP 207473 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+231,"तुमच्या HDFC खात्यातून ₹5,000 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+232,"CIBIL खराब आहे? काळजी नको! ₹2,350 भरा आणि ₹25,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+233,"कोल्हापूर मध्ये स्वप्नातील प्लॉट फक्त ₹25,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+234,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त सोमवारी. भेट द्या: सोलापूर शोरूम",spam,promotion,devanagari,31,train
+235,सोसायटीची बैठक रविवारी दुपारी २ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+236,"सागर, तुमचे ₹2,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+237,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त उद्या. भेट द्या: सांगली शोरूम",spam,promotion,devanagari,31,train
+238,सातारा येथे परवा मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+239,"लाईट कनेक्शन ११ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹2,350 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+240,पालकांसाठी सूचना: उद्या रात्री ९:३० वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+241,ग्रामपंचायत सूचना: शुक्रवारी पाणी पुरवठा बंद राहील.,ham,community,devanagari,62,train
+242,सोसायटीची बैठक रविवारी ११ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+243,"वैशाली, रिपोर्ट रविवारीपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+244,"अभिनंदन! तुम्ही ₹1,00,000 ची लॉटरी जिंकली आहे. बक्षीस मिळवण्यासाठी <PHONE> वर कॉल करा.",spam,lottery,devanagari,1,train
+245,नाशिक येथे शुक्रवारी मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+246,सोसायटीची बैठक रविवारी संध्याकाळी ६ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+247,"पूजा, मी पुणे ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+248,डॉ. कुलकर्णी यांची अपॉइंटमेंट परवा ११ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+249,"स्नेहा, तुमचे ₹10,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+250,"रमी खेळा आणि ₹2,00,000 जिंका! साइनअप बोनस ₹499 <URL>",spam,investment_betting,devanagari,28,train
+251,"लाईट कनेक्शन ५ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹5,000 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+252,Tumcha OTP 543143 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+253,लॉगिनसाठी पडताळणी कोड: 542417. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+254,तुमचे पार्सल परवा डिलिव्हर होईल. ट्रॅक करा <URL>,ham,service,devanagari,51,train
+255,"सागर, तुमचे ₹1,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+256,"₹1,500 गुंतवा आणि ७ दिवसांत दुप्पट मिळवा! १००% खात्रीशीर. <URL>",spam,investment_betting,devanagari,26,validation
+257,"बारामती मध्ये स्वप्नातील प्लॉट फक्त ₹10,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+258,"अभिनंदन! तुम्ही ₹2,00,000 ची लॉटरी जिंकली आहे. बक्षीस मिळवण्यासाठी <PHONE> वर कॉल करा.",spam,lottery,devanagari,1,train
+259,"वैशाली, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹999 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+260,770487 हा तुमच्या PNB व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+261,डॉ. कुलकर्णी यांची अपॉइंटमेंट उद्या दुपारी २ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+262,391369 हा तुमच्या SBI व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+263,तुमचा OTP 391704 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+264,"तुमच्या AXIS खात्यातून ₹12,000 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+265,तुमचा OTP 207175 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+266,"पूजा, तुमचे ₹2,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+267,"शेतकरी बांधवांसाठी ०% व्याजाने ₹1,00,000 कर्ज. फाईल चार्ज ₹25,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+268,"गणेश, रिपोर्ट रविवारीपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+269,पुणे बाजार समिती: सोमवारी कांदा लिलाव ५ वाजता सुरू होईल.,ham,community,devanagari,61,train
+270,"तुमचा मोबाईल नंबर लकी ड्रॉमध्ये निवडला गेला आहे! ₹2,00,000 मिळवण्यासाठी येथे क्लिक करा <URL>",spam,lottery,devanagari,2,train
+271,बारामती येथे रविवारी मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+272,"BOI: तुमचा ₹2,350 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+273,"BOI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+274,Tumcha OTP 571029 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+275,"KBC कडून खुशखबर: तुमच्या नंबरला ₹25,00,000 बक्षीस लागले. WhatsApp करा <PHONE>",spam,lottery,devanagari,3,test
+276,"वजन कमी करा १५ दिवसांत, कोणताही व्यायाम नाही! ऑर्डर करा <PHONE>",spam,promotion,devanagari,33,train
+277,"फलटण येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹1,500. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+278,"Kay re सागर, सोमवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+279,"गणेश, तुमचे ₹5,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+280,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त परवा. भेट द्या: नाशिक शोरूम",spam,promotion,devanagari,31,train
+281,"कॉलेजची फी ₹25,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.",ham,school_work,devanagari,60,test
+282,"कोणतेही कागदपत्र न देता ₹2,00,000 पर्यंत कर्ज ५ मिनिटांत! आजच अर्ज करा <URL>",spam,loan,devanagari,6,train
+283,ग्रामपंचायत सूचना: उद्या पाणी पुरवठा बंद राहील.,ham,community,devanagari,62,train
+284,येताना गॅस सिलिंडर घेऊन ये प्लीज.,ham,personal,devanagari,38,train
+285,"निलेश, तुमचे ₹25,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+286,सोसायटीची बैठक रविवारी ५ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+287,"रमी खेळा आणि ₹2,00,000 जिंका! साइनअप बोनस ₹1,500 <URL>",spam,investment_betting,devanagari,28,train
+288,"शेतकरी बांधवांसाठी ०% व्याजाने ₹10,00,000 कर्ज. फाईल चार्ज ₹999 पाठवा <PHONE>",spam,loan,devanagari,9,train
+289,"IPL var paise lava ani ₹2,00,000 jinka. Aajach join kara <URL>",spam,investment_betting,roman,30,train
+290,"BOI: तुमचा ₹50,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+291,Tumcha OTP 197251 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+292,"पुणे मध्ये स्वप्नातील प्लॉट फक्त ₹10,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+293,"प्रिय ग्राहक, तुमचे AXIS खाते आज बंद होईल. KYC अपडेट करण्यासाठी <URL> वर क्लिक करा",spam,kyc_phishing,devanagari,11,validation
+294,460663 हा तुमच्या BOI व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+295,"सागर, रिपोर्ट आजपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+296,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 946335 द्या.,ham,otp,devanagari,44,train
+297,तुमच्या खात्यात ₹999 रिफंड जमा करायचा आहे. UPI PIN टाका <URL>,spam,kyc_phishing,devanagari,15,train
+298,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त रविवारी. भेट द्या: सोलापूर शोरूम",spam,promotion,devanagari,31,train
+299,तुमचे पार्सल आज डिलिव्हर होईल. ट्रॅक करा <URL>,ham,service,devanagari,51,train
+300,"ATM मधून ₹2,350 काढले गेले. शिल्लक तपासण्यासाठी SBI ॲप वापरा.",ham,bank_alert,devanagari,49,train
+301,घरबसल्या मोबाईलवर काम करा आणि रोज ₹499 कमवा! WhatsApp <PHONE>,spam,job_scam,devanagari,21,train
+302,"प्रिय ग्राहक, मागील बिल अपडेट नसल्याने आज रात्री ९:३० वाजता वीज कापली जाईल. <PHONE> वर संपर्क करा",spam,electricity_scam,devanagari,16,test
+303,तुमचा OTP 809570 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+304,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 733052 द्या.,ham,otp,devanagari,44,train
+305,"गणेश, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+306,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त शुक्रवारी. भेट द्या: पुणे शोरूम",spam,promotion,devanagari,31,train
+307,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 191161 द्या.,ham,otp,devanagari,44,train
+308,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 343962 द्या.,ham,otp,devanagari,44,train
+309,"Ghari basun part time kaam, roj ₹499 kamai. Message kara <PHONE>",spam,job_scam,roman,25,train
+310,"रमी खेळा आणि ₹5,00,000 जिंका! साइनअप बोनस ₹25,000 <URL>",spam,investment_betting,devanagari,28,train
+311,लॉगिनसाठी पडताळणी कोड: 872246. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+312,"कोणतेही कागदपत्र न देता ₹5,00,000 पर्यंत कर्ज ५ मिनिटांत! आजच अर्ज करा <URL>",spam,loan,devanagari,6,train
+313,"तुमच्या SBI क्रेडिट कार्डचे ₹25,000 चे बिल आज देय आहे.",ham,bank_alert,devanagari,48,validation
+314,डॉ. कुलकर्णी यांची अपॉइंटमेंट परवा दुपारी २ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+315,Tumcha OTP 476417 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+316,पालकांसाठी सूचना: सोमवारी ११ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+317,"तुमच्या PNB क्रेडिट कार्डचे ₹2,350 चे बिल उद्या देय आहे.",ham,bank_alert,devanagari,48,validation
+318,"स्नेहा, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹999 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+319,"पूजा, शुक्रवारीची मीटिंग ११ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+320,"तुमच्या BOI क्रेडिट कार्डचे ₹12,000 चे बिल रविवारी देय आहे.",ham,bank_alert,devanagari,48,validation
+321,"सांगली मध्ये स्वप्नातील प्लॉट फक्त ₹2,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+322,"सागर, सोमवारीची मीटिंग रात्री ९:३० वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+323,"अरे अश्विनी, आज दुपारी २ वाजता भेटूया का?",ham,personal,devanagari,36,train
+324,"ATM मधून ₹5,000 काढले गेले. शिल्लक तपासण्यासाठी PNB ॲप वापरा.",ham,bank_alert,devanagari,49,train
+325,"तुमच्या AXIS खात्यातून ₹50,000 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+326,"रमी खेळा आणि ₹25,00,000 जिंका! साइनअप बोनस ₹1,500 <URL>",spam,investment_betting,devanagari,28,train
+327,Tumcha OTP 377370 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+328,PNB: तुमच्या खात्यात ₹499 जमा झाले आहेत.,ham,bank_alert,devanagari,47,test
+329,"पूजा, उद्याची मीटिंग रात्री ९:३० वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+330,"पूजा, रिपोर्ट शुक्रवारीपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+331,सोलापूर बाजार समिती: परवा कांदा लिलाव सकाळी १० वाजता सुरू होईल.,ham,community,devanagari,61,train
+332,ATM मधून ₹999 काढले गेले. शिल्लक तपासण्यासाठी AXIS ॲप वापरा.,ham,bank_alert,devanagari,49,train
+333,"महावितरण: तुमचे या महिन्याचे वीज बिल ₹2,350 आहे. अधिकृत ॲपवरून भरता येईल.",ham,service,devanagari,52,train
+334,हवामान अंदाज: सोलापूर परिसरात रविवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+335,"तुमच्या ICICI क्रेडिट कार्डचे ₹1,500 चे बिल उद्या देय आहे.",ham,bank_alert,devanagari,48,validation
+336,"AXIS: तुमचा ₹12,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+337,"नाशिक मध्ये स्वप्नातील प्लॉट फक्त ₹5,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+338,"महावितरण: तुमचे या महिन्याचे वीज बिल ₹5,000 आहे. अधिकृत ॲपवरून भरता येईल.",ham,service,devanagari,52,train
+339,"प्रिया, परवाची मीटिंग संध्याकाळी ६ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+340,"SBI: तुमचा ₹12,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+341,तुमचे BOI डेबिट कार्ड ब्लॉक झाले आहे. सुरू करण्यासाठी OTP <PHONE> वर सांगा,spam,kyc_phishing,devanagari,12,train
+342,"HDFC: तुमच्या खात्यात ₹50,000 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+343,ATM मधून ₹999 काढले गेले. शिल्लक तपासण्यासाठी BOI ॲप वापरा.,ham,bank_alert,devanagari,49,train
+344,सोसायटीची बैठक आज ५ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+345,पालकांसाठी सूचना: आज दुपारी २ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+346,सोसायटीची बैठक शुक्रवारी रात्री ९:३० वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+347,"रमी खेळा आणि ₹5,00,000 जिंका! साइनअप बोनस ₹2,350 <URL>",spam,investment_betting,devanagari,28,train
+348,"गणेश, रिपोर्ट उद्यापर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+349,"CIBIL खराब आहे? काळजी नको! ₹25,000 भरा आणि ₹2,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+350,"कॉलेजची फी ₹5,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.",ham,school_work,devanagari,60,test
+351,डॉ. कुलकर्णी यांची अपॉइंटमेंट आज रात्री ९:३० वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+352,"कोल्हापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹50,000. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+353,"प्रिया, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹12,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+354,"KBC कडून खुशखबर: तुमच्या नंबरला ₹5,00,000 बक्षीस लागले. WhatsApp करा <PHONE>",spam,lottery,devanagari,3,test
+355,"वैशाली, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹2,350 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+356,"ATM मधून ₹2,350 काढले गेले. शिल्लक तपासण्यासाठी BOI ॲप वापरा.",ham,bank_alert,devanagari,49,train
+357,"नाशिक येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹25,000. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+358,"सांगली येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+359,"तुमच्या AXIS क्रेडिट कार्डचे ₹12,000 चे बिल रविवारी देय आहे.",ham,bank_alert,devanagari,48,validation
+360,"रमी खेळा आणि ₹1,00,000 जिंका! साइनअप बोनस ₹12,000 <URL>",spam,investment_betting,devanagari,28,train
+361,"BOI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+362,लॉगिनसाठी पडताळणी कोड: 145561. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+363,तुमचे पार्सल उद्या डिलिव्हर होईल. ट्रॅक करा <URL>,ham,service,devanagari,51,train
+364,लॉगिनसाठी पडताळणी कोड: 267414. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+365,"निलेश, रिपोर्ट शुक्रवारीपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+366,"बारामती मध्ये स्वप्नातील प्लॉट फक्त ₹5,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+367,लॉगिनसाठी पडताळणी कोड: 832052. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+368,"तुमच्या HDFC खात्यातून ₹2,350 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+369,"निलेश, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+370,हवामान अंदाज: सांगली परिसरात उद्या पावसाची शक्यता.,ham,community,devanagari,64,train
+371,"ATM मधून ₹5,000 काढले गेले. शिल्लक तपासण्यासाठी AXIS ॲप वापरा.",ham,bank_alert,devanagari,49,train
+372,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त उद्या. भेट द्या: सातारा शोरूम",spam,promotion,devanagari,31,train
+373,308496 हा तुमच्या PNB व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+374,हवामान अंदाज: कोल्हापूर परिसरात शुक्रवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+375,लॉगिनसाठी पडताळणी कोड: 671412. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+376,"शेतकरी बांधवांसाठी ०% व्याजाने ₹1,00,000 कर्ज. फाईल चार्ज ₹12,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+377,पालकांसाठी सूचना: सोमवारी रात्री ९:३० वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+378,"लाईट कनेक्शन ११ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹50,000 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+379,197251 हा तुमच्या AXIS व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+380,"ऑफर! ₹12,000 च्या खरेदीवर भेटवस्तू मोफत. आजच या <URL>",spam,promotion,devanagari,34,train
+381,"पूजा जी, तुम्ही कार जिंकली आहे! फक्त ₹25,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+382,नाशिक येथे रविवारी मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+383,नाशिक येथे आज मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+384,"तुमच्या BOI खात्यातून ₹1,500 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+385,688508 हा तुमच्या PNB व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+386,"Kay re अश्विनी, सोमवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+387,हवामान अंदाज: फलटण परिसरात उद्या पावसाची शक्यता.,ham,community,devanagari,64,train
+388,"Kay re अश्विनी, आज yenar ahes na? Call kar",ham,personal,devanagari,40,train
+389,लॉगिनसाठी पडताळणी कोड: 106814. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+390,"CIBIL खराब आहे? काळजी नको! ₹12,000 भरा आणि ₹10,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+391,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 543143 द्या.,ham,otp,devanagari,44,train
+392,"पूजा जी, तुम्ही कार जिंकली आहे! फक्त ₹12,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+393,ग्रामपंचायत सूचना: सोमवारी पाणी पुरवठा बंद राहील.,ham,community,devanagari,62,train
+394,"निलेश, तुमचे ₹2,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+395,तुमचा OTP 191161 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+396,331148 हा तुमच्या BOI व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+397,"BOI: तुमचा ₹5,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+398,"CIBIL खराब आहे? काळजी नको! ₹1,500 भरा आणि ₹5,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+399,"ATM मधून ₹5,000 काढले गेले. शिल्लक तपासण्यासाठी ICICI ॲप वापरा.",ham,bank_alert,devanagari,49,train
+400,"पुणे येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹5,000. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+401,"स्नेहा, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+402,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त रविवारी. भेट द्या: सातारा शोरूम",spam,promotion,devanagari,31,train
+403,"Kay re वैशाली, उद्या yenar ahes na? Call kar",ham,personal,devanagari,40,train
+404,सोलापूर येथे रविवारी मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+405,"राहुल, तुमचे ₹10,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+406,"घरबसल्या मोबाईलवर काम करा आणि रोज ₹5,000 कमवा! WhatsApp <PHONE>",spam,job_scam,devanagari,21,train
+407,"निलेश, रविवारीची मीटिंग रात्री ९:३० वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+408,"तुमच्या HDFC क्रेडिट कार्डचे ₹12,000 चे बिल रविवारी देय आहे.",ham,bank_alert,devanagari,48,validation
+409,"सांगली येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹50,000. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+410,पालकांसाठी सूचना: परवा संध्याकाळी ६ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+411,"CIBIL खराब आहे? काळजी नको! ₹50,000 भरा आणि ₹5,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+412,सातारा येथे सोमवारी मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+413,"प्रिया जी, तुम्ही कार जिंकली आहे! फक्त ₹12,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+414,"कोल्हापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹5,000. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+415,"अश्विनी, रिपोर्ट सोमवारीपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+416,"रमी खेळा आणि ₹10,00,000 जिंका! साइनअप बोनस ₹499 <URL>",spam,investment_betting,devanagari,28,train
+417,"AXIS: तुमच्या खात्यात ₹50,000 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+418,"PNB: तुमचा ₹25,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+419,"तुमचे ₹50,000 वीज बिल थकीत दाखवत आहे. कनेक्शन वाचवण्यासाठी हे ॲप डाउनलोड करा <URL>",spam,electricity_scam,devanagari,18,train
+420,"सोलापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹12,000. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+421,"ऑफर! ₹25,000 च्या खरेदीवर भेटवस्तू मोफत. आजच या <URL>",spam,promotion,devanagari,34,train
+422,"PNB: तुमच्या खात्यात ₹2,350 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+423,"वैशाली, तुमचे ₹5,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+424,"तुमच्या HDFC खात्यातून ₹50,000 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+425,सोसायटीची बैठक शुक्रवारी दुपारी २ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+426,"गणेश, तुमचे ₹10,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+427,लॉगिनसाठी पडताळणी कोड: 900581. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+428,"राहुल, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+429,तुमच्या ICICI क्रेडिट कार्डचे ₹499 चे बिल परवा देय आहे.,ham,bank_alert,devanagari,48,validation
+430,BOI: तुमचा ₹499 चा EMI यशस्वीरित्या भरला गेला.,ham,bank_alert,devanagari,50,train
+431,तुमचा OTP 308496 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+432,"सातारा मध्ये स्वप्नातील प्लॉट फक्त ₹2,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+433,"ATM मधून ₹12,000 काढले गेले. शिल्लक तपासण्यासाठी BOI ॲप वापरा.",ham,bank_alert,devanagari,49,train
+434,"कॉलेजची फी ₹12,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.",ham,school_work,devanagari,60,test
+435,पालकांसाठी सूचना: शुक्रवारी ११ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+436,पालकांसाठी सूचना: उद्या संध्याकाळी ६ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+437,"स्नेहा, मी फलटण ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+438,"₹5,000 गुंतवा आणि ७ दिवसांत दुप्पट मिळवा! १००% खात्रीशीर. <URL>",spam,investment_betting,devanagari,26,validation
+439,"लाईट कनेक्शन ५ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹12,000 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+440,"शेतकरी बांधवांसाठी ०% व्याजाने ₹2,00,000 कर्ज. फाईल चार्ज ₹499 पाठवा <PHONE>",spam,loan,devanagari,9,train
+441,"अमित जी, तुम्ही कार जिंकली आहे! फक्त ₹50,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+442,"तुमच्या PNB खात्यातून ₹5,000 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+443,"निलेश, परवाची मीटिंग संध्याकाळी ६ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+444,महावितरण: तुमचे या महिन्याचे वीज बिल ₹499 आहे. अधिकृत ॲपवरून भरता येईल.,ham,service,devanagari,52,train
+445,"पूजा, तुमचे ₹10,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+446,"अरे पूजा, रविवारी रात्री ९:३० वाजता भेटूया का?",ham,personal,devanagari,36,train
+447,तुमचा OTP 688508 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+448,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त सोमवारी. भेट द्या: कोल्हापूर शोरूम",spam,promotion,devanagari,31,train
+449,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 988662 द्या.,ham,otp,devanagari,44,train
+450,"Abhinandan! Tumhi ₹25,00,000 che bakshis jinkle aahe. Aajach <PHONE> var call kara",spam,lottery,roman,5,validation
+451,पालकांसाठी सूचना: सोमवारी ५ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+452,"सागर, सोमवारीची मीटिंग ११ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+453,येताना तांदूळ घेऊन ये प्लीज.,ham,personal,devanagari,38,train
+454,"आई, मी सकाळी १० वाजता घरी पोहोचेन. जेवायला थांबू नकोस.",ham,personal,devanagari,37,validation
+455,"वैशाली, तुमचे ₹1,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+456,"रमी खेळा आणि ₹25,00,000 जिंका! साइनअप बोनस ₹25,000 <URL>",spam,investment_betting,devanagari,28,train
+457,"पुणे येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹2,350. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+458,"Abhinandan! Tumhi ₹2,00,000 che bakshis jinkle aahe. Aajach <PHONE> var call kara",spam,lottery,roman,5,validation
+459,"सागर, मी बारामती ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+460,"सोलापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+461,सांगली येथे सोमवारी मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+462,"Ghari basun part time kaam, roj ₹12,000 kamai. Message kara <PHONE>",spam,job_scam,roman,25,train
+463,"घरबसल्या मोबाईलवर काम करा आणि रोज ₹50,000 कमवा! WhatsApp <PHONE>",spam,job_scam,devanagari,21,train
+464,सांगली येथे परवा मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+465,PNB: तुमचा ₹999 चा EMI यशस्वीरित्या भरला गेला.,ham,bank_alert,devanagari,50,train
+466,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 452944 द्या.,ham,otp,devanagari,44,train
+467,"सोलापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹50,000. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+468,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त परवा. भेट द्या: सोलापूर शोरूम",spam,promotion,devanagari,31,train
+469,डॉ. कुलकर्णी यांची अपॉइंटमेंट शुक्रवारी दुपारी २ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+470,"ICICI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+471,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त रविवारी. भेट द्या: नाशिक शोरूम",spam,promotion,devanagari,31,train
+472,"ATM मधून ₹50,000 काढले गेले. शिल्लक तपासण्यासाठी BOI ॲप वापरा.",ham,bank_alert,devanagari,49,train
+473,"अभिनंदन! तुम्ही ₹25,00,000 ची लॉटरी जिंकली आहे. बक्षीस मिळवण्यासाठी <PHONE> वर कॉल करा.",spam,lottery,devanagari,1,train
+474,तुमचा गॅस सिलिंडर बुक झाला आहे. सोमवारी घरी पोहोचेल.,ham,service,devanagari,54,train
+475,तुमच्या SBI क्रेडिट कार्डचे ₹999 चे बिल उद्या देय आहे.,ham,bank_alert,devanagari,48,validation
+476,"गणेश, परवाची मीटिंग ११ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+477,सातारा येथे रविवारी मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+478,"रमी खेळा आणि ₹1,00,000 जिंका! साइनअप बोनस ₹25,000 <URL>",spam,investment_betting,devanagari,28,train
+479,"राहुल, तुमचे ₹1,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+480,988662 हा तुमच्या ICICI व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+481,"सागर जी, तुम्ही कार जिंकली आहे! फक्त ₹2,350 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+482,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त सोमवारी. भेट द्या: सातारा शोरूम",spam,promotion,devanagari,31,train
+483,"गणेश, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+484,"तुमच्या AXIS खात्यातून ₹25,000 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+485,सोसायटीची बैठक उद्या दुपारी २ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+486,"Ghari basun part time kaam, roj ₹2,350 kamai. Message kara <PHONE>",spam,job_scam,roman,25,train
+487,"Kay re पूजा, आज yenar ahes na? Call kar",ham,personal,devanagari,40,train
+488,सोसायटीची बैठक परवा ५ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+489,"प्रिया, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹1,500 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+490,"ऑफर! ₹1,500 च्या खरेदीवर भेटवस्तू मोफत. आजच या <URL>",spam,promotion,devanagari,34,train
+491,"फक्त व्हिडिओ लाईक करा आणि पैसे मिळवा. दररोज ₹2,350 पर्यंत कमाई. जॉईन करा <URL>",spam,job_scam,devanagari,23,validation
+492,तुमचे ICICI डेबिट कार्ड ब्लॉक झाले आहे. सुरू करण्यासाठी OTP <PHONE> वर सांगा,spam,kyc_phishing,devanagari,12,train
+493,"वैशाली, शुक्रवारीची मीटिंग ५ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+494,तुमचा रिचार्ज आज संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.,ham,service,devanagari,55,test
+495,"फलटण मध्ये स्वप्नातील प्लॉट फक्त ₹2,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+496,"PNB: तुमच्या खात्यात ₹1,500 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+497,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 391369 द्या.,ham,otp,devanagari,44,train
+498,"SBI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+499,बारामती येथे सोमवारी मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+500,"ATM मधून ₹2,350 काढले गेले. शिल्लक तपासण्यासाठी AXIS ॲप वापरा.",ham,bank_alert,devanagari,49,train
+501,तुमचा OTP 198246 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+502,"वैशाली, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹25,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+503,ग्रामपंचायत सूचना: आज पाणी पुरवठा बंद राहील.,ham,community,devanagari,62,train
+504,"राहुल, रिपोर्ट आजपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+505,"अश्विनी, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹999 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+506,"घरबसल्या मोबाईलवर काम करा आणि रोज ₹2,350 कमवा! WhatsApp <PHONE>",spam,job_scam,devanagari,21,train
+507,बारामती बाजार समिती: उद्या कांदा लिलाव संध्याकाळी ६ वाजता सुरू होईल.,ham,community,devanagari,61,train
+508,"CIBIL खराब आहे? काळजी नको! ₹5,000 भरा आणि ₹2,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+509,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त आज. भेट द्या: सांगली शोरूम",spam,promotion,devanagari,31,train
+510,"CIBIL खराब आहे? काळजी नको! ₹499 भरा आणि ₹10,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+511,सातारा बाजार समिती: शुक्रवारी कांदा लिलाव दुपारी २ वाजता सुरू होईल.,ham,community,devanagari,61,train
+512,Tumcha OTP 539898 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+513,"सागर, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹25,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+514,"अरे पूजा, शुक्रवारी संध्याकाळी ६ वाजता भेटूया का?",ham,personal,devanagari,36,train
+515,महावितरण सूचना: तुमचा वीज पुरवठा आज खंडित होईल. अधिकाऱ्याला लगेच फोन करा <PHONE>,spam,electricity_scam,devanagari,17,train
+516,तुमचा OTP 343962 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+517,"सोलापूर मध्ये स्वप्नातील प्लॉट फक्त ₹10,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+518,"शेतकरी बांधवांसाठी ०% व्याजाने ₹10,00,000 कर्ज. फाईल चार्ज ₹12,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+519,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 835392 द्या.,ham,otp,devanagari,44,train
+520,फलटण येथे आज मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+521,"फलटण येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+522,"स्नेहा, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹5,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+523,"CIBIL खराब आहे? काळजी नको! ₹1,500 भरा आणि ₹2,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+524,"लाईट कनेक्शन रात्री ९:३० वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹2,350 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+525,फलटण बाजार समिती: उद्या कांदा लिलाव दुपारी २ वाजता सुरू होईल.,ham,community,devanagari,61,train
+526,"अरे पूजा, शुक्रवारी ५ वाजता भेटूया का?",ham,personal,devanagari,36,train
+527,"PNB: तुमच्या खात्यात ₹50,000 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+528,तुमचा OTP 731262 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+529,"Instant loan ₹5,00,000 paryant, kagadpatra nako. Aatach apply kara <URL>",spam,loan,roman,10,validation
+530,"शेतकरी बांधवांसाठी ०% व्याजाने ₹2,00,000 कर्ज. फाईल चार्ज ₹12,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+531,हवामान अंदाज: बारामती परिसरात शुक्रवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+532,बारामती बाजार समिती: सोमवारी कांदा लिलाव रात्री ९:३० वाजता सुरू होईल.,ham,community,devanagari,61,train
+533,ग्रामपंचायत सूचना: परवा पाणी पुरवठा बंद राहील.,ham,community,devanagari,62,train
+534,तुमचा OTP 246316 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+535,"वैशाली जी, तुम्ही कार जिंकली आहे! फक्त ₹12,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+536,"KBC कडून खुशखबर: तुमच्या नंबरला ₹10,00,000 बक्षीस लागले. WhatsApp करा <PHONE>",spam,lottery,devanagari,3,test
+537,डॉ. कुलकर्णी यांची अपॉइंटमेंट परवा रात्री ९:३० वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+538,"प्रिया, तुमचे ₹25,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+539,Tumcha OTP 498382 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+540,डॉ. कुलकर्णी यांची अपॉइंटमेंट सोमवारी ११ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+541,तुमचा रिचार्ज परवा संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.,ham,service,devanagari,55,test
+542,"पुणे येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹1,500. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+543,Tumcha OTP 865179 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+544,"पूजा, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+545,"गणेश, शुक्रवारीची मीटिंग ५ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+546,"अरे गणेश, सोमवारी संध्याकाळी ६ वाजता भेटूया का?",ham,personal,devanagari,36,train
+547,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त परवा. भेट द्या: फलटण शोरूम",spam,promotion,devanagari,31,train
+548,पालकांसाठी सूचना: आज ११ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+549,"अरे सागर, उद्या संध्याकाळी ६ वाजता भेटूया का?",ham,personal,devanagari,36,train
+550,तुमचा रिचार्ज सोमवारी संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.,ham,service,devanagari,55,test
+551,"Kay re निलेश, परवा yenar ahes na? Call kar",ham,personal,devanagari,40,train
+552,"लाईट कनेक्शन संध्याकाळी ६ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹5,000 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+553,"रमी खेळा आणि ₹5,00,000 जिंका! साइनअप बोनस ₹12,000 <URL>",spam,investment_betting,devanagari,28,train
+554,"Instant loan ₹10,00,000 paryant, kagadpatra nako. Aatach apply kara <URL>",spam,loan,roman,10,validation
+555,"बारामती मध्ये स्वप्नातील प्लॉट फक्त ₹2,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+556,"प्रिया, रिपोर्ट शुक्रवारीपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+557,"महावितरण: तुमचे या महिन्याचे वीज बिल ₹25,000 आहे. अधिकृत ॲपवरून भरता येईल.",ham,service,devanagari,52,train
+558,"तुमच्या खात्यात ₹2,350 रिफंड जमा करायचा आहे. UPI PIN टाका <URL>",spam,kyc_phishing,devanagari,15,train
+559,"HDFC: तुमच्या खात्यात ₹5,000 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+560,"HDFC: तुमचा ₹2,350 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+561,"₹12,000 गुंतवा आणि ७ दिवसांत दुप्पट मिळवा! १००% खात्रीशीर. <URL>",spam,investment_betting,devanagari,26,validation
+562,तुमचा OTP 452944 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+563,हवामान अंदाज: पुणे परिसरात आज पावसाची शक्यता.,ham,community,devanagari,64,train
+564,"तुमच्या SBI खात्यातून ₹2,350 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+565,तुमचा रिचार्ज शुक्रवारी संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.,ham,service,devanagari,55,test
+566,"सोलापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹2,350. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+567,घरबसल्या मोबाईलवर काम करा आणि रोज ₹999 कमवा! WhatsApp <PHONE>,spam,job_scam,devanagari,21,train
+568,लॉगिनसाठी पडताळणी कोड: 127824. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+569,"प्रिया जी, तुम्ही कार जिंकली आहे! फक्त ₹2,350 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+570,सोसायटीची बैठक शुक्रवारी सकाळी १० वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+571,"शेतकरी बांधवांसाठी ०% व्याजाने ₹2,00,000 कर्ज. फाईल चार्ज ₹1,500 पाठवा <PHONE>",spam,loan,devanagari,9,train
+572,"तुमच्या AXIS क्रेडिट कार्डचे ₹25,000 चे बिल रविवारी देय आहे.",ham,bank_alert,devanagari,48,validation
+573,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त आज. भेट द्या: बारामती शोरूम",spam,promotion,devanagari,31,train
+574,"CIBIL खराब आहे? काळजी नको! ₹999 भरा आणि ₹25,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+575,"AXIS: तुमचा ₹2,350 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+576,"फक्त व्हिडिओ लाईक करा आणि पैसे मिळवा. दररोज ₹5,000 पर्यंत कमाई. जॉईन करा <URL>",spam,job_scam,devanagari,23,validation
+577,ATM मधून ₹499 काढले गेले. शिल्लक तपासण्यासाठी HDFC ॲप वापरा.,ham,bank_alert,devanagari,49,train
+578,Tumcha OTP 832052 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+579,"तुमचे ₹5,000 वीज बिल थकीत दाखवत आहे. कनेक्शन वाचवण्यासाठी हे ॲप डाउनलोड करा <URL>",spam,electricity_scam,devanagari,18,train
+580,"CIBIL खराब आहे? काळजी नको! ₹25,000 भरा आणि ₹10,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+581,198246 हा तुमच्या BOI व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+582,850800 हा तुमच्या PNB व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+583,"तुमचे ₹2,350 वीज बिल थकीत दाखवत आहे. कनेक्शन वाचवण्यासाठी हे ॲप डाउनलोड करा <URL>",spam,electricity_scam,devanagari,18,train
+584,"स्नेहा, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+585,हवामान अंदाज: सातारा परिसरात उद्या पावसाची शक्यता.,ham,community,devanagari,64,train
+586,"प्रिया, तुमचे ₹5,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+587,डॉ. कुलकर्णी यांची अपॉइंटमेंट परवा ५ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+588,तुमचा रिचार्ज रविवारी संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.,ham,service,devanagari,55,test
+589,"रमी खेळा आणि ₹25,00,000 जिंका! साइनअप बोनस ₹499 <URL>",spam,investment_betting,devanagari,28,train
+590,लॉगिनसाठी पडताळणी कोड: 539898. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+591,सांगली बाजार समिती: रविवारी कांदा लिलाव दुपारी २ वाजता सुरू होईल.,ham,community,devanagari,61,train
+592,"गणेश जी, तुम्ही कार जिंकली आहे! फक्त ₹12,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+593,"SBI: तुमचा ₹50,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+594,"प्रिया जी, तुम्ही कार जिंकली आहे! फक्त ₹50,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+595,"Kay re राहुल, सोमवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+596,तुमचे AXIS डेबिट कार्ड ब्लॉक झाले आहे. सुरू करण्यासाठी OTP <PHONE> वर सांगा,spam,kyc_phishing,devanagari,12,train
+597,"अमित, सोमवारीची मीटिंग सकाळी १० वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+598,"सांगली मध्ये स्वप्नातील प्लॉट फक्त ₹1,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+599,"कोणतेही कागदपत्र न देता ₹10,00,000 पर्यंत कर्ज ५ मिनिटांत! आजच अर्ज करा <URL>",spam,loan,devanagari,6,train
+600,सोलापूर बाजार समिती: आज कांदा लिलाव संध्याकाळी ६ वाजता सुरू होईल.,ham,community,devanagari,61,train
+601,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त रविवारी. भेट द्या: सांगली शोरूम",spam,promotion,devanagari,31,train
+602,फलटण येथे उद्या मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+603,"नाशिक मध्ये स्वप्नातील प्लॉट फक्त ₹1,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+604,ऑफर! ₹999 च्या खरेदीवर भेटवस्तू मोफत. आजच या <URL>,spam,promotion,devanagari,34,train
+605,"अरे सागर, उद्या ११ वाजता भेटूया का?",ham,personal,devanagari,36,train
+606,"फलटण येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹50,000. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+607,लॉगिनसाठी पडताळणी कोड: 944962. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+608,"निलेश, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹499 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+609,"IPL var paise lava ani ₹10,00,000 jinka. Aajach join kara <URL>",spam,investment_betting,roman,30,train
+610,"तुमचा मोबाईल नंबर लकी ड्रॉमध्ये निवडला गेला आहे! ₹5,00,000 मिळवण्यासाठी येथे क्लिक करा <URL>",spam,lottery,devanagari,2,train
+611,"ICICI: तुमचा ₹5,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+612,"निलेश जी, तुम्ही कार जिंकली आहे! फक्त ₹12,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+613,"वैशाली, रिपोर्ट सोमवारीपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+614,"ATM मधून ₹25,000 काढले गेले. शिल्लक तपासण्यासाठी BOI ॲप वापरा.",ham,bank_alert,devanagari,49,train
+615,ICICI: तुमचा ₹499 चा EMI यशस्वीरित्या भरला गेला.,ham,bank_alert,devanagari,50,train
+616,"रमी खेळा आणि ₹5,00,000 जिंका! साइनअप बोनस ₹50,000 <URL>",spam,investment_betting,devanagari,28,train
+617,"राहुल, रिपोर्ट सोमवारीपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+618,"तुमचा मोबाईल नंबर लकी ड्रॉमध्ये निवडला गेला आहे! ₹1,00,000 मिळवण्यासाठी येथे क्लिक करा <URL>",spam,lottery,devanagari,2,train
+619,"Kay re राहुल, परवा yenar ahes na? Call kar",ham,personal,devanagari,40,train
+620,"लाईट कनेक्शन रात्री ९:३० वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹25,000 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+621,"गणेश, रिपोर्ट आजपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+622,"कोल्हापूर मध्ये स्वप्नातील प्लॉट फक्त ₹10,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+623,Tumcha OTP 246316 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+624,"प्रिया, रिपोर्ट सोमवारीपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+625,"ATM मधून ₹1,500 काढले गेले. शिल्लक तपासण्यासाठी PNB ॲप वापरा.",ham,bank_alert,devanagari,49,train
+626,"कॉलेजची फी ₹50,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.",ham,school_work,devanagari,60,test
+627,"Kay re स्नेहा, उद्या yenar ahes na? Call kar",ham,personal,devanagari,40,train
+628,"शेतकरी बांधवांसाठी ०% व्याजाने ₹1,00,000 कर्ज. फाईल चार्ज ₹499 पाठवा <PHONE>",spam,loan,devanagari,9,train
+629,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त परवा. भेट द्या: कोल्हापूर शोरूम",spam,promotion,devanagari,31,train
+630,"अश्विनी जी, तुम्ही कार जिंकली आहे! फक्त ₹5,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+631,Tumcha OTP 835392 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+632,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 498382 द्या.,ham,otp,devanagari,44,train
+633,HDFC अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>,spam,kyc_phishing,devanagari,13,test
+634,"अमित, तुमचे ₹10,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+635,"शेतकरी बांधवांसाठी ०% व्याजाने ₹25,00,000 कर्ज. फाईल चार्ज ₹499 पाठवा <PHONE>",spam,loan,devanagari,9,train
+636,तुमचा OTP 460663 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+637,"अभिनंदन! तुम्ही ₹10,00,000 ची लॉटरी जिंकली आहे. बक्षीस मिळवण्यासाठी <PHONE> वर कॉल करा.",spam,lottery,devanagari,1,train
+638,हवामान अंदाज: पुणे परिसरात सोमवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+639,"AXIS: तुमचा ₹5,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+640,डॉ. कुलकर्णी यांची अपॉइंटमेंट उद्या रात्री ९:३० वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+641,"वैशाली, रविवारीची मीटिंग रात्री ९:३० वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+642,"निलेश, उद्याची मीटिंग ११ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+643,"अरे प्रिया, रविवारी रात्री ९:३० वाजता भेटूया का?",ham,personal,devanagari,36,train
+644,लॉगिनसाठी पडताळणी कोड: 948749. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+645,"तुमच्या BOI क्रेडिट कार्डचे ₹5,000 चे बिल परवा देय आहे.",ham,bank_alert,devanagari,48,validation
+646,Tumcha OTP 127824 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+647,"Kay re निलेश, रविवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+648,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त शुक्रवारी. भेट द्या: नाशिक शोरूम",spam,promotion,devanagari,31,train
+649,"सोलापूर मध्ये स्वप्नातील प्लॉट फक्त ₹2,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+650,"तुमच्या ICICI क्रेडिट कार्डचे ₹5,000 चे बिल शुक्रवारी देय आहे.",ham,bank_alert,devanagari,48,validation
+651,"IPL var paise lava ani ₹5,00,000 jinka. Aajach join kara <URL>",spam,investment_betting,roman,30,train
+652,सोलापूर येथे शुक्रवारी मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+653,"ICICI: तुमचा ₹2,350 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+654,"ATM मधून ₹2,350 काढले गेले. शिल्लक तपासण्यासाठी ICICI ॲप वापरा.",ham,bank_alert,devanagari,49,train
+655,फक्त व्हिडिओ लाईक करा आणि पैसे मिळवा. दररोज ₹499 पर्यंत कमाई. जॉईन करा <URL>,spam,job_scam,devanagari,23,validation
+656,"रमी खेळा आणि ₹10,00,000 जिंका! साइनअप बोनस ₹25,000 <URL>",spam,investment_betting,devanagari,28,train
+657,"प्रिय ग्राहक, तुमचे PNB खाते आज बंद होईल. KYC अपडेट करण्यासाठी <URL> वर क्लिक करा",spam,kyc_phishing,devanagari,11,validation
+658,"सांगली मध्ये स्वप्नातील प्लॉट फक्त ₹5,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+659,"Kay re राहुल, शुक्रवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+660,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त आज. भेट द्या: फलटण शोरूम",spam,promotion,devanagari,31,train
+661,लॉगिनसाठी पडताळणी कोड: 571029. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+662,"शेअर मार्केट टिप्स मोफत! रोज ₹12,000 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>",spam,investment_betting,devanagari,27,test
+663,लॉगिनसाठी पडताळणी कोड: 809570. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+664,"गणेश जी, तुम्ही कार जिंकली आहे! फक्त ₹5,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+665,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 126225 द्या.,ham,otp,devanagari,44,train
+666,"निलेश, परवाची मीटिंग ११ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+667,"Kay re अमित, रविवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+668,ATM मधून ₹999 काढले गेले. शिल्लक तपासण्यासाठी PNB ॲप वापरा.,ham,bank_alert,devanagari,49,train
+669,ग्रामपंचायत सूचना: रविवारी पाणी पुरवठा बंद राहील.,ham,community,devanagari,62,train
+670,"शेतकरी बांधवांसाठी ०% व्याजाने ₹25,00,000 कर्ज. फाईल चार्ज ₹25,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+671,"तुमच्या BOI क्रेडिट कार्डचे ₹50,000 चे बिल आज देय आहे.",ham,bank_alert,devanagari,48,validation
+672,तुमचे पार्सल शुक्रवारी डिलिव्हर होईल. ट्रॅक करा <URL>,ham,service,devanagari,51,train
+673,"तुमच्या ICICI क्रेडिट कार्डचे ₹2,350 चे बिल परवा देय आहे.",ham,bank_alert,devanagari,48,validation
+674,कॉलेजची फी ₹999 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.,ham,school_work,devanagari,60,test
+675,"निलेश, शुक्रवारीची मीटिंग रात्री ९:३० वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+676,"ATM मधून ₹12,000 काढले गेले. शिल्लक तपासण्यासाठी ICICI ॲप वापरा.",ham,bank_alert,devanagari,49,train
+677,"HDFC: तुमच्या खात्यात ₹2,350 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+678,"अरे गणेश, आज ११ वाजता भेटूया का?",ham,personal,devanagari,36,train
+679,Tumcha OTP 308496 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+680,"नाशिक येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹5,000. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+681,सांगली येथे आज मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+682,"Kay re पूजा, सोमवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+683,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त शुक्रवारी. भेट द्या: सांगली शोरूम",spam,promotion,devanagari,31,train
+684,"Kay re सागर, रविवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+685,लॉगिनसाठी पडताळणी कोड: 876646. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+686,हवामान अंदाज: सोलापूर परिसरात आज पावसाची शक्यता.,ham,community,devanagari,64,train
+687,बारामती बाजार समिती: आज कांदा लिलाव रात्री ९:३० वाजता सुरू होईल.,ham,community,devanagari,61,train
+688,डॉ. कुलकर्णी यांची अपॉइंटमेंट रविवारी सकाळी १० वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+689,तुमच्या ICICI खात्यातून ₹999 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.,ham,bank_alert,devanagari,46,train
+690,तुमच्या SBI क्रेडिट कार्डचे ₹499 चे बिल रविवारी देय आहे.,ham,bank_alert,devanagari,48,validation
+691,"CIBIL खराब आहे? काळजी नको! ₹12,000 भरा आणि ₹2,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+692,डॉ. कुलकर्णी यांची अपॉइंटमेंट सोमवारी संध्याकाळी ६ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+693,"शेतकरी बांधवांसाठी ०% व्याजाने ₹1,00,000 कर्ज. फाईल चार्ज ₹50,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+694,"अमित, रिपोर्ट सोमवारीपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+695,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 388389 द्या.,ham,otp,devanagari,44,train
+696,तुमचा OTP 331148 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+697,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त परवा. भेट द्या: बारामती शोरूम",spam,promotion,devanagari,31,train
+698,"लाईट कनेक्शन दुपारी २ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹50,000 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+699,"रमी खेळा आणि ₹5,00,000 जिंका! साइनअप बोनस ₹999 <URL>",spam,investment_betting,devanagari,28,train
+700,पालकांसाठी सूचना: उद्या ५ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+701,Tumcha OTP 133326 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+702,सांगली बाजार समिती: उद्या कांदा लिलाव रात्री ९:३० वाजता सुरू होईल.,ham,community,devanagari,61,train
+703,"Kay re पूजा, परवा yenar ahes na? Call kar",ham,personal,devanagari,40,train
+704,"स्नेहा, रिपोर्ट परवापर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+705,"राहुल, मी फलटण ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+706,"निलेश, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹1,500 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+707,तुमचा OTP 872246 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+708,"फलटण मध्ये स्वप्नातील प्लॉट फक्त ₹10,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+709,391704 हा तुमच्या PNB व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+710,"राहुल, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹499 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+711,"तुमच्या BOI खात्यातून ₹50,000 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+712,"अरे अश्विनी, शुक्रवारी ११ वाजता भेटूया का?",ham,personal,devanagari,36,train
+713,"CIBIL खराब आहे? काळजी नको! ₹25,000 भरा आणि ₹25,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+714,"Kay re अश्विनी, परवा yenar ahes na? Call kar",ham,personal,devanagari,40,train
+715,सोसायटीची बैठक परवा दुपारी २ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+716,"Kay re राहुल, रविवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+717,"तुमच्या HDFC क्रेडिट कार्डचे ₹5,000 चे बिल परवा देय आहे.",ham,bank_alert,devanagari,48,validation
+718,Tumchi light aaj ratri band honar. Bill update sathi <PHONE> var call kara,spam,electricity_scam,roman,20,train
+719,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त परवा. भेट द्या: सातारा शोरूम",spam,promotion,devanagari,31,train
+720,876646 हा तुमच्या HDFC व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+721,पालकांसाठी सूचना: परवा सकाळी १० वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+722,सोसायटीची बैठक आज सकाळी १० वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+723,"घरबसल्या मोबाईलवर काम करा आणि रोज ₹1,500 कमवा! WhatsApp <PHONE>",spam,job_scam,devanagari,21,train
+724,"प्रिया जी, तुम्ही कार जिंकली आहे! फक्त ₹25,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+725,तुमचे सिम २४ तासांत बंद होणार आहे. KYC साठी लगेच <PHONE> वर कॉल करा,spam,kyc_phishing,devanagari,14,train
+726,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹1,500. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+727,"तुमच्या BOI क्रेडिट कार्डचे ₹1,500 चे बिल उद्या देय आहे.",ham,bank_alert,devanagari,48,validation
+728,"कोल्हापूर मध्ये स्वप्नातील प्लॉट फक्त ₹1,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+729,"अमित, रविवारीची मीटिंग संध्याकाळी ६ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+730,तुमचा OTP 781453 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+731,"रमी खेळा आणि ₹5,00,000 जिंका! साइनअप बोनस ₹1,500 <URL>",spam,investment_betting,devanagari,28,train
+732,"प्रिया, शुक्रवारीची मीटिंग संध्याकाळी ६ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+733,हवामान अंदाज: पुणे परिसरात परवा पावसाची शक्यता.,ham,community,devanagari,64,train
+734,"तुमच्या ICICI क्रेडिट कार्डचे ₹25,000 चे बिल आज देय आहे.",ham,bank_alert,devanagari,48,validation
+735,"CIBIL खराब आहे? काळजी नको! ₹2,350 भरा आणि ₹10,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+736,"लाईट कनेक्शन दुपारी २ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹1,500 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+737,"रमी खेळा आणि ₹10,00,000 जिंका! साइनअप बोनस ₹50,000 <URL>",spam,investment_betting,devanagari,28,train
+738,"अरे स्नेहा, परवा ११ वाजता भेटूया का?",ham,personal,devanagari,36,train
+739,"कॉलेजची फी ₹1,500 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.",ham,school_work,devanagari,60,test
+740,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 671858 द्या.,ham,otp,devanagari,44,train
+741,"शेतकरी बांधवांसाठी ०% व्याजाने ₹5,00,000 कर्ज. फाईल चार्ज ₹25,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+742,तुमचे PNB डेबिट कार्ड ब्लॉक झाले आहे. सुरू करण्यासाठी OTP <PHONE> वर सांगा,spam,kyc_phishing,devanagari,12,train
+743,सोसायटीची बैठक आज दुपारी २ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+744,"CIBIL खराब आहे? काळजी नको! ₹12,000 भरा आणि ₹1,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+745,"सागर जी, तुम्ही कार जिंकली आहे! फक्त ₹5,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+746,"CIBIL खराब आहे? काळजी नको! ₹2,350 भरा आणि ₹2,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+747,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त आज. भेट द्या: पुणे शोरूम",spam,promotion,devanagari,31,train
+748,"SBI: तुमच्या खात्यात ₹2,350 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+749,BOI: तुमच्या खात्यात ₹499 जमा झाले आहेत.,ham,bank_alert,devanagari,47,test
+750,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त उद्या. भेट द्या: फलटण शोरूम",spam,promotion,devanagari,31,train
+751,"अरे प्रिया, आज दुपारी २ वाजता भेटूया का?",ham,personal,devanagari,36,train
+752,डॉ. कुलकर्णी यांची अपॉइंटमेंट उद्या सकाळी १० वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+753,197251 हा तुमच्या ICICI व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+754,"IPL var paise lava ani ₹1,00,000 jinka. Aajach join kara <URL>",spam,investment_betting,roman,30,train
+755,"निलेश, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+756,"वैशाली, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹12,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+757,"अमित, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+758,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 571029 द्या.,ham,otp,devanagari,44,train
+759,"निलेश, रिपोर्ट उद्यापर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+760,"सोलापूर मध्ये स्वप्नातील प्लॉट फक्त ₹1,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+761,नाशिक येथे परवा मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+762,BOI अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>,spam,kyc_phishing,devanagari,13,test
+763,"आई, मी संध्याकाळी ६ वाजता घरी पोहोचेन. जेवायला थांबू नकोस.",ham,personal,devanagari,37,validation
+764,सातारा बाजार समिती: आज कांदा लिलाव ५ वाजता सुरू होईल.,ham,community,devanagari,61,train
+765,बारामती बाजार समिती: रविवारी कांदा लिलाव सकाळी १० वाजता सुरू होईल.,ham,community,devanagari,61,train
+766,हवामान अंदाज: बारामती परिसरात आज पावसाची शक्यता.,ham,community,devanagari,64,train
+767,"स्नेहा, तुमचे ₹2,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+768,डॉ. कुलकर्णी यांची अपॉइंटमेंट रविवारी संध्याकाळी ६ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+769,"Ghari basun part time kaam, roj ₹50,000 kamai. Message kara <PHONE>",spam,job_scam,roman,25,train
+770,Tumcha OTP 388389 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+771,"अमित, तुमचे ₹5,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+772,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 770487 द्या.,ham,otp,devanagari,44,train
+773,लॉगिनसाठी पडताळणी कोड: 671858. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+774,"AXIS: तुमचा ₹1,500 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+775,"गणेश, तुमचे ₹25,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+776,हवामान अंदाज: सातारा परिसरात रविवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+777,पालकांसाठी सूचना: शुक्रवारी दुपारी २ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+778,पुणे येथे शुक्रवारी मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+779,"शेतकरी बांधवांसाठी ०% व्याजाने ₹5,00,000 कर्ज. फाईल चार्ज ₹12,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+780,"रमी खेळा आणि ₹2,00,000 जिंका! साइनअप बोनस ₹5,000 <URL>",spam,investment_betting,devanagari,28,train
+781,"अभिनंदन! तुम्ही ₹5,00,000 ची लॉटरी जिंकली आहे. बक्षीस मिळवण्यासाठी <PHONE> वर कॉल करा.",spam,lottery,devanagari,1,train
+782,"ATM मधून ₹25,000 काढले गेले. शिल्लक तपासण्यासाठी PNB ॲप वापरा.",ham,bank_alert,devanagari,49,train
+783,तुमचा OTP 106814 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+784,लॉगिनसाठी पडताळणी कोड: 391369. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+785,"₹2,350 गुंतवा आणि ७ दिवसांत दुप्पट मिळवा! १००% खात्रीशीर. <URL>",spam,investment_betting,devanagari,26,validation
+786,671858 हा तुमच्या AXIS व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+787,"अमित, रिपोर्ट आजपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+788,"सातारा मध्ये स्वप्नातील प्लॉट फक्त ₹25,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+789,"तुमच्या खात्यात ₹12,000 रिफंड जमा करायचा आहे. UPI PIN टाका <URL>",spam,kyc_phishing,devanagari,15,train
+790,"ऑफर! ₹50,000 च्या खरेदीवर भेटवस्तू मोफत. आजच या <URL>",spam,promotion,devanagari,34,train
+791,बारामती येथे आज मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+792,"अश्विनी, सोमवारीची मीटिंग रात्री ९:३० वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+793,"महावितरण: तुमचे या महिन्याचे वीज बिल ₹12,000 आहे. अधिकृत ॲपवरून भरता येईल.",ham,service,devanagari,52,train
+794,लॉगिनसाठी पडताळणी कोड: 452944. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+795,येताना साखर घेऊन ये प्लीज.,ham,personal,devanagari,38,train
+796,"सागर जी, तुम्ही कार जिंकली आहे! फक्त ₹1,500 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+797,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 201414 द्या.,ham,otp,devanagari,44,train
+798,"नवीन कोर्स सुरू, ५०% फी माफी! मर्यादित जागा. नोंदणी <URL>",spam,promotion,devanagari,35,test
+799,"ICICI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+800,शेअर मार्केट टिप्स मोफत! रोज ₹499 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>,spam,investment_betting,devanagari,27,test
+801,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त शुक्रवारी. भेट द्या: बारामती शोरूम",spam,promotion,devanagari,31,train
+802,"Kay re निलेश, आज yenar ahes na? Call kar",ham,personal,devanagari,40,train
+803,"रमी खेळा आणि ₹25,00,000 जिंका! साइनअप बोनस ₹5,000 <URL>",spam,investment_betting,devanagari,28,train
+804,"अरे पूजा, उद्या रात्री ९:३० वाजता भेटूया का?",ham,personal,devanagari,36,train
+805,पालकांसाठी सूचना: उद्या सकाळी १० वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+806,"प्रिय ग्राहक, तुमचे HDFC खाते आज बंद होईल. KYC अपडेट करण्यासाठी <URL> वर क्लिक करा",spam,kyc_phishing,devanagari,11,validation
+807,"वैशाली जी, तुम्ही कार जिंकली आहे! फक्त ₹2,350 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+808,191161 हा तुमच्या SBI व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+809,"तुमच्या SBI क्रेडिट कार्डचे ₹2,350 चे बिल उद्या देय आहे.",ham,bank_alert,devanagari,48,validation
+810,नाशिक बाजार समिती: उद्या कांदा लिलाव ११ वाजता सुरू होईल.,ham,community,devanagari,61,train
+811,बारामती बाजार समिती: शुक्रवारी कांदा लिलाव संध्याकाळी ६ वाजता सुरू होईल.,ham,community,devanagari,61,train
+812,"SBI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+813,"पुणे मध्ये स्वप्नातील प्लॉट फक्त ₹25,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+814,"शेतकरी बांधवांसाठी ०% व्याजाने ₹25,00,000 कर्ज. फाईल चार्ज ₹1,500 पाठवा <PHONE>",spam,loan,devanagari,9,train
+815,सोसायटीची बैठक सोमवारी ११ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+816,तुमचा OTP 329258 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+817,सोसायटीची बैठक आज रात्री ९:३० वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+818,543143 हा तुमच्या BOI व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+819,बारामती बाजार समिती: उद्या कांदा लिलाव दुपारी २ वाजता सुरू होईल.,ham,community,devanagari,61,train
+820,लाईट कनेक्शन ५ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹499 भरा <URL>,spam,electricity_scam,devanagari,19,validation
+821,"अरे अमित, सोमवारी ५ वाजता भेटूया का?",ham,personal,devanagari,36,train
+822,"शेतकरी बांधवांसाठी ०% व्याजाने ₹25,00,000 कर्ज. फाईल चार्ज ₹2,350 पाठवा <PHONE>",spam,loan,devanagari,9,train
+823,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त रविवारी. भेट द्या: बारामती शोरूम",spam,promotion,devanagari,31,train
+824,तुमच्या खात्यात ₹499 रिफंड जमा करायचा आहे. UPI PIN टाका <URL>,spam,kyc_phishing,devanagari,15,train
+825,तुमचा OTP 216739 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+826,तुमच्या AXIS खात्यातून ₹999 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.,ham,bank_alert,devanagari,46,train
+827,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹25,000. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+828,"पुणे मध्ये स्वप्नातील प्लॉट फक्त ₹2,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+829,डॉ. कुलकर्णी यांची अपॉइंटमेंट सोमवारी सकाळी १० वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+830,"शेतकरी बांधवांसाठी ०% व्याजाने ₹2,00,000 कर्ज. फाईल चार्ज ₹2,350 पाठवा <PHONE>",spam,loan,devanagari,9,train
+831,"शेतकरी बांधवांसाठी ०% व्याजाने ₹1,00,000 कर्ज. फाईल चार्ज ₹1,500 पाठवा <PHONE>",spam,loan,devanagari,9,train
+832,"कोणतेही कागदपत्र न देता ₹1,00,000 पर्यंत कर्ज ५ मिनिटांत! आजच अर्ज करा <URL>",spam,loan,devanagari,6,train
+833,कोल्हापूर येथे परवा मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+834,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 216739 द्या.,ham,otp,devanagari,44,train
+835,"ATM मधून ₹2,350 काढले गेले. शिल्लक तपासण्यासाठी HDFC ॲप वापरा.",ham,bank_alert,devanagari,49,train
+836,"कोल्हापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹12,000. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+837,"ATM मधून ₹12,000 काढले गेले. शिल्लक तपासण्यासाठी SBI ॲप वापरा.",ham,bank_alert,devanagari,49,train
+838,"Kay re सागर, परवा yenar ahes na? Call kar",ham,personal,devanagari,40,train
+839,"रमी खेळा आणि ₹10,00,000 जिंका! साइनअप बोनस ₹2,350 <URL>",spam,investment_betting,devanagari,28,train
+840,फक्त व्हिडिओ लाईक करा आणि पैसे मिळवा. दररोज ₹999 पर्यंत कमाई. जॉईन करा <URL>,spam,job_scam,devanagari,23,validation
+841,"तुमचे ₹12,000 वीज बिल थकीत दाखवत आहे. कनेक्शन वाचवण्यासाठी हे ॲप डाउनलोड करा <URL>",spam,electricity_scam,devanagari,18,train
+842,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 145561 द्या.,ham,otp,devanagari,44,train
+843,"Ghari basun part time kaam, roj ₹1,500 kamai. Message kara <PHONE>",spam,job_scam,roman,25,train
+844,"तुमच्या HDFC खात्यातून ₹1,500 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+845,"स्नेहा, आजची मीटिंग दुपारी २ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+846,"गणेश, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹5,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+847,"राहुल, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹5,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+848,Tumcha OTP 900581 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+849,"रमी खेळा आणि ₹10,00,000 जिंका! साइनअप बोनस ₹1,500 <URL>",spam,investment_betting,devanagari,28,train
+850,"सागर, रिपोर्ट रविवारीपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+851,"आई, मी रात्री ९:३० वाजता घरी पोहोचेन. जेवायला थांबू नकोस.",ham,personal,devanagari,37,validation
+852,"तुमच्या BOI खात्यातून ₹2,350 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+853,"HDFC: तुमचा ₹1,500 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+854,Tumcha OTP 216739 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+855,"पूजा, परवाची मीटिंग सकाळी १० वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+856,येताना दूध घेऊन ये प्लीज.,ham,personal,devanagari,38,train
+857,PNB अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>,spam,kyc_phishing,devanagari,13,test
+858,SBI अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>,spam,kyc_phishing,devanagari,13,test
+859,"Instant loan ₹2,00,000 paryant, kagadpatra nako. Aatach apply kara <URL>",spam,loan,roman,10,validation
+860,लाईट कनेक्शन ११ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹499 भरा <URL>,spam,electricity_scam,devanagari,19,validation
+861,"Kay re गणेश, रविवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+862,"लाईट कनेक्शन सकाळी १० वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹25,000 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+863,सातारा बाजार समिती: आज कांदा लिलाव संध्याकाळी ६ वाजता सुरू होईल.,ham,community,devanagari,61,train
+864,"रमी खेळा आणि ₹5,00,000 जिंका! साइनअप बोनस ₹499 <URL>",spam,investment_betting,devanagari,28,train
+865,Tumcha OTP 391704 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+866,सातारा बाजार समिती: रविवारी कांदा लिलाव ११ वाजता सुरू होईल.,ham,community,devanagari,61,train
+867,"तुमच्या PNB क्रेडिट कार्डचे ₹1,500 चे बिल परवा देय आहे.",ham,bank_alert,devanagari,48,validation
+868,सोसायटीची बैठक उद्या रात्री ९:३० वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+869,सांगली बाजार समिती: आज कांदा लिलाव ५ वाजता सुरू होईल.,ham,community,devanagari,61,train
+870,HDFC: तुमच्या खात्यात ₹499 जमा झाले आहेत.,ham,bank_alert,devanagari,47,test
+871,"HDFC: तुमचा ₹25,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+872,पुणे येथे आज मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+873,"CIBIL खराब आहे? काळजी नको! ₹1,500 भरा आणि ₹1,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+874,809570 हा तुमच्या HDFC व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+875,"अश्विनी, तुमचे ₹2,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+876,पुणे बाजार समिती: रविवारी कांदा लिलाव सकाळी १० वाजता सुरू होईल.,ham,community,devanagari,61,train
+877,"तुमच्या AXIS खात्यातून ₹5,000 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+878,AXIS अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>,spam,kyc_phishing,devanagari,13,test
+879,बारामती येथे शुक्रवारी मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+880,"सागर, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹1,500 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+881,"PNB: तुमच्या खात्यात ₹25,000 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+882,हवामान अंदाज: कोल्हापूर परिसरात आज पावसाची शक्यता.,ham,community,devanagari,64,train
+883,"वैशाली, रिपोर्ट आजपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+884,"BOI: तुमचा ₹1,500 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+885,"तुमच्या PNB क्रेडिट कार्डचे ₹25,000 चे बिल रविवारी देय आहे.",ham,bank_alert,devanagari,48,validation
+886,"CIBIL खराब आहे? काळजी नको! ₹499 भरा आणि ₹1,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+887,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹2,350. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+888,"तुमच्या PNB क्रेडिट कार्डचे ₹50,000 चे बिल परवा देय आहे.",ham,bank_alert,devanagari,48,validation
+889,"अरे गणेश, रविवारी सकाळी १० वाजता भेटूया का?",ham,personal,devanagari,36,train
+890,तुमचा रिचार्ज उद्या संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.,ham,service,devanagari,55,test
+891,हवामान अंदाज: कोल्हापूर परिसरात रविवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+892,"कोणतेही कागदपत्र न देता ₹25,00,000 पर्यंत कर्ज ५ मिनिटांत! आजच अर्ज करा <URL>",spam,loan,devanagari,6,train
+893,"तुमच्या PNB क्रेडिट कार्डचे ₹50,000 चे बिल रविवारी देय आहे.",ham,bank_alert,devanagari,48,validation
+894,"बारामती मध्ये स्वप्नातील प्लॉट फक्त ₹1,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+895,"CIBIL खराब आहे? काळजी नको! ₹999 भरा आणि ₹1,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+896,सोसायटीची बैठक रविवारी सकाळी १० वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+897,Tumcha OTP 877572 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+898,"पूजा, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹50,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+899,"ATM मधून ₹50,000 काढले गेले. शिल्लक तपासण्यासाठी ICICI ॲप वापरा.",ham,bank_alert,devanagari,49,train
+900,"Kay re अमित, परवा yenar ahes na? Call kar",ham,personal,devanagari,40,train
+901,"राहुल, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+902,Tumcha OTP 988662 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+903,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹999. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+904,"अमित जी, तुम्ही कार जिंकली आहे! फक्त ₹12,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+905,"ATM मधून ₹12,000 काढले गेले. शिल्लक तपासण्यासाठी AXIS ॲप वापरा.",ham,bank_alert,devanagari,49,train
+906,"CIBIL खराब आहे? काळजी नको! ₹999 भरा आणि ₹2,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+907,"निलेश जी, तुम्ही कार जिंकली आहे! फक्त ₹499 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+908,लाईट कनेक्शन दुपारी २ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹999 भरा <URL>,spam,electricity_scam,devanagari,19,validation
+909,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 872246 द्या.,ham,otp,devanagari,44,train
+910,"महावितरण: तुमचे या महिन्याचे वीज बिल ₹50,000 आहे. अधिकृत ॲपवरून भरता येईल.",ham,service,devanagari,52,train
+911,"तुमच्या खात्यात ₹50,000 रिफंड जमा करायचा आहे. UPI PIN टाका <URL>",spam,kyc_phishing,devanagari,15,train
+912,लॉगिनसाठी पडताळणी कोड: 356787. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+913,सोसायटीची बैठक आज संध्याकाळी ६ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+914,लॉगिनसाठी पडताळणी कोड: 343962. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+915,"Kay re अमित, सोमवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+916,"प्रिया जी, तुम्ही कार जिंकली आहे! फक्त ₹499 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+917,लॉगिनसाठी पडताळणी कोड: 460663. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+918,"CIBIL खराब आहे? काळजी नको! ₹999 भरा आणि ₹10,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+919,"शेतकरी बांधवांसाठी ०% व्याजाने ₹5,00,000 कर्ज. फाईल चार्ज ₹999 पाठवा <PHONE>",spam,loan,devanagari,9,train
+920,"रमी खेळा आणि ₹1,00,000 जिंका! साइनअप बोनस ₹499 <URL>",spam,investment_betting,devanagari,28,train
+921,"घरबसल्या मोबाईलवर काम करा आणि रोज ₹12,000 कमवा! WhatsApp <PHONE>",spam,job_scam,devanagari,21,train
+922,"प्रिया जी, तुम्ही कार जिंकली आहे! फक्त ₹1,500 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+923,"पुणे येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹50,000. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+924,ICICI: तुमच्या खात्यात ₹499 जमा झाले आहेत.,ham,bank_alert,devanagari,47,test
+925,"प्रिया, तुमचे ₹10,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+926,सोसायटीची बैठक सोमवारी रात्री ९:३० वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+927,"राहुल, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹2,350 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+928,"कोल्हापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹999. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+929,"BOI: तुमचा ₹25,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+930,"Abhinandan! Tumhi ₹10,00,000 che bakshis jinkle aahe. Aajach <PHONE> var call kara",spam,lottery,roman,5,validation
+931,हवामान अंदाज: कोल्हापूर परिसरात उद्या पावसाची शक्यता.,ham,community,devanagari,64,train
+932,सोसायटीची बैठक रविवारी रात्री ९:३० वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+933,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 900581 द्या.,ham,otp,devanagari,44,train
+934,तुमचा OTP 542417 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+935,"पूजा, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+936,तुमचा OTP 145561 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+937,डॉ. कुलकर्णी यांची अपॉइंटमेंट रविवारी ११ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+938,"सागर, तुमचे ₹5,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+939,"नाशिक मध्ये स्वप्नातील प्लॉट फक्त ₹10,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+940,"बारामती मध्ये स्वप्नातील प्लॉट फक्त ₹25,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+941,"₹50,000 गुंतवा आणि ७ दिवसांत दुप्पट मिळवा! १००% खात्रीशीर. <URL>",spam,investment_betting,devanagari,26,validation
+942,"रमी खेळा आणि ₹2,00,000 जिंका! साइनअप बोनस ₹25,000 <URL>",spam,investment_betting,devanagari,28,train
+943,पालकांसाठी सूचना: रविवारी ११ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+944,"अरे वैशाली, परवा ५ वाजता भेटूया का?",ham,personal,devanagari,36,train
+945,"गणेश, रिपोर्ट परवापर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+946,"अश्विनी, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹5,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+947,"स्नेहा, आजची मीटिंग ११ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+948,Tumcha OTP 325772 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+949,डॉ. कुलकर्णी यांची अपॉइंटमेंट शुक्रवारी रात्री ९:३० वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+950,106814 हा तुमच्या ICICI व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+951,येताना औषधं घेऊन ये प्लीज.,ham,personal,devanagari,38,train
+952,"अरे गणेश, आज दुपारी २ वाजता भेटूया का?",ham,personal,devanagari,36,train
+953,हवामान अंदाज: नाशिक परिसरात शुक्रवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+954,"₹25,000 गुंतवा आणि ७ दिवसांत दुप्पट मिळवा! १००% खात्रीशीर. <URL>",spam,investment_betting,devanagari,26,validation
+955,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त परवा. भेट द्या: पुणे शोरूम",spam,promotion,devanagari,31,train
+956,तुमच्या PNB खात्यातून ₹499 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.,ham,bank_alert,devanagari,46,train
+957,"घरबसल्या मोबाईलवर काम करा आणि रोज ₹25,000 कमवा! WhatsApp <PHONE>",spam,job_scam,devanagari,21,train
+958,कोल्हापूर येथे शुक्रवारी मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+959,"Ghari basun part time kaam, roj ₹999 kamai. Message kara <PHONE>",spam,job_scam,roman,25,train
+960,"अश्विनी जी, तुम्ही कार जिंकली आहे! फक्त ₹50,000 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+961,"तुमच्या AXIS क्रेडिट कार्डचे ₹50,000 चे बिल उद्या देय आहे.",ham,bank_alert,devanagari,48,validation
+962,डॉ. कुलकर्णी यांची अपॉइंटमेंट सोमवारी दुपारी २ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+963,"ऑफर! ₹5,000 च्या खरेदीवर भेटवस्तू मोफत. आजच या <URL>",spam,promotion,devanagari,34,train
+964,"रमी खेळा आणि ₹1,00,000 जिंका! साइनअप बोनस ₹999 <URL>",spam,investment_betting,devanagari,28,train
+965,"SBI: तुमचा ₹25,000 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+966,"लाईट कनेक्शन दुपारी २ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹5,000 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+967,"अरे स्नेहा, परवा दुपारी २ वाजता भेटूया का?",ham,personal,devanagari,36,train
+968,"शेतकरी बांधवांसाठी ०% व्याजाने ₹10,00,000 कर्ज. फाईल चार्ज ₹50,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+969,तुमचा OTP 895667 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+970,पालकांसाठी सूचना: आज ५ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+971,"गणेश, रिपोर्ट शुक्रवारीपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+972,तुमच्या HDFC खात्यातून ₹499 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.,ham,bank_alert,devanagari,46,train
+973,AXIS: तुमच्या खात्यात ₹999 जमा झाले आहेत.,ham,bank_alert,devanagari,47,test
+974,Tumcha OTP 391369 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+975,"SBI: तुमचा ₹1,500 चा EMI यशस्वीरित्या भरला गेला.",ham,bank_alert,devanagari,50,train
+976,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 542417 द्या.,ham,otp,devanagari,44,train
+977,"लाईट कनेक्शन ५ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹25,000 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+978,सोसायटीची बैठक उद्या ११ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+979,पालकांसाठी सूचना: उद्या ११ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+980,हवामान अंदाज: फलटण परिसरात सोमवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+981,सोसायटीची बैठक शुक्रवारी संध्याकाळी ६ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+982,कॉलेजची फी ₹499 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.,ham,school_work,devanagari,60,test
+983,"Kay re स्नेहा, आज yenar ahes na? Call kar",ham,personal,devanagari,40,train
+984,बारामती बाजार समिती: रविवारी कांदा लिलाव दुपारी २ वाजता सुरू होईल.,ham,community,devanagari,61,train
+985,"राहुल, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹50,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+986,"सांगली मध्ये स्वप्नातील प्लॉट फक्त ₹25,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+987,"ICICI: तुमच्या खात्यात ₹2,350 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+988,832052 हा तुमच्या AXIS व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+989,"शेअर मार्केट टिप्स मोफत! रोज ₹50,000 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>",spam,investment_betting,devanagari,27,test
+990,तुमचे ₹499 वीज बिल थकीत दाखवत आहे. कनेक्शन वाचवण्यासाठी हे ॲप डाउनलोड करा <URL>,spam,electricity_scam,devanagari,18,train
+991,पुणे येथे उद्या मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+992,"KBC कडून खुशखबर: तुमच्या नंबरला ₹2,00,000 बक्षीस लागले. WhatsApp करा <PHONE>",spam,lottery,devanagari,3,test
+993,डॉ. कुलकर्णी यांची अपॉइंटमेंट आज सकाळी १० वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+994,"तुमच्या ICICI खात्यातून ₹1,500 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+995,लॉगिनसाठी पडताळणी कोड: 733052. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+996,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 106814 द्या.,ham,otp,devanagari,44,train
+997,पालकांसाठी सूचना: आज सकाळी १० वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+998,"वैशाली, मी बारामती ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+999,"बारामती येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹1,500. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+1000,"पूजा, रिपोर्ट परवापर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+1001,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 944962 द्या.,ham,otp,devanagari,44,train
+1002,"राहुल जी, तुम्ही कार जिंकली आहे! फक्त ₹1,500 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+1003,"तुमच्या खात्यात ₹1,500 रिफंड जमा करायचा आहे. UPI PIN टाका <URL>",spam,kyc_phishing,devanagari,15,train
+1004,"सोलापूर मध्ये स्वप्नातील प्लॉट फक्त ₹25,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+1005,पालकांसाठी सूचना: रविवारी दुपारी २ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+1006,हवामान अंदाज: नाशिक परिसरात रविवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+1007,832052 हा तुमच्या SBI व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+1008,"तुमच्या खात्यात ₹5,000 रिफंड जमा करायचा आहे. UPI PIN टाका <URL>",spam,kyc_phishing,devanagari,15,train
+1009,हवामान अंदाज: सातारा परिसरात सोमवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+1010,"रमी खेळा आणि ₹1,00,000 जिंका! साइनअप बोनस ₹1,500 <URL>",spam,investment_betting,devanagari,28,train
+1011,BOI: तुमच्या खात्यात ₹999 जमा झाले आहेत.,ham,bank_alert,devanagari,47,test
+1012,"लाईट कनेक्शन दुपारी २ वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹12,000 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+1013,"राहुल, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+1014,डॉ. कुलकर्णी यांची अपॉइंटमेंट रविवारी ५ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+1015,फलटण येथे शुक्रवारी मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+1016,डॉ. कुलकर्णी यांची अपॉइंटमेंट उद्या संध्याकाळी ६ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+1017,"तुमच्या BOI खात्यातून ₹5,000 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+1018,"फलटण येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹999. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+1019,डॉ. कुलकर्णी यांची अपॉइंटमेंट परवा सकाळी १० वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+1020,लॉगिनसाठी पडताळणी कोड: 865179. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+1021,"SBI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+1022,"सागर, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+1023,"शेतकरी बांधवांसाठी ०% व्याजाने ₹25,00,000 कर्ज. फाईल चार्ज ₹5,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+1024,डॉ. कुलकर्णी यांची अपॉइंटमेंट सोमवारी ५ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+1025,हवामान अंदाज: फलटण परिसरात रविवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+1026,बारामती येथे परवा मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+1027,"अश्विनी, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+1028,लॉगिनसाठी पडताळणी कोड: 543143. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+1029,ऑफर! ₹499 च्या खरेदीवर भेटवस्तू मोफत. आजच या <URL>,spam,promotion,devanagari,34,train
+1030,"प्रिय ग्राहक, तुमचे ICICI खाते आज बंद होईल. KYC अपडेट करण्यासाठी <URL> वर क्लिक करा",spam,kyc_phishing,devanagari,11,validation
+1031,पालकांसाठी सूचना: शुक्रवारी संध्याकाळी ६ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+1032,डॉ. कुलकर्णी यांची अपॉइंटमेंट शुक्रवारी सकाळी १० वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+1033,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+1034,"फलटण येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹12,000. संपर्क <PHONE>",spam,job_scam,devanagari,24,test
+1035,"CIBIL खराब आहे? काळजी नको! ₹499 भरा आणि ₹5,00,000 कर्ज मिळवा. संपर्क <PHONE>",spam,loan,devanagari,8,test
+1036,"लाईट कनेक्शन रात्री ९:३० वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹50,000 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+1037,343962 हा तुमच्या PNB व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+1038,हवामान अंदाज: सोलापूर परिसरात शुक्रवारी पावसाची शक्यता.,ham,community,devanagari,64,train
+1039,तुमचा गॅस सिलिंडर बुक झाला आहे. उद्या घरी पोहोचेल.,ham,service,devanagari,54,train
+1040,तुमचा OTP 671412 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+1041,"AXIS: तुमच्या खात्यात ₹2,350 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+1042,"प्रिया, तुमचे ₹1,00,000 चे पर्सनल लोन मंजूर झाले आहे. रक्कम मिळवण्यासाठी <URL> उघडा",spam,loan,devanagari,7,train
+1043,"फक्त व्हिडिओ लाईक करा आणि पैसे मिळवा. दररोज ₹12,000 पर्यंत कमाई. जॉईन करा <URL>",spam,job_scam,devanagari,23,validation
+1044,सोसायटीची बैठक उद्या संध्याकाळी ६ वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+1045,"Instant loan ₹25,00,000 paryant, kagadpatra nako. Aatach apply kara <URL>",spam,loan,roman,10,validation
+1046,"वैशाली, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+1047,131244 हा तुमच्या ICICI व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+1048,येताना भाजी घेऊन ये प्लीज.,ham,personal,devanagari,38,train
+1049,पालकांसाठी सूचना: शुक्रवारी ५ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+1050,"तुमच्या AXIS खात्यातून ₹2,350 वजा झाले. हा व्यवहार तुम्ही केला नसल्यास बँकेशी संपर्क साधा.",ham,bank_alert,devanagari,46,train
+1051,"राहुल, परवाची मीटिंग रात्री ९:३० वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+1052,लॉगिनसाठी पडताळणी कोड: 216739. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+1053,"अश्विनी, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹25,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+1054,"तुमच्या AXIS क्रेडिट कार्डचे ₹5,000 चे बिल परवा देय आहे.",ham,bank_alert,devanagari,48,validation
+1055,Tumcha OTP 733052 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+1056,लॉगिनसाठी पडताळणी कोड: 850800. बँक कधीही हा कोड विचारत नाही.,ham,otp,devanagari,43,train
+1057,"शेअर मार्केट टिप्स मोफत! रोज ₹1,500 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>",spam,investment_betting,devanagari,27,test
+1058,"निलेश, उद्याची मीटिंग दुपारी २ वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+1059,"प्रिय ग्राहक, तुमचे BOI खाते आज बंद होईल. KYC अपडेट करण्यासाठी <URL> वर क्लिक करा",spam,kyc_phishing,devanagari,11,validation
+1060,पुणे बाजार समिती: सोमवारी कांदा लिलाव दुपारी २ वाजता सुरू होईल.,ham,community,devanagari,61,train
+1061,कोल्हापूर येथे उद्या मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+1062,"अश्विनी जी, तुम्ही कार जिंकली आहे! फक्त ₹1,500 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+1063,"लाईट कनेक्शन सकाळी १० वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹50,000 भरा <URL>",spam,electricity_scam,devanagari,19,validation
+1064,"वैशाली जी, तुम्ही कार जिंकली आहे! फक्त ₹499 प्रोसेसिंग फी भरा आणि बक्षीस घ्या <URL>",spam,lottery,devanagari,4,train
+1065,पालकांसाठी सूचना: सोमवारी सकाळी १० वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+1066,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 198246 द्या.,ham,otp,devanagari,44,train
+1067,हवामान अंदाज: सातारा परिसरात परवा पावसाची शक्यता.,ham,community,devanagari,64,train
+1068,हवामान अंदाज: सोलापूर परिसरात परवा पावसाची शक्यता.,ham,community,devanagari,64,train
+1069,"Kay re स्नेहा, सोमवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+1070,"ATM मधून ₹25,000 काढले गेले. शिल्लक तपासण्यासाठी ICICI ॲप वापरा.",ham,bank_alert,devanagari,49,train
+1071,"अमित, रिपोर्ट उद्यापर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+1072,"Kay re गणेश, सोमवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+1073,तुमचा OTP 948749 आहे. तो कोणालाही सांगू नका.,ham,otp,devanagari,41,train
+1074,"आई, मी ११ वाजता घरी पोहोचेन. जेवायला थांबू नकोस.",ham,personal,devanagari,37,validation
+1075,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 876646 द्या.,ham,otp,devanagari,44,train
+1076,"अरे पूजा, सोमवारी संध्याकाळी ६ वाजता भेटूया का?",ham,personal,devanagari,36,train
+1077,ऑर्डर घेताना डिलिव्हरी बॉयला OTP 671412 द्या.,ham,otp,devanagari,44,train
+1078,"AXIS: तुमच्या खात्यात ₹5,000 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+1079,लाईट कनेक्शन रात्री ९:३० वाजता तोडले जाईल. टाळण्यासाठी या लिंकवर ₹999 भरा <URL>,spam,electricity_scam,devanagari,19,validation
+1080,"शेअर मार्केट टिप्स मोफत! रोज ₹2,350 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>",spam,investment_betting,devanagari,27,test
+1081,"Kay re प्रिया, शुक्रवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+1082,तुमचे पार्सल रविवारी डिलिव्हर होईल. ट्रॅक करा <URL>,ham,service,devanagari,51,train
+1083,"रमी खेळा आणि ₹2,00,000 जिंका! साइनअप बोनस ₹2,350 <URL>",spam,investment_betting,devanagari,28,train
+1084,सांगली येथे उद्या मोफत आरोग्य तपासणी शिबिर आहे.,ham,community,devanagari,63,test
+1085,"शेतकरी बांधवांसाठी ०% व्याजाने ₹5,00,000 कर्ज. फाईल चार्ज ₹50,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+1086,"तुमच्या BOI क्रेडिट कार्डचे ₹25,000 चे बिल परवा देय आहे.",ham,bank_alert,devanagari,48,validation
+1087,सातारा बाजार समिती: शुक्रवारी कांदा लिलाव ११ वाजता सुरू होईल.,ham,community,devanagari,61,train
+1088,543143 हा तुमच्या HDFC व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+1089,207175 हा तुमच्या HDFC व्यवहाराचा OTP आहे. १० मिनिटांसाठी वैध.,ham,otp,devanagari,42,test
+1090,"सातारा मध्ये स्वप्नातील प्लॉट फक्त ₹5,00,000 पासून! मोफत साइट व्हिजिटसाठी <PHONE>",spam,promotion,devanagari,32,validation
+1091,Tumcha OTP 201414 aahe. Konalahi share karu naka.,ham,otp,roman,45,validation
+1092,"पूजा, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹5,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+1093,पालकांसाठी सूचना: परवा ११ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+1094,"निलेश, मी पुणे ला निघालो आहे. पोहोचल्यावर फोन करतो.",ham,personal,devanagari,39,test
+1095,"निलेश, उद्याची मीटिंग सकाळी १० वाजता होणार आहे. वेळेवर या.",ham,school_work,devanagari,57,validation
+1096,"महा सेल! सर्व कपड्यांवर ७०% सूट, फक्त सोमवारी. भेट द्या: पुणे शोरूम",spam,promotion,devanagari,31,train
+1097,"Kay re अश्विनी, रविवारी yenar ahes na? Call kar",ham,personal,devanagari,40,train
+1098,"तुमच्या HDFC क्रेडिट कार्डचे ₹50,000 चे बिल परवा देय आहे.",ham,bank_alert,devanagari,48,validation
+1099,"शेतकरी बांधवांसाठी ०% व्याजाने ₹2,00,000 कर्ज. फाईल चार्ज ₹5,000 पाठवा <PHONE>",spam,loan,devanagari,9,train
+1100,"शेतकरी बांधवांसाठी ०% व्याजाने ₹10,00,000 कर्ज. फाईल चार्ज ₹1,500 पाठवा <PHONE>",spam,loan,devanagari,9,train
+1101,"अश्विनी, रिपोर्ट शुक्रवारीपर्यंत पाठवशील का?",ham,school_work,devanagari,59,train
+1102,डॉ. कुलकर्णी यांची अपॉइंटमेंट परवा संध्याकाळी ६ वाजता निश्चित झाली आहे.,ham,service,devanagari,53,validation
+1103,"PNB: तुमच्या खात्यात ₹5,000 जमा झाले आहेत.",ham,bank_alert,devanagari,47,test
+1104,पालकांसाठी सूचना: परवा दुपारी २ वाजता शाळेत पालक सभा आहे.,ham,school_work,devanagari,56,train
+1105,सोसायटीची बैठक परवा रात्री ९:३० वाजता आहे. सर्वांनी उपस्थित रहावे.,ham,community,devanagari,65,validation
+1106,"प्रिया, तुमची नोकरीसाठी निवड झाली आहे. पगार ₹25,000 रोज. नोंदणीसाठी <URL>",spam,job_scam,devanagari,22,train
+1107,हवामान अंदाज: बारामती परिसरात परवा पावसाची शक्यता.,ham,community,devanagari,64,train

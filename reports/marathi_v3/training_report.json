@@ -1,0 +1,2632 @@
+{
+  "candidate_results": {
+    "char_logistic_regression": {
+      "regularization_C": 2.0,
+      "selected": false,
+      "test": {
+        "accuracy": 0.8046511627906977,
+        "by_category_and_script": {
+          "category": {
+            "bank_alert": {
+              "accuracy": 0.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 30,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    30
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 1.0,
+              "false_positives": 30,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "community": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    30,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 30,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "electricity_scam": {
+              "accuracy": 0.0,
+              "confusion_matrix": {
+                "false_negative": 1,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 1,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 1
+            },
+            "investment_betting": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    8
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 8
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 8
+            },
+            "job_scam": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 30
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 30
+            },
+            "kyc_phishing": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    6
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 6
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 6
+            },
+            "loan": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 30
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 30
+            },
+            "lottery": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    5
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 5
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 5
+            },
+            "otp": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    30,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 30,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "personal": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    30,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 30,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "promotion": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 1
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 1
+            },
+            "school_work": {
+              "accuracy": 0.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 8,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 1.0,
+              "false_positives": 8,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 8
+            },
+            "service": {
+              "accuracy": 0.5,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 3,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 3,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.5,
+              "false_positives": 3,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 6
+            }
+          },
+          "script": {
+            "devanagari": {
+              "accuracy": 0.8046511627906977,
+              "confusion_matrix": {
+                "false_negative": 1,
+                "false_positive": 41,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    93,
+                    41
+                  ],
+                  [
+                    1,
+                    80
+                  ]
+                ],
+                "true_negative": 93,
+                "true_positive": 80
+              },
+              "f1": 0.7920792079207921,
+              "false_negatives": 1,
+              "false_positive_rate": 0.30597014925373134,
+              "false_positives": 41,
+              "precision": 0.6611570247933884,
+              "recall": 0.9876543209876543,
+              "sample_count": 215
+            },
+            "roman": {
+              "accuracy": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positive_rate": null,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "sample_count": 0,
+              "status": "not_evaluated_no_test_samples"
+            }
+          }
+        },
+        "confusion_matrix": {
+          "false_negative": 1,
+          "false_positive": 41,
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              93,
+              41
+            ],
+            [
+              1,
+              80
+            ]
+          ],
+          "true_negative": 93,
+          "true_positive": 80
+        },
+        "f1": 0.7920792079207921,
+        "false_negatives": 1,
+        "false_positive_rate": 0.30597014925373134,
+        "false_positives": 41,
+        "precision": 0.6611570247933884,
+        "recall": 0.9876543209876543,
+        "sample_count": 215
+      },
+      "test_scores_are_probabilities": true,
+      "title": "Character TF-IDF + Logistic Regression",
+      "validation": {
+        "accuracy": 0.9032258064516129,
+        "confusion_matrix": {
+          "false_negative": 0,
+          "false_positive": 24,
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              132,
+              24
+            ],
+            [
+              0,
+              92
+            ]
+          ],
+          "true_negative": 132,
+          "true_positive": 92
+        },
+        "f1": 0.8846153846153846,
+        "false_negatives": 0,
+        "false_positive_rate": 0.15384615384615385,
+        "false_positives": 24,
+        "precision": 0.7931034482758621,
+        "recall": 1.0,
+        "sample_count": 248,
+        "threshold": 0.45
+      }
+    },
+    "word_char_linear_svm": {
+      "regularization_C": 0.5,
+      "selected": true,
+      "test": {
+        "accuracy": 0.6558139534883721,
+        "by_category_and_script": {
+          "category": {
+            "bank_alert": {
+              "accuracy": 0.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 30,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    30
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 1.0,
+              "false_positives": 30,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "community": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    30,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 30,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "electricity_scam": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 1
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 1
+            },
+            "investment_betting": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    8
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 8
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 8
+            },
+            "job_scam": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 30
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 30
+            },
+            "kyc_phishing": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    6
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 6
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 6
+            },
+            "loan": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 30
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 30
+            },
+            "lottery": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    5
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 5
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 5
+            },
+            "otp": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    30,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 30,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "personal": {
+              "accuracy": 0.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 30,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    30
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 1.0,
+              "false_positives": 30,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "promotion": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 1
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 1
+            },
+            "school_work": {
+              "accuracy": 0.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 8,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 1.0,
+              "false_positives": 8,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 8
+            },
+            "service": {
+              "accuracy": 0.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 6,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    6
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 1.0,
+              "false_positives": 6,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 6
+            }
+          },
+          "script": {
+            "devanagari": {
+              "accuracy": 0.6558139534883721,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 74,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    60,
+                    74
+                  ],
+                  [
+                    0,
+                    81
+                  ]
+                ],
+                "true_negative": 60,
+                "true_positive": 81
+              },
+              "f1": 0.6864406779661016,
+              "false_negatives": 0,
+              "false_positive_rate": 0.5522388059701493,
+              "false_positives": 74,
+              "precision": 0.5225806451612903,
+              "recall": 1.0,
+              "sample_count": 215
+            },
+            "roman": {
+              "accuracy": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positive_rate": null,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "sample_count": 0,
+              "status": "not_evaluated_no_test_samples"
+            }
+          }
+        },
+        "confusion_matrix": {
+          "false_negative": 0,
+          "false_positive": 74,
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              60,
+              74
+            ],
+            [
+              0,
+              81
+            ]
+          ],
+          "true_negative": 60,
+          "true_positive": 81
+        },
+        "f1": 0.6864406779661016,
+        "false_negatives": 0,
+        "false_positive_rate": 0.5522388059701493,
+        "false_positives": 74,
+        "precision": 0.5225806451612903,
+        "recall": 1.0,
+        "sample_count": 215
+      },
+      "test_scores_are_probabilities": false,
+      "title": "Word + Character TF-IDF + Linear SVM",
+      "validation": {
+        "accuracy": 0.9717741935483871,
+        "confusion_matrix": {
+          "false_negative": 0,
+          "false_positive": 7,
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              149,
+              7
+            ],
+            [
+              0,
+              92
+            ]
+          ],
+          "true_negative": 149,
+          "true_positive": 92
+        },
+        "f1": 0.9633507853403142,
+        "false_negatives": 0,
+        "false_positive_rate": 0.04487179487179487,
+        "false_positives": 7,
+        "precision": 0.9292929292929293,
+        "recall": 1.0,
+        "sample_count": 248,
+        "threshold": -0.156
+      }
+    },
+    "word_char_logistic_regression": {
+      "regularization_C": 2.0,
+      "selected": false,
+      "test": {
+        "accuracy": 0.6558139534883721,
+        "by_category_and_script": {
+          "category": {
+            "bank_alert": {
+              "accuracy": 0.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 30,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    30
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 1.0,
+              "false_positives": 30,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "community": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    30,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 30,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "electricity_scam": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 1
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 1
+            },
+            "investment_betting": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    8
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 8
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 8
+            },
+            "job_scam": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 30
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 30
+            },
+            "kyc_phishing": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    6
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 6
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 6
+            },
+            "loan": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 30
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 30
+            },
+            "lottery": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    5
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 5
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 5
+            },
+            "otp": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    30,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 30,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "personal": {
+              "accuracy": 0.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 30,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    30
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 1.0,
+              "false_positives": 30,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "promotion": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 1
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 1
+            },
+            "school_work": {
+              "accuracy": 0.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 8,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 1.0,
+              "false_positives": 8,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 8
+            },
+            "service": {
+              "accuracy": 0.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 6,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    6
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 1.0,
+              "false_positives": 6,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 6
+            }
+          },
+          "script": {
+            "devanagari": {
+              "accuracy": 0.6558139534883721,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 74,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    60,
+                    74
+                  ],
+                  [
+                    0,
+                    81
+                  ]
+                ],
+                "true_negative": 60,
+                "true_positive": 81
+              },
+              "f1": 0.6864406779661016,
+              "false_negatives": 0,
+              "false_positive_rate": 0.5522388059701493,
+              "false_positives": 74,
+              "precision": 0.5225806451612903,
+              "recall": 1.0,
+              "sample_count": 215
+            },
+            "roman": {
+              "accuracy": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positive_rate": null,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "sample_count": 0,
+              "status": "not_evaluated_no_test_samples"
+            }
+          }
+        },
+        "confusion_matrix": {
+          "false_negative": 0,
+          "false_positive": 74,
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              60,
+              74
+            ],
+            [
+              0,
+              81
+            ]
+          ],
+          "true_negative": 60,
+          "true_positive": 81
+        },
+        "f1": 0.6864406779661016,
+        "false_negatives": 0,
+        "false_positive_rate": 0.5522388059701493,
+        "false_positives": 74,
+        "precision": 0.5225806451612903,
+        "recall": 1.0,
+        "sample_count": 215
+      },
+      "test_scores_are_probabilities": true,
+      "title": "Word + Character TF-IDF + Logistic Regression",
+      "validation": {
+        "accuracy": 0.9435483870967742,
+        "confusion_matrix": {
+          "false_negative": 0,
+          "false_positive": 14,
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              142,
+              14
+            ],
+            [
+              0,
+              92
+            ]
+          ],
+          "true_negative": 142,
+          "true_positive": 92
+        },
+        "f1": 0.9292929292929293,
+        "false_negatives": 0,
+        "false_positive_rate": 0.08974358974358974,
+        "false_positives": 14,
+        "precision": 0.8679245283018868,
+        "recall": 1.0,
+        "sample_count": 248,
+        "threshold": 0.4
+      }
+    },
+    "word_logistic_regression": {
+      "regularization_C": 2.0,
+      "selected": false,
+      "test": {
+        "accuracy": 0.6558139534883721,
+        "by_category_and_script": {
+          "category": {
+            "bank_alert": {
+              "accuracy": 0.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 30,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    30
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 1.0,
+              "false_positives": 30,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "community": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    30,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 30,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "electricity_scam": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 1
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 1
+            },
+            "investment_betting": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    8
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 8
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 8
+            },
+            "job_scam": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 30
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 30
+            },
+            "kyc_phishing": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    6
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 6
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 6
+            },
+            "loan": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 30
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 30
+            },
+            "lottery": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    5
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 5
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 5
+            },
+            "otp": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    30,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 30,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "personal": {
+              "accuracy": 0.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 30,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    30
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 1.0,
+              "false_positives": 30,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 30
+            },
+            "promotion": {
+              "accuracy": 1.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 0,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 1
+              },
+              "f1": 1.0,
+              "false_negatives": 0,
+              "false_positive_rate": 0.0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "sample_count": 1
+            },
+            "school_work": {
+              "accuracy": 0.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 8,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 1.0,
+              "false_positives": 8,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 8
+            },
+            "service": {
+              "accuracy": 0.0,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 6,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    0,
+                    6
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "true_negative": 0,
+                "true_positive": 0
+              },
+              "f1": 0.0,
+              "false_negatives": 0,
+              "false_positive_rate": 1.0,
+              "false_positives": 6,
+              "precision": 0.0,
+              "recall": 0.0,
+              "sample_count": 6
+            }
+          },
+          "script": {
+            "devanagari": {
+              "accuracy": 0.6558139534883721,
+              "confusion_matrix": {
+                "false_negative": 0,
+                "false_positive": 74,
+                "labels": [
+                  "ham",
+                  "spam"
+                ],
+                "matrix": [
+                  [
+                    60,
+                    74
+                  ],
+                  [
+                    0,
+                    81
+                  ]
+                ],
+                "true_negative": 60,
+                "true_positive": 81
+              },
+              "f1": 0.6864406779661016,
+              "false_negatives": 0,
+              "false_positive_rate": 0.5522388059701493,
+              "false_positives": 74,
+              "precision": 0.5225806451612903,
+              "recall": 1.0,
+              "sample_count": 215
+            },
+            "roman": {
+              "accuracy": null,
+              "f1": null,
+              "false_negatives": 0,
+              "false_positive_rate": null,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "sample_count": 0,
+              "status": "not_evaluated_no_test_samples"
+            }
+          }
+        },
+        "confusion_matrix": {
+          "false_negative": 0,
+          "false_positive": 74,
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              60,
+              74
+            ],
+            [
+              0,
+              81
+            ]
+          ],
+          "true_negative": 60,
+          "true_positive": 81
+        },
+        "f1": 0.6864406779661016,
+        "false_negatives": 0,
+        "false_positive_rate": 0.5522388059701493,
+        "false_positives": 74,
+        "precision": 0.5225806451612903,
+        "recall": 1.0,
+        "sample_count": 215
+      },
+      "test_scores_are_probabilities": true,
+      "title": "Word TF-IDF + Logistic Regression",
+      "validation": {
+        "accuracy": 0.9395161290322581,
+        "confusion_matrix": {
+          "false_negative": 0,
+          "false_positive": 15,
+          "labels": [
+            "ham",
+            "spam"
+          ],
+          "matrix": [
+            [
+              141,
+              15
+            ],
+            [
+              0,
+              92
+            ]
+          ],
+          "true_negative": 141,
+          "true_positive": 92
+        },
+        "f1": 0.9246231155778895,
+        "false_negatives": 0,
+        "false_positive_rate": 0.09615384615384616,
+        "false_positives": 15,
+        "precision": 0.8598130841121495,
+        "recall": 1.0,
+        "sample_count": 248,
+        "threshold": 0.35
+      }
+    }
+  },
+  "comparison_to_compatible_baseline": {
+    "accuracy_increased": false,
+    "test_accuracy_increased": false,
+    "test_spam_recall_increased": true
+  },
+  "existing_baseline": {
+    "class_mapping": {
+      "0": "ham",
+      "1": "spam"
+    },
+    "classes": [
+      "0",
+      "1"
+    ],
+    "incompatible_baselines_not_compared": [
+      {
+        "classes": [
+          "Legitimate",
+          "General Spam",
+          "Scam / Fraud"
+        ],
+        "path": "ml/models/three_class_model.joblib",
+        "reason": "three-class safety/spam/scam meanings do not match binary spam/ham labels"
+      },
+      {
+        "classes": [
+          "Legitimate",
+          "Scam / Fraud"
+        ],
+        "path": "ml/models/multilingual_v2/candidate.joblib",
+        "reason": "verified-scams task does not match spam/ham labels; no direct comparison"
+      }
+    ],
+    "metrics": {
+      "accuracy": 0.8,
+      "by_category_and_script": {
+        "category": {
+          "bank_alert": {
+            "accuracy": 0.5333333333333333,
+            "confusion_matrix": {
+              "false_negative": 0,
+              "false_positive": 14,
+              "labels": [
+                "ham",
+                "spam"
+              ],
+              "matrix": [
+                [
+                  16,
+                  14
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "true_negative": 16,
+              "true_positive": 0
+            },
+            "f1": 0.0,
+            "false_negatives": 0,
+            "false_positive_rate": 0.4666666666666667,
+            "false_positives": 14,
+            "precision": 0.0,
+            "recall": 0.0,
+            "sample_count": 30
+          },
+          "community": {
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "labels": [
+                "ham",
+                "spam"
+              ],
+              "matrix": [
+                [
+                  30,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "true_negative": 30,
+              "true_positive": 0
+            },
+            "f1": 0.0,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "sample_count": 30
+          },
+          "electricity_scam": {
+            "accuracy": 0.0,
+            "confusion_matrix": {
+              "false_negative": 1,
+              "false_positive": 0,
+              "labels": [
+                "ham",
+                "spam"
+              ],
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "f1": 0.0,
+            "false_negatives": 1,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "sample_count": 1
+          },
+          "investment_betting": {
+            "accuracy": 0.125,
+            "confusion_matrix": {
+              "false_negative": 7,
+              "false_positive": 0,
+              "labels": [
+                "ham",
+                "spam"
+              ],
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  7,
+                  1
+                ]
+              ],
+              "true_negative": 0,
+              "true_positive": 1
+            },
+            "f1": 0.2222222222222222,
+            "false_negatives": 7,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "precision": 1.0,
+            "recall": 0.125,
+            "sample_count": 8
+          },
+          "job_scam": {
+            "accuracy": 0.6666666666666666,
+            "confusion_matrix": {
+              "false_negative": 10,
+              "false_positive": 0,
+              "labels": [
+                "ham",
+                "spam"
+              ],
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  20
+                ]
+              ],
+              "true_negative": 0,
+              "true_positive": 20
+            },
+            "f1": 0.8,
+            "false_negatives": 10,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "sample_count": 30
+          },
+          "kyc_phishing": {
+            "accuracy": 0.0,
+            "confusion_matrix": {
+              "false_negative": 6,
+              "false_positive": 0,
+              "labels": [
+                "ham",
+                "spam"
+              ],
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0
+                ]
+              ],
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "f1": 0.0,
+            "false_negatives": 6,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "sample_count": 6
+          },
+          "loan": {
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "labels": [
+                "ham",
+                "spam"
+              ],
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  30
+                ]
+              ],
+              "true_negative": 0,
+              "true_positive": 30
+            },
+            "f1": 1.0,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_count": 30
+          },
+          "lottery": {
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "labels": [
+                "ham",
+                "spam"
+              ],
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  5
+                ]
+              ],
+              "true_negative": 0,
+              "true_positive": 5
+            },
+            "f1": 1.0,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "sample_count": 5
+          },
+          "otp": {
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "labels": [
+                "ham",
+                "spam"
+              ],
+              "matrix": [
+                [
+                  30,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "true_negative": 30,
+              "true_positive": 0
+            },
+            "f1": 0.0,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "sample_count": 30
+          },
+          "personal": {
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "labels": [
+                "ham",
+                "spam"
+              ],
+              "matrix": [
+                [
+                  30,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "true_negative": 30,
+              "true_positive": 0
+            },
+            "f1": 0.0,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "sample_count": 30
+          },
+          "promotion": {
+            "accuracy": 0.0,
+            "confusion_matrix": {
+              "false_negative": 1,
+              "false_positive": 0,
+              "labels": [
+                "ham",
+                "spam"
+              ],
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "f1": 0.0,
+            "false_negatives": 1,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "sample_count": 1
+          },
+          "school_work": {
+            "accuracy": 0.5,
+            "confusion_matrix": {
+              "false_negative": 0,
+              "false_positive": 4,
+              "labels": [
+                "ham",
+                "spam"
+              ],
+              "matrix": [
+                [
+                  4,
+                  4
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "true_negative": 4,
+              "true_positive": 0
+            },
+            "f1": 0.0,
+            "false_negatives": 0,
+            "false_positive_rate": 0.5,
+            "false_positives": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "sample_count": 8
+          },
+          "service": {
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "false_negative": 0,
+              "false_positive": 0,
+              "labels": [
+                "ham",
+                "spam"
+              ],
+              "matrix": [
+                [
+                  6,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "true_negative": 6,
+              "true_positive": 0
+            },
+            "f1": 0.0,
+            "false_negatives": 0,
+            "false_positive_rate": 0.0,
+            "false_positives": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "sample_count": 6
+          }
+        },
+        "script": {
+          "devanagari": {
+            "accuracy": 0.8,
+            "confusion_matrix": {
+              "false_negative": 25,
+              "false_positive": 18,
+              "labels": [
+                "ham",
+                "spam"
+              ],
+              "matrix": [
+                [
+                  116,
+                  18
+                ],
+                [
+                  25,
+                  56
+                ]
+              ],
+              "true_negative": 116,
+              "true_positive": 56
+            },
+            "f1": 0.7225806451612903,
+            "false_negatives": 25,
+            "false_positive_rate": 0.13432835820895522,
+            "false_positives": 18,
+            "precision": 0.7567567567567568,
+            "recall": 0.691358024691358,
+            "sample_count": 215
+          },
+          "roman": {
+            "accuracy": null,
+            "f1": null,
+            "false_negatives": 0,
+            "false_positive_rate": null,
+            "false_positives": 0,
+            "precision": null,
+            "recall": null,
+            "sample_count": 0,
+            "status": "not_evaluated_no_test_samples"
+          }
+        }
+      },
+      "confusion_matrix": {
+        "false_negative": 25,
+        "false_positive": 18,
+        "labels": [
+          "ham",
+          "spam"
+        ],
+        "matrix": [
+          [
+            116,
+            18
+          ],
+          [
+            25,
+            56
+          ]
+        ],
+        "true_negative": 116,
+        "true_positive": 56
+      },
+      "f1": 0.7225806451612903,
+      "false_negatives": 25,
+      "false_positive_rate": 0.13432835820895522,
+      "false_positives": 18,
+      "precision": 0.7567567567567568,
+      "recall": 0.691358024691358,
+      "sample_count": 215
+    },
+    "path": "ml\\models\\sms_spam_model.joblib",
+    "prediction_input": "raw message text, confirmed by ml/test_model.py",
+    "status": "compatible"
+  },
+  "integration_recommendation": "Keep experimental; do not integrate as a scam detector without reviewed fraud labels and independent real-world evaluation.",
+  "label_task": "experimental spam-versus-ham detection; not verified scam detection",
+  "partition_class_counts": {
+    "test": {
+      "ham": 134,
+      "spam": 81
+    },
+    "train": {
+      "ham": 393,
+      "spam": 251
+    },
+    "validation": {
+      "ham": 156,
+      "spam": 92
+    }
+  },
+  "partition_counts": {
+    "test": 215,
+    "train": 644,
+    "validation": 248
+  },
+  "safe_to_integrate": false,
+  "script_evaluation_coverage": {
+    "by_partition": {
+      "test": {
+        "devanagari": 215
+      },
+      "train": {
+        "devanagari": 630,
+        "roman": 14
+      },
+      "validation": {
+        "devanagari": 208,
+        "roman": 40
+      }
+    },
+    "dataset": {
+      "devanagari": 1053,
+      "roman": 54
+    },
+    "roman_test_metrics_available": false
+  },
+  "selected_candidate": {
+    "dataset_provenance": {
+      "real_world_independent_test_available": false,
+      "split_strategy": "reused_existing_grouped_split",
+      "synthetic_template_data_likely": true,
+      "test_rows": 215,
+      "training_rows": 644,
+      "validation_rows": 248
+    },
+    "evaluation_limitations": [
+      "Dataset labels are spam/ham, not independently verified scam/legitimate labels.",
+      "Several spam categories include advertising or ambiguous financial promotions.",
+      "Data appears likely synthetic/template-generated; results do not establish real-world performance.",
+      "The held-out test is not a genuinely independent real-world test set.",
+      "The supplied test partition has no Romanized Marathi examples; Romanized test performance is unavailable."
+    ],
+    "existing_flask_or_android_files_modified": false,
+    "feature_configuration": {
+      "character": {
+        "analyzer": "char",
+        "min_df": 2,
+        "ngram_range": [
+          2,
+          5
+        ],
+        "sublinear_tf": true
+      },
+      "word": {
+        "analyzer": "word",
+        "min_df": 2,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "sublinear_tf": true
+      }
+    },
+    "fraud_label_verified": false,
+    "hyperparameters": {
+      "class_weight": "balanced",
+      "classifier": "linear_svm",
+      "max_iter": null,
+      "regularization_C": 0.5
+    },
+    "input": "NFC-normalized message text only",
+    "label_meanings": {
+      "0": "ham (dataset label)",
+      "1": "spam (dataset label)"
+    },
+    "model_name": "marathi_v3_word_char_linear_svm",
+    "model_task": "experimental Marathi spam-versus-ham classification",
+    "prediction_rule": "Predict spam when the pipeline's positive-class probability or decision_function score meets/exceeds spam_threshold.",
+    "selected_variant": "word_char_linear_svm",
+    "spam_threshold": -0.156,
+    "test_used_for_model_selection": false,
+    "threshold_tuned_on": "grouped validation partition only",
+    "threshold_type": "decision_function",
+    "training_dataset": "datasets/raw/marathi_sms_spam.csv",
+    "training_date": "2026-12-29"
+  },
+  "selection_policy": "Validation only: maximize spam recall, then spam precision, F1, and minimize false-positive rate.",
+  "test_reservation": {
+    "used_for_final_reporting_only": true,
+    "used_for_threshold_or_candidate_selection": false,
+    "used_for_training": false
+  }
+}

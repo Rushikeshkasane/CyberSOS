@@ -1,0 +1,13 @@
+﻿model,partition,true_label,predicted_label,count
+existing_sms_spam_baseline,reused_test_diagnostic,ham,ham,116
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,18
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,25
+existing_sms_spam_baseline,reused_test_diagnostic,spam,spam,56
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,ham,93
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,41
+marathi_v3_char_logistic_regression,reused_test_diagnostic,spam,ham,1
+marathi_v3_char_logistic_regression,reused_test_diagnostic,spam,spam,80
+marathi_v3_1_candidate,reused_test_diagnostic,ham,ham,76
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,58
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,16
+marathi_v3_1_candidate,reused_test_diagnostic,spam,spam,65
