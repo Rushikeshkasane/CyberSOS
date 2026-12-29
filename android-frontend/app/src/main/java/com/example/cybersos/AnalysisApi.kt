@@ -25,6 +25,16 @@ internal fun interface AnalysisTransport {
     fun post(path: String, body: String): ApiHttpResponse
 }
 
+internal data class QrAnalysisApiResponse(
+    val success: Boolean,
+    val payloadType: String,
+    val riskLevel: String,
+    val riskScore: Int,
+    val classification: String,
+    val reasons: List<String>,
+    val recommendation: String
+)
+
 internal class AnalysisApi(
     private val baseUrl: String,
     private val transport: AnalysisTransport = UrlConnectionAnalysisTransport(baseUrl)
@@ -46,6 +56,61 @@ internal class AnalysisApi(
             )
         }
         return AnalysisResponseParser.parse(response.body, normalizedMessage)
+    }
+
+    fun analyzeQr(payload: String, payloadType: String? = null): QrAnalysisApiResponse {
+        val normalizedPayload = payload.trim()
+        require(normalizedPayload.isNotEmpty()) { "Payload cannot be empty." }
+
+        val requestJson = JSONObject().apply {
+            put("payload", normalizedPayload)
+            payloadType?.takeIf { it.isNotBlank() }?.let { put("payload_type", it) }
+        }
+        val response = transport.post("/api/analyzer/qr", requestJson.toString())
+        if (response.statusCode !in 200..299) {
+            throw BackendApiException(
+                response.statusCode,
+                AnalysisResponseParser.errorMessage(response.body)
+                    ?: "The QR analyzer returned HTTP ${response.statusCode}."
+            )
+        }
+        return parseQrResponse(response.body)
+    }
+
+    private fun parseQrResponse(body: String): QrAnalysisApiResponse {
+        val json = try {
+            JSONObject(body)
+        } catch (e: JSONException) {
+            throw InvalidAnalysisResponseException("Response was not a JSON object.", e)
+        }
+
+        val success = json.optBoolean("success", true)
+        val payloadType = json.optString("payload_type").ifBlank { "OTHER" }
+        val riskLevel = json.optString("risk_level").ifBlank { "LOW" }.uppercase(Locale.ROOT)
+        val riskScore = json.optInt("risk_score", 0).coerceIn(0, 100)
+        val classification = json.optString("classification").ifBlank { "CLASSIFIED" }
+        val recommendation = json.optString("recommendation").ifBlank {
+            "Verify the destination independently before opening links or completing payments."
+        }
+
+        val reasonsJson = json.optJSONArray("reasons")
+        val reasons = if (reasonsJson != null) {
+            (0 until reasonsJson.length()).mapNotNull { i ->
+                reasonsJson.optString(i).takeIf { it.isNotBlank() }
+            }
+        } else {
+            emptyList()
+        }
+
+        return QrAnalysisApiResponse(
+            success = success,
+            payloadType = payloadType,
+            riskLevel = riskLevel,
+            riskScore = riskScore,
+            classification = classification,
+            reasons = reasons,
+            recommendation = recommendation
+        )
     }
 
     private companion object {

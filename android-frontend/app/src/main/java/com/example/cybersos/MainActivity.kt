@@ -1,5 +1,6 @@
 package com.example.cybersos
 
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Rect
 import android.os.Bundle
@@ -21,6 +22,7 @@ import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
+    private val navigationGuard = QrNavigationGuard()
     private lateinit var etMessage: EditText
     private lateinit var btnAnalyze: Button
     private lateinit var tvError: TextView
@@ -48,6 +50,9 @@ class MainActivity : AppCompatActivity() {
         btnPrize = findViewById(R.id.btnPrize)
         btnNormal = findViewById(R.id.btnNormal)
         progressAnalyze = findViewById(R.id.progressAnalyze)
+        findViewById<Button>(R.id.btnOpenQrScanner).setOnClickListener {
+            navigationGuard.navigate(this, Intent(this, QRDashboardActivity::class.java))
+        }
         val tvCount = findViewById<TextView>(R.id.tvCount)
         val tvRiskLevel = findViewById<TextView>(R.id.tvRiskLevel)
         val tvAssessment = findViewById<TextView>(R.id.tvAssessment)
@@ -192,6 +197,11 @@ class MainActivity : AppCompatActivity() {
                 }
             }, "CyberSOS-analysis").start()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        navigationGuard.reset()
     }
 
     private fun showAnalysis(
