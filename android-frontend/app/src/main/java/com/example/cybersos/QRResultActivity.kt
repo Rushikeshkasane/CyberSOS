@@ -41,6 +41,7 @@ class QRResultActivity : AppCompatActivity() {
     private val navigationGuard = QrNavigationGuard()
     private var scannedAtMillis: Long = 0L
     private var currentAnalysis: QrContentAnalysis? = null
+    private var currentApiClassification: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,6 +55,7 @@ class QRResultActivity : AppCompatActivity() {
             ?: content.takeIf { it.isNotBlank() }?.let(QrContentAnalyzer::analyze)
 
         currentAnalysis = initialAnalysis
+        currentApiClassification = savedInstanceState?.getString(KEY_QR_API_CLASSIFICATION)
 
         val savedScanTime = savedInstanceState?.getLong(EXTRA_QR_SCANNED_AT, 0L) ?: 0L
         val intentScanTime = intent.getLongExtra(EXTRA_QR_SCANNED_AT, 0L)
@@ -114,26 +116,40 @@ class QRResultActivity : AppCompatActivity() {
                             firstPreferences = false
                             if (shouldHandleCompletedScan && initialAnalysis != null) {
                                 apiLoading.visibility = View.VISIBLE
-                                val effectiveAnalysis = withContext(Dispatchers.IO) {
-                                    try {
-                                        val api = AnalysisApi(BuildConfig.API_BASE_URL)
-                                        val apiResponse = api.analyzeQr(
-                                            content,
-                                            initialAnalysis.payloadType.name
-                                        )
-                                        initialAnalysis.mergeWithApiResponse(apiResponse)
-                                    } catch (e: Exception) {
-                                        Log.w(TAG, "Flask API analysis skipped or offline", e)
-                                        null
+                                val serverResult = try {
+                                    withContext(Dispatchers.IO) {
+                                        val apiResponse = AnalysisApi(BuildConfig.API_BASE_URL)
+                                            .analyzeQr(content, initialAnalysis.payloadType.name)
+                                        initialAnalysis.mergeWithApiResponse(apiResponse) to
+                                            apiResponse.classification
                                     }
+                                } catch (_: IOException) {
+                                    null
+                                } catch (_: BackendApiException) {
+                                    null
+                                } catch (_: InvalidAnalysisResponseException) {
+                                    null
+                                } finally {
+                                    apiLoading.visibility = View.GONE
                                 }
-                                apiLoading.visibility = View.GONE
 
-                                val finalAnalysis = if (effectiveAnalysis != null) {
+                                val finalAnalysis = if (serverResult != null) {
+                                    val (effectiveAnalysis, classification) = serverResult
                                     currentAnalysis = effectiveAnalysis
-                                    bindAnalysisUi(effectiveAnalysis, isSample, content)
+                                    currentApiClassification = classification
+                                    bindAnalysisUi(
+                                        effectiveAnalysis,
+                                        isSample,
+                                        content,
+                                        classification
+                                    )
                                     effectiveAnalysis
                                 } else {
+                                    Toast.makeText(
+                                        this@QRResultActivity,
+                                        R.string.qr_api_offline_notice,
+                                        Toast.LENGTH_LONG
+                                    ).show()
                                     initialAnalysis
                                 }
 
@@ -215,7 +231,8 @@ class QRResultActivity : AppCompatActivity() {
     private fun bindAnalysisUi(
         analysis: QrContentAnalysis?,
         isSample: Boolean,
-        content: String
+        content: String,
+        apiClassification: String? = currentApiClassification
     ) {
         val type = if (isSample) {
             intent.getStringExtra(EXTRA_QR_TYPE).orEmpty()
@@ -274,8 +291,11 @@ class QRResultActivity : AppCompatActivity() {
         )
         findViewById<TextView>(R.id.tvQrDecodedContent).text =
             content.ifBlank { getString(R.string.qr_no_content) }
-        findViewById<TextView>(R.id.tvQrPayloadType).text =
-            type.ifBlank { getString(R.string.qr_not_available) }
+        val displayedType = type.ifBlank { getString(R.string.qr_not_available) }
+        findViewById<TextView>(R.id.tvQrPayloadType).text = apiClassification
+            ?.takeIf { it.isNotBlank() }
+            ?.let { getString(R.string.qr_payload_classification_format, displayedType, it) }
+            ?: displayedType
         findViewById<TextView>(R.id.tvQrExtractedInformation).text =
             analysis?.formatExtractedInformation(this)
                 ?: getString(R.string.qr_other_extracted_info)
@@ -349,6 +369,7 @@ class QRResultActivity : AppCompatActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putLong(EXTRA_QR_SCANNED_AT, scannedAtMillis)
+        currentApiClassification?.let { outState.putString(KEY_QR_API_CLASSIFICATION, it) }
         super.onSaveInstanceState(outState)
     }
 
@@ -384,6 +405,7 @@ class QRResultActivity : AppCompatActivity() {
 
     private companion object {
         const val TAG = "QRResultActivity"
+        const val KEY_QR_API_CLASSIFICATION = "qr_api_classification"
     }
 }
 

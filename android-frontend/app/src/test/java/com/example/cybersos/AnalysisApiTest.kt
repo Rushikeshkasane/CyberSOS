@@ -3,6 +3,7 @@ package com.example.cybersos
 import java.io.IOException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.json.JSONObject
 import org.junit.Test
 
 class AnalysisApiTest {
@@ -111,5 +112,115 @@ class AnalysisApiTest {
         }
 
         assertEquals("offline", exception.message)
+    }
+
+    @Test
+    fun analyzeQrSendsPayloadAndTypeAndMapsTheCompleteResponse() {
+        var requestedPath: String? = null
+        var requestedBody: String? = null
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { path, body ->
+                requestedPath = path
+                requestedBody = body
+                ApiHttpResponse(
+                    200,
+                    """
+                    {
+                      "success": true,
+                      "payload_type": "UPI",
+                      "risk_level": "medium",
+                      "risk_score": 58,
+                      "classification": "REVIEW",
+                      "reasons": ["Recipient cannot be independently verified"],
+                      "recommendation": "Check the payment details before proceeding."
+                    }
+                    """.trimIndent()
+                )
+            }
+        )
+
+        val result = api.analyzeQr("  upi://pay?pa=merchant@upi  ", "upi")
+
+        assertEquals("/api/analyzer/qr", requestedPath)
+        val request = JSONObject(requestedBody!!)
+        assertEquals("  upi://pay?pa=merchant@upi  ", request.getString("payload"))
+        assertEquals("UPI", request.getString("payload_type"))
+        assertTrue(result.success)
+        assertEquals("UPI", result.payloadType)
+        assertEquals("MEDIUM", result.riskLevel)
+        assertEquals(58, result.riskScore)
+        assertEquals("REVIEW", result.classification)
+        assertEquals(listOf("Recipient cannot be independently verified"), result.reasons)
+        assertEquals("Check the payment details before proceeding.", result.recommendation)
+    }
+
+    @Test
+    fun analyzeQrRejectsUnsuccessfulOrIncompleteResponses() {
+        listOf(
+            """{"success":false}""",
+            """{"success":true,"payload_type":"URL","risk_level":"LOW","risk_score":0,"reasons":[],"recommendation":"Check independently."}"""
+        ).forEach { responseBody ->
+            val api = AnalysisApi(
+                baseUrl = "http://localhost:5000",
+                transport = AnalysisTransport { _, _ -> ApiHttpResponse(200, responseBody) }
+            )
+
+            val exception = try {
+                api.analyzeQr("https://example.test", "URL")
+                throw AssertionError("Expected malformed QR response failure.")
+            } catch (expected: InvalidAnalysisResponseException) {
+                expected
+            }
+
+            assertTrue(exception.message!!.isNotBlank())
+        }
+    }
+
+    @Test
+    fun analyzeQrRejectsInvalidRiskScoresAndReasonShapes() {
+        listOf(
+            """{"success":true,"payload_type":"TEXT","risk_level":"UNKNOWN","risk_score":10,"classification":"REVIEW","reasons":[],"recommendation":"Check independently."}""",
+            """{"success":true,"payload_type":"TEXT","risk_level":"LOW","risk_score":101,"classification":"REVIEW","reasons":[],"recommendation":"Check independently."}""",
+            """{"success":true,"payload_type":"TEXT","risk_level":"LOW","risk_score":10,"classification":"REVIEW","reasons":["",7],"recommendation":"Check independently."}"""
+        ).forEach { responseBody ->
+            val api = AnalysisApi(
+                baseUrl = "http://localhost:5000",
+                transport = AnalysisTransport { _, _ -> ApiHttpResponse(200, responseBody) }
+            )
+
+            val exception = try {
+                api.analyzeQr("plain text payload", "TEXT")
+                throw AssertionError("Expected malformed QR response failure.")
+            } catch (expected: InvalidAnalysisResponseException) {
+                expected
+            }
+
+            assertTrue(exception.message!!.isNotBlank())
+        }
+    }
+
+    @Test
+    fun analyzeQrRejectsInvalidRequestAndPropagatesNetworkFailure() {
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { _, _ -> throw IOException("offline") }
+        )
+
+        val invalidRequest = try {
+            api.analyzeQr("payload", "UNKNOWN")
+            throw AssertionError("Expected invalid payload type failure.")
+        } catch (expected: IllegalArgumentException) {
+            expected
+        }
+        assertTrue(invalidRequest.message!!.contains("Payload type"))
+
+        val networkFailure = try {
+            api.analyzeQr("payload", "TEXT")
+            throw AssertionError("Expected network failure.")
+        } catch (expected: IOException) {
+            expected
+        }
+        assertEquals("offline", networkFailure.message)
     }
 }
