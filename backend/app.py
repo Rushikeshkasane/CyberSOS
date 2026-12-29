@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 ﻿
+=======
+
+>>>>>>> 60cd0c86 (Integrate Marathi SMS classifier with Flask backend and improve ML models)
 import os
 import re
 import joblib
@@ -7,7 +11,10 @@ from pathlib import Path
 from flask import Flask, jsonify, request
 from portable_predictor import PortablePredictor
 from services.sms_classifier import SmsClassifierUnavailable, classify_sms
+<<<<<<< HEAD
 from qr_inspection import qr_payload_blueprint
+=======
+>>>>>>> 60cd0c86 (Integrate Marathi SMS classifier with Flask backend and improve ML models)
 
 app = Flask(__name__)
 app.register_blueprint(qr_payload_blueprint)
