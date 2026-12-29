@@ -1,0 +1,192 @@
+{
+  "title": "QR dataset quality investigation",
+  "scope": {
+    "dataset_root": "datasets/qr/raw",
+    "classes": [
+      "safe",
+      "scam"
+    ],
+    "original_images_modified": false,
+    "models_trained": false,
+    "labels_changed": false,
+    "files_deleted": false
+  },
+  "methods": [
+    "Inspected all image filenames, PNG IHDR color types, PNG chunk names, and Pillow image modes.",
+    "Decoded every scam RGB image and compared all three channels; checked unique decoded pixel values in each class.",
+    "Compared every shared numeric-ID pair after conversion to grayscale for exact pixel equality and per-pixel agreement.",
+    "Compared a deterministic sample of 500 same-ID pairs with randomly re-paired cross-ID examples as an exploratory visual-similarity baseline.",
+    "Reviewed local QR dataset contents and project text for source, preprocessing, label, and split metadata; searched public web results for the exact filename prefixes, without finding an attributable source."
+  ],
+  "verified_findings": [
+    {
+      "topic": "dataset_inventory",
+      "finding": "The current dataset contains 5,302 safe PNGs and 4,163 scam PNGs (9,465 total). Every image is 690x690.",
+      "evidence": {
+        "safe": 5302,
+        "scam": 4163,
+        "total": 9465,
+        "dimensions": "690x690"
+      }
+    },
+    {
+      "topic": "stored_image_mode",
+      "finding": "All safe PNGs are grayscale mode L / PNG IHDR color type 0. All scam PNGs are RGB mode / PNG IHDR color type 2, but all three RGB channels are identical for every scam image. Both classes contain only pixel values 0 and 255.",
+      "evidence": {
+        "safe_mode_counts": {
+          "L": 5302
+        },
+        "safe_png_color_type_counts": {
+          "0": 5302
+        },
+        "scam_mode_counts": {
+          "RGB": 4163
+        },
+        "scam_png_color_type_counts": {
+          "2": 4163
+        },
+        "scam_rgb_files_with_equal_channels": 4163,
+        "scam_rgb_files_with_any_channel_difference": 0,
+        "unique_pixel_values_safe": [
+          0,
+          255
+        ],
+        "unique_pixel_values_scam": [
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "topic": "embedded_metadata",
+      "finding": "Every checked PNG has only IHDR, IDAT, and IEND chunks; no ancillary metadata chunks were present to identify a generating or conversion pipeline.",
+      "evidence": {
+        "safe_chunk_pattern": {
+          "IHDR,IDAT,IEND": 5302
+        },
+        "scam_chunk_pattern": {
+          "IHDR,IDAT,IEND": 4163
+        }
+      }
+    },
+    {
+      "topic": "shared_numeric_ids",
+      "finding": "The filename prefixes are BQR_BEN and BQR_MAL. All 4,163 scam numeric suffixes are also present among safe filenames; the shared suffixes range from 020760 to 025000.",
+      "evidence": {
+        "safe_filename_count": 5302,
+        "scam_filename_count": 4163,
+        "shared_suffix_count": 4163,
+        "all_scam_suffixes_present_in_safe": true,
+        "shared_suffix_min": "020760",
+        "shared_suffix_max": "025000",
+        "filename_mismatches_by_class": {
+          "safe": 0,
+          "scam": 0
+        }
+      }
+    },
+    {
+      "topic": "same_id_image_comparison",
+      "finding": "No shared-ID pair is an exact pixel match after conversion to grayscale. A 500-pair exploratory comparison found same-ID pixel agreement no higher than randomly re-paired cross-ID examples on average.",
+      "evidence": {
+        "pairs_compared": 4163,
+        "exact_pixel_match_after_grayscale": 0,
+        "same_id_pixel_agreement_all_pairs": {
+          "mean": 0.6756016119642122,
+          "median": 0.6576349506406217,
+          "min": 0.5706784289014912,
+          "max": 0.9054820415879017,
+          "pairs_at_least_90_percent_equal": 2,
+          "ids_at_least_90_percent_equal": [
+            "023178",
+            "023581"
+          ]
+        },
+        "randomized_baseline_sample": {
+          "sample_size": 500,
+          "same_id_mean_pixel_agreement": 0.6789023314429742,
+          "random_cross_id_mean_pixel_agreement": 0.6811379962192816,
+          "mean_same_minus_random": -0.002235664776307498,
+          "same_id_higher_than_random_count": 257,
+          "note": "Exploratory pixel agreement only; not a statistical test and not a QR payload comparison."
+        },
+        "exact_sha256_duplicate_groups_from_stage_1": 0
+      }
+    },
+    {
+      "topic": "systematic_label_information",
+      "finding": "Class is directly encoded by directory (safe/scam) and by filename prefix (BQR_BEN/BQR_MAL). Stored image mode also perfectly predicts class, although the scam RGB channels contain no actual channel-wise color differences.",
+      "evidence": {
+        "safe_prefix": "BQR_BEN_",
+        "scam_prefix": "BQR_MAL_",
+        "mode_to_class": {
+          "L": "safe only",
+          "RGB": "scam only"
+        }
+      }
+    },
+    {
+      "topic": "local_provenance",
+      "finding": "No dataset README, labels sidecar, source URL, conversion script, or split manifest was found under datasets/qr; the raw tree consists of the safe and scam image directories.",
+      "evidence": {
+        "local_dataset_sidecar_files": 0,
+        "attributable_public_source_identified": false
+      }
+    }
+  ],
+  "interpretations_not_verified": [
+    {
+      "topic": "mode_origin",
+      "interpretation": "The mode difference is an encoding/storage distinction rather than a visible color distinction: every scam RGB image is channel-identical and binary grayscale.",
+      "not_established": "Whether the scam files were originally exported as RGB, or were converted from grayscale during a later preprocessing/export step. No source originals or transformation logs are available."
+    },
+    {
+      "topic": "numeric_id_semantics",
+      "interpretation": "Matching suffixes may be a reused class-local numbering scheme, a shared source index, or a deliberate pair key.",
+      "not_established": "The suffix does not prove that the two files share a QR payload, source, campaign, or capture lineage. Direct pixel evidence does not show exact or unusually high same-ID similarity against the exploratory random baseline."
+    },
+    {
+      "topic": "visual_relationship",
+      "interpretation": "The two high pixel-agreement pairs (IDs 023178 and 023581) deserve targeted review if the original source or a decoder becomes available.",
+      "not_established": "High pixel agreement alone does not establish the same decoded content; QR payloads were not decoded."
+    }
+  ],
+  "potential_data_leakage": [
+    {
+      "risk": "Direct label leakage from paths and filenames.",
+      "evidence": "Class folders and BQR_BEN/BQR_MAL prefixes uniquely identify the supplied class.",
+      "mitigation": "Do not expose raw path or filename tokens as model features; build a manifest with opaque sample IDs."
+    },
+    {
+      "risk": "Image-mode shortcut.",
+      "evidence": "L occurs only in safe and RGB only in scam, despite every RGB image being channel-identical grayscale.",
+      "mitigation": "Normalize decoded images to the same mode before any future modeling and verify the data loader does so; keep pixel-level image content separate from file metadata."
+    },
+    {
+      "risk": "Possible shared source/payload groups across future splits.",
+      "evidence": "All scam suffixes also exist in safe; whether suffixes denote related samples is unknown, and decoded payload/provenance checks were unavailable.",
+      "mitigation": "Until semantics are resolved, keep same-suffix records in one split group as a conservative precaution; later group by verified source, payload, campaign, or template."
+    },
+    {
+      "risk": "Unmeasured near-duplicates or repeated QR payloads.",
+      "evidence": "Exact byte duplicates are absent, but re-encoded/perceptual duplicates and equal decoded payloads were not tested.",
+      "mitigation": "Run QR decode and perceptual-neighbor checks before creating train/validation/test splits."
+    }
+  ],
+  "limitations": [
+    "QR payloads could not be decoded because no QR-decoding library is available in the existing Python environment; no packages were installed.",
+    "Pixel agreement is not a perceptual-hash, structural-similarity, or QR-payload test.",
+    "No source originals, dataset documentation, transformation history, or split manifest were present in the local QR dataset tree.",
+    "No model was trained, no labels were changed, and no original images were modified or deleted."
+  ],
+  "recommendation": "Before any split or model work, obtain authoritative provenance and ID semantics, decode the QR payloads with an approved existing/controlled decoder, check repeated payloads and perceptual near-duplicates, and normalize image mode consistently. Until then, treat same-suffix records as one conservative split group and exclude filenames/paths as features.",
+  "unresolved_questions": [
+    "What is the authoritative source/dataset citation and what do the BEN, MAL, and numeric suffixes mean?",
+    "Were scam images converted from grayscale to RGB during dataset creation, download, or a later preprocessing/export step? Is there an upstream copy or conversion log?",
+    "Are same-suffix safe/scam files intended pairs, related samples, independent class-local IDs, or accidental naming collisions?",
+    "Do any same-ID pairs decode to the same QR payload or URLs, and what are the label definitions and verification dates for those payloads?",
+    "Are there near-duplicate QR renders, shared templates, campaigns, source images, or generators across class folders?",
+    "What are the provenance, capture/generation dates, and original source groups needed to create leakage-resistant splits?",
+    "Were split assignments previously made elsewhere, and if so, were suffix/source/payload groups kept together?"
+  ]
+}

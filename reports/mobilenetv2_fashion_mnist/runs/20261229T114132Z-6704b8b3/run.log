@@ -1,0 +1,15 @@
+2026-12-29 17:11:32,588 INFO Environment: {"python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]", "python_executable": "C:\\Users\\Rushikesh Kasane\\CyberSOS\\experiments\\mobilenetv2_fashion_mnist\\.venv\\Scripts\\python.exe", "platform": "Windows-11-10.0.26300-SP0", "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel", "logical_cpu_count": 12, "torch_version": "2.12.1+cpu", "torchvision_version": "0.27.1+cpu", "pillow_version": "13.0.0", "device": "cpu", "cuda_available": false, "torch_num_threads": 4}
+2026-12-29 17:12:07,163 INFO Dataset loaded: train=450 validation=50 independent_test=100 classes=10
+2026-12-29 17:12:07,234 INFO Training MobileNetV2 from scratch on CPU; parameters=2236682 working_set_bytes=412303360
+2026-12-29 17:12:10,986 INFO epoch=1 train_batch=15/15 loss=2.3592 elapsed_seconds=3.8
+2026-12-29 17:12:11,088 INFO validation_batch=2/2 samples=50
+2026-12-29 17:12:11,091 INFO epoch=1/1 train_loss=2.3592 val_loss=2.3772 val_accuracy=0.1000 val_macro_f1=0.0182 epoch_seconds=3.9 working_set_mb=537.1
+2026-12-29 17:12:11,122 INFO Saved new best validation checkpoint at epoch 1.
+2026-12-29 17:12:11,354 INFO test_batch=4/4 samples=100
+2026-12-29 17:12:11,355 INFO Preparing 100 test images for CPU inference timing.
+2026-12-29 17:12:11,691 INFO inference_timed=25/100
+2026-12-29 17:12:11,863 INFO inference_timed=50/100
+2026-12-29 17:12:12,013 INFO inference_timed=75/100
+2026-12-29 17:12:12,167 INFO inference_timed=100/100
+2026-12-29 17:12:12,171 INFO Completed run 20261229T114132Z-6704b8b3; test_accuracy=0.1000 test_macro_f1=0.0182 checkpoint_bytes=9187915 inference_median_ms=7.260
+2026-12-29 17:12:12,171 INFO Results written to C:\Users\Rushikesh Kasane\CyberSOS\reports\mobilenetv2_fashion_mnist\runs\20261229T114132Z-6704b8b3
