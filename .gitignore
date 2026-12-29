@@ -23,3 +23,5 @@ Thumbs.db
 
 # Temporary Excel files
 ~$*
+
+.venv-ml/

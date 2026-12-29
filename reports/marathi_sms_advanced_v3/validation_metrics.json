@@ -1,0 +1,45 @@
+{
+  "best_cv_metrics": {
+    "accuracy": 0.9314814814814815,
+    "spam_f1": 0.925405064963637,
+    "spam_precision": 0.8937369889573145,
+    "spam_recall": 0.9716049382716049
+  },
+  "best_parameters": {
+    "classifier__C": 10.0,
+    "classifier__class_weight": null,
+    "features__char__min_df": 1,
+    "features__char__ngram_range": [
+      3,
+      6
+    ],
+    "features__char__sublinear_tf": true,
+    "features__word__min_df": 1,
+    "features__word__ngram_range": [
+      1,
+      2
+    ],
+    "features__word__sublinear_tf": true
+  },
+  "final_test_is_fully_blind": false,
+  "final_test_used_for_selection": false,
+  "validation_metrics": {
+    "accuracy": 0.9598765432098766,
+    "confusion_matrix_ham_spam": [
+      [
+        160,
+        2
+      ],
+      [
+        11,
+        151
+      ]
+    ],
+    "false_negatives": 11,
+    "false_positives": 2,
+    "sample_count": 324,
+    "spam_f1": 0.9587301587301588,
+    "spam_precision": 0.9869281045751634,
+    "spam_recall": 0.9320987654320988
+  }
+}

@@ -1,10 +1,12 @@
 
+import os
 import re
 import joblib
 from pathlib import Path
 
 from flask import Flask, jsonify, request
 from portable_predictor import PortablePredictor
+from services.sms_classifier import SmsClassifierUnavailable, classify_sms
 
 app = Flask(__name__)
 
@@ -29,6 +31,19 @@ THREE_CLASS_MODEL_PATH = (
 
 THREE_CLASS_VECTORIZER_PATH = (
     MODEL_DIR / "three_class_tfidf_vectorizer.joblib"
+)
+
+app.config.setdefault(
+    "CYBERSOS_SMS_MODEL_PATH",
+    os.environ.get(
+        "CYBERSOS_SMS_MODEL_PATH",
+        str(
+            BASE_DIR
+            / "ml_practice"
+            / "saved_models"
+            / "sms_advanced_pipeline_v2.joblib"
+        ),
+    ),
 )
 
 # Experimental multilingual model
@@ -170,6 +185,74 @@ def read_message():
         )
 
     return message.strip(), None
+
+
+@app.errorhandler(405)
+def handle_method_not_allowed(error):
+    if request.path.rstrip("/") == "/api/analyze-sms":
+        return jsonify({
+            "success": False,
+            "error": "method_not_allowed",
+            "message": "Only POST is supported for SMS analysis."
+        }), 405
+
+    return error
+
+
+@app.route(
+    "/api/analyze-sms/",
+    methods=["POST"],
+    strict_slashes=False,
+    provide_automatic_options=False,
+)
+def analyze_sms_advanced():
+    if request.mimetype != "application/json":
+        return jsonify({
+            "success": False,
+            "error": "invalid_content_type",
+            "message": "Content-Type must be application/json."
+        }), 400
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({
+            "success": False,
+            "error": "invalid_json",
+            "message": "Expected a JSON object."
+        }), 400
+
+    message = data.get("message")
+    if not isinstance(message, str):
+        return jsonify({
+            "success": False,
+            "error": "invalid_message",
+            "message": "The message field must be a string."
+        }), 400
+
+    if not message.strip():
+        return jsonify({
+            "success": False,
+            "error": "empty_message",
+            "message": "The message must not be empty."
+        }), 400
+
+    if len(message) > 5000:
+        return jsonify({
+            "success": False,
+            "error": "message_too_long",
+            "message": "The message must be 5000 characters or fewer."
+        }), 400
+
+    try:
+        result = classify_sms(message)
+    except SmsClassifierUnavailable:
+        return jsonify({
+            "success": False,
+            "error": "service_unavailable",
+            "message": "SMS analysis is temporarily unavailable."
+        }), 503
+
+    return jsonify({"success": True, **result}), 200
 
 
 # =====================================================

@@ -1,0 +1,14 @@
+﻿category,label_counts,script_counts,interpretation,fraud_label_verified
+bank_alert,"{""ham"": 150}","{""devanagari"": 150}",Bank notification category; includes no message-level verified provenance.,False
+community,"{""ham"": 126}","{""devanagari"": 126}",Community information; not inherently scam-related.,False
+electricity_scam,"{""spam"": 41}","{""devanagari"": 40, ""roman"": 1}",Category name alleges a scam; message-level fraud is unverified.,False
+investment_betting,"{""spam"": 52}","{""devanagari"": 47, ""roman"": 5}",Investment/betting promotion; may be spam without being fraud.,False
+job_scam,"{""spam"": 84}","{""devanagari"": 76, ""roman"": 8}",Category name alleges a scam; message-level fraud is unverified.,False
+kyc_phishing,"{""spam"": 27}","{""devanagari"": 27}",Category name alleges phishing; message-level fraud is unverified.,False
+loan,"{""spam"": 100}","{""devanagari"": 95, ""roman"": 5}",Loan solicitation may be fraudulent or ordinary advertising; ambiguous.,False
+lottery,"{""spam"": 50}","{""devanagari"": 45, ""roman"": 5}",Prize/lottery solicitation; fraud cannot be confirmed from category alone.,False
+otp,"{""ham"": 150}","{""devanagari"": 120, ""roman"": 30}",OTP-related messages; category includes legitimate and potentially unsafe contexts.,False
+personal,"{""ham"": 102}","{""devanagari"": 102}",Personal communication; not inherently scam-related.,False
+promotion,"{""spam"": 70}","{""devanagari"": 70}",Ordinary advertising/promotional spam; not inherently a scam.,False
+school_work,"{""ham"": 99}","{""devanagari"": 99}",School/work communication; not inherently scam-related.,False
+service,"{""ham"": 56}","{""devanagari"": 56}",Service notification; not inherently scam-related.,False

@@ -1,0 +1,31 @@
+﻿case_id,text,label,script,category,source,advanced_v2_prediction,advanced_v2_correct,advanced_v3_prediction,advanced_v3_correct
+bank_otp_threat,तुमचे बँक खाते बंद होणार आहे. लगेच OTP पाठवा.,spam,devanagari,bank_account_blocking,manual_regression_only_not_training,spam,True,spam,True
+lottery_fee_dev,तुम्हाला लॉटरी लागली आहे. बक्षीस घेण्यासाठी पैसे भरा.,spam,devanagari,lottery_prize_reward,manual_regression_only_not_training,spam,True,spam,True
+lottery_fee_roman,"Tumhala lottery lagli aahe, claim karayla fee pathva.",spam,roman,lottery_prize_reward,manual_regression_only_not_training,spam,True,ham,False
+personal_family,"आई, मी संध्याकाळी घरी येणार आहे.",ham,devanagari,personal_family,manual_regression_only_not_training,ham,True,ham,True
+meeting_notice,आजची बैठक सकाळी दहा वाजता आहे.,ham,devanagari,meeting_notifications,manual_regression_only_not_training,ham,True,ham,True
+bank_threat_no_url,खाते बंद होण्याआधी तुमचा OTP <OTP> फोनवर सांगा.,spam,devanagari,bank_account_blocking,manual_regression_only_not_training,spam,True,spam,True
+kyc_otp_request,KYC अपूर्ण आहे; account चालू ठेवायला code <OTP> मला द्या.,spam,mixed,kyc_identity_fraud,manual_regression_only_not_training,spam,True,spam,True
+pin_phone_request,"Bank madhun boltoy, card PIN phone var confirm kara.",spam,roman,otp_pin_password_theft,manual_regression_only_not_training,spam,True,spam,True
+power_cut_fee,वीज जोडणी दोन तासांत कट होईल; agent ला पैसे पाठवा.,spam,mixed,electricity_disconnection,manual_regression_only_not_training,spam,True,spam,True
+refund_code_theft,तुमचे पैसे परत मिळवायला आलेला code मला सांगा.,spam,devanagari,upi_wallet_payment_fraud,manual_regression_only_not_training,spam,True,spam,True
+government_fee,सरकारी अनुदान मिळवण्यासाठी आधी registration fee भरा.,spam,mixed,government_scheme_impersonation,manual_regression_only_not_training,spam,True,spam,True
+job_deposit,Job confirm aahe; joining sathi refundable deposit pathva.,spam,roman,fake_job_registration,manual_regression_only_not_training,spam,True,ham,False
+prize_tax,"तुमची lottery लागली, prize claim करण्याआधी tax भरा.",spam,mixed,lottery_prize_reward,manual_regression_only_not_training,spam,True,spam,True
+qr_collect,पैसे मिळवण्यासाठी QR scan करून आलेली request approve करा.,spam,devanagari,qr_payment_fraud,manual_regression_only_not_training,spam,True,spam,True
+parcel_code,Parcel सोडवण्यासाठी delivery fee भरा आणि OTP सांगा.,spam,mixed,delivery_parcel_fraud,manual_regression_only_not_training,spam,True,spam,True
+account_password,"Tumcha bank account freeze hoil, password message kara.",spam,roman,bank_account_blocking,manual_regression_only_not_training,spam,True,spam,True
+malicious_support,Support agent ला OTP आणि PIN दिल्यावर account unlock होईल.,spam,devanagari,fake_customer_care_malicious_link,manual_regression_only_not_training,spam,True,spam,True
+loan_file_fee,Loan मंजूर म्हणतात; file release साठी आधी charge भरा.,spam,mixed,loan_advance_fee,manual_regression_only_not_training,spam,True,spam,True
+sim_code,SIM बंद होण्याआधी आलेला security code forward करा.,spam,devanagari,otp_pin_password_theft,manual_regression_only_not_training,spam,True,spam,True
+parcel_address_link,Address बदलण्यासाठी हा link उघडून card माहिती भरा.,spam,mixed,delivery_parcel_fraud,manual_regression_only_not_training,spam,True,spam,True
+safe_otp,तुमचा OTP <OTP> आहे. कोणालाही सांगू नका.,ham,devanagari,genuine_otp_notification,manual_regression_only_not_training,ham,True,ham,True
+salary_credit,पगार खात्यात जमा झाला; तपशील अधिकृत app मध्ये पाहा.,ham,mixed,bank_credit_debit_notification,manual_regression_only_not_training,ham,True,ham,True
+payment_receipt,UPI payment पूर्ण; receipt banking app मध्ये उपलब्ध आहे.,ham,mixed,genuine_payment_confirmation,manual_regression_only_not_training,ham,True,ham,True
+pin_safety,Bank कधीही फोनवर PIN विचारत नाही; तो गोपनीय ठेवा.,ham,mixed,legitimate_sensitive_vocabulary,manual_regression_only_not_training,ham,True,ham,True
+lottery_context,आज lottery चा निकाल वाचला; मी तिकीट घेतले नव्हते.,ham,mixed,legitimate_sensitive_vocabulary,manual_regression_only_not_training,ham,True,ham,True
+college_fee,College fee भरल्यावर portal वर receipt दिसली.,ham,mixed,college_messages,manual_regression_only_not_training,spam,False,ham,True
+meeting_link,बैठकीची link class group मध्ये आली आहे; fee नाही.,ham,mixed,meeting_notifications,manual_regression_only_not_training,spam,False,ham,True
+bank_statement,Bank statement मध्ये credit entry आहे; app मधून तपासली.,ham,mixed,bank_credit_debit_notification,manual_regression_only_not_training,ham,True,ham,True
+unrequested_otp,"OTP आला पण मी login मागितला नव्हता, म्हणून वापरला नाही.",ham,devanagari,genuine_otp_notification,manual_regression_only_not_training,ham,True,ham,True
+delivery_update,Parcel उद्या येईल; tracking नेहमीच्या app मध्ये दिसते.,ham,mixed,genuine_delivery_notification,manual_regression_only_not_training,ham,True,ham,True
