@@ -1,0 +1,40 @@
+<resources>
+    <!-- Base application theme. -->
+    <style name="Base.Theme.CyberSOS" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Main Dark Background & System Bar Colors -->
+        <item name="android:windowBackground">@color/bg_main</item>
+        <item name="android:statusBarColor">@color/bg_main</item>
+        <item name="android:navigationBarColor">@color/bg_main</item>
+        <item name="colorPrimary">@color/accent_cyan</item>
+        <item name="colorOnPrimary">@color/bg_main</item>
+        <item name="colorSurface">@color/card_bg</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+
+        <!-- Component Styles -->
+        <item name="textInputStyle">@style/Widget.CyberSOS.TextInputLayout</item>
+        <item name="checkboxStyle">@style/Widget.CyberSOS.CheckBox</item>
+    </style>
+
+    <style name="Theme.CyberSOS" parent="Base.Theme.CyberSOS" />
+
+    <style name="Widget.CyberSOS.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/input_bg</item>
+        <item name="boxStrokeColor">@color/card_border</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="hintTextColor">@color/text_secondary</item>
+        <item name="placeholderTextColor">@color/text_muted</item>
+        <item name="endIconTint">@color/accent_cyan</item>
+        <item name="startIconTint">@color/text_secondary</item>
+        <item name="errorTextColor">@color/error_red</item>
+        <item name="errorIconTint">@color/error_red</item>
+    </style>
+
+    <style name="Widget.CyberSOS.CheckBox" parent="Widget.Material3.CompoundButton.CheckBox">
+        <item name="buttonTint">@color/accent_cyan</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+</resources>

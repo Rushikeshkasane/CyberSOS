@@ -1,0 +1,18 @@
+<resources>
+    <!-- Base application theme. -->
+    <style name="Base.Theme.CyberSOS" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Main Dark Background & System Bar Colors -->
+        <item name="android:windowBackground">@color/bg_main</item>
+        <item name="android:statusBarColor">@color/bg_main</item>
+        <item name="android:navigationBarColor">@color/bg_main</item>
+        <item name="colorPrimary">@color/accent_cyan</item>
+        <item name="colorOnPrimary">@color/bg_main</item>
+        <item name="colorSurface">@color/card_bg</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+
+        <!-- Component Styles -->
+        <item name="textInputStyle">@style/Widget.CyberSOS.TextInputLayout</item>
+        <item name="checkboxStyle">@style/Widget.CyberSOS.CheckBox</item>
+    </style>
+</resources>
