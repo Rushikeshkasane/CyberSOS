@@ -5,7 +5,7 @@
     <!-- Message Analyzer Strings -->
     <string name="title_message_analyzer">Message Analyzer</string>
     <string name="heading_analyze_message">Analyze a message</string>
-    <string name="helper_analyze_message">Check suspicious SMS, emails, and chat messages for common scam warning signs.</string>
+    <string name="helper_analyze_message">Check suspicious SMS, emails, and chat messages for common scam warning signs. For Marathi, choose the experimental Marathi analysis option.</string>
     <string name="message_privacy_tip">Tip: remove personal details before checking a message.</string>
     <string name="hint_input_message">Paste or type the message you want to check&#8230;</string>
     <string name="btn_clear">Clear</string>
@@ -14,6 +14,7 @@
     <string name="chip_prize_message">Prize Message</string>
     <string name="chip_normal_message">Normal Message</string>
     <string name="btn_analyze_message">Analyze Message</string>
+    <string name="btn_analyze_marathi">Analyze as Marathi (experimental)</string>
     <string name="status_analyzing_button">Analyzing&#8230;</string>
     <string name="error_empty_input">Please enter a message.</string>
     <string name="error_message_too_long">Messages must be no longer than 5,000 characters.</string>
@@ -25,6 +26,7 @@
     <string name="risk_low_label">LOW RISK</string>
     <string name="why_flagged">Why this was flagged</string>
     <string name="no_reasons_detected">No strong scam indicators were detected by this check.</string>
+    <string name="model_reasons_unavailable">This model does not provide specific reasons for its classification.</string>
     <string name="recommended_action_title">Recommended action</string>
     <string name="message_analyzed_title">MESSAGE ANALYZED</string>
     <string name="show_original_message">Show original message</string>
@@ -32,6 +34,9 @@
     <string name="rule_based_note">A risk level is not a confirmed fraud verdict. A low-risk result does not guarantee a message is safe.</string>
     <string name="analysis_status_format">Analysis status: %1$s</string>
     <string name="analysis_source_format">Source: %1$s</string>
+    <string name="prediction_format">Prediction: %1$s</string>
+    <string name="classification_type_format">Classification: %1$s</string>
+    <string name="model_name_format">Model: %1$s</string>
     <string name="desc_shield_logo">Shield Logo</string>
     <string name="desc_risk_shield">Risk level shield</string>
     <string name="char_count_format">%1$d characters</string>

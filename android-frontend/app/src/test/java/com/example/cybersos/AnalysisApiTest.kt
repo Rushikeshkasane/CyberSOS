@@ -63,6 +63,76 @@ class AnalysisApiTest {
     }
 
     @Test
+    fun analyzeMarathiSendsUnicodeMessageAndParsesModelFields() {
+        var requestedPath: String? = null
+        var requestedBody: String? = null
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { path, body ->
+                requestedPath = path
+                requestedBody = body
+                ApiHttpResponse(
+                    200,
+                    """
+                    {
+                      "success": true,
+                      "language": "Marathi",
+                      "prediction": "SPAM",
+                      "classification_type": "binary_spam_detection",
+                      "risk_level": "MEDIUM",
+                      "reasons": [],
+                      "recommended_action": "Verify this request independently.",
+                      "model_name": "marathi_advanced_v3",
+                      "message": "The experimental Marathi model classified this message as SPAM.",
+                      "received_text": "तुमचे खाते बंद होईल."
+                    }
+                    """.trimIndent()
+                )
+            }
+        )
+
+        val result = api.analyzeMarathi("  तुमचे खाते बंद होईल.  ")
+
+        assertEquals("/api/predict-marathi", requestedPath)
+        assertEquals("तुमचे खाते बंद होईल.", JSONObject(requestedBody!!).getString("message"))
+        assertEquals("SPAM", result.prediction)
+        assertEquals("MEDIUM", result.riskLevel)
+        assertEquals("binary_spam_detection", result.classificationType)
+        assertEquals("marathi_advanced_v3", result.modelName)
+        assertEquals("Verify this request independently.", result.recommendedAction)
+        assertEquals("तुमचे खाते बंद होईल.", result.receivedText)
+    }
+
+    @Test
+    fun analyzeMarathiRejectsMalformedResponseAndEmptyInput() {
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { _, _ ->
+                ApiHttpResponse(
+                    200,
+                    """{"success":true,"language":"Marathi","prediction":"SCAM"}"""
+                )
+            }
+        )
+
+        val emptyInput = try {
+            api.analyzeMarathi("  ")
+            throw AssertionError("Expected empty input rejection.")
+        } catch (expected: IllegalArgumentException) {
+            expected
+        }
+        assertTrue(emptyInput.message!!.contains("empty"))
+
+        val invalidResponse = try {
+            api.analyzeMarathi("संदेश")
+            throw AssertionError("Expected invalid Marathi response rejection.")
+        } catch (expected: InvalidAnalysisResponseException) {
+            expected
+        }
+        assertTrue(invalidResponse.message!!.isNotBlank())
+    }
+
+    @Test
     fun backendValidationErrorUsesErrorField() {
         listOf(
             """{"status":"error","error":"Message cannot be empty."}""",

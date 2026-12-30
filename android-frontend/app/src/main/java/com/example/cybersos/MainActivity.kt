@@ -25,6 +25,7 @@ class MainActivity : AppCompatActivity() {
     private val navigationGuard = QrNavigationGuard()
     private lateinit var etMessage: EditText
     private lateinit var btnAnalyze: Button
+    private lateinit var btnAnalyzeMarathi: Button
     private lateinit var tvError: TextView
     private lateinit var tvAnalysisMeta: TextView
     private lateinit var resultCard: LinearLayout
@@ -42,6 +43,7 @@ class MainActivity : AppCompatActivity() {
         scrollView = findViewById(R.id.mainScrollView)
         etMessage = findViewById(R.id.etMessage)
         btnAnalyze = findViewById(R.id.btnAnalyze)
+        btnAnalyzeMarathi = findViewById(R.id.btnAnalyzeMarathi)
         tvError = findViewById(R.id.tvError)
         tvAnalysisMeta = findViewById(R.id.tvAnalysisMeta)
         resultCard = findViewById(R.id.resultCard)
@@ -145,15 +147,15 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        btnAnalyze.setOnClickListener {
+        fun submitMessage(asMarathi: Boolean) {
             val userMessage = etMessage.text.toString().trim()
             if (userMessage.isEmpty()) {
                 etMessage.error = getString(R.string.error_empty_input)
-                return@setOnClickListener
+                return
             }
             if (userMessage.length > MAX_MESSAGE_LENGTH) {
                 etMessage.error = getString(R.string.error_message_too_long)
-                return@setOnClickListener
+                return
             }
 
             etMessage.error = null
@@ -164,7 +166,12 @@ class MainActivity : AppCompatActivity() {
 
             Thread({
                 try {
-                    val analysis = AnalysisApi(BuildConfig.API_BASE_URL).analyze(userMessage)
+                    val api = AnalysisApi(BuildConfig.API_BASE_URL)
+                    val analysis = if (asMarathi) {
+                        api.analyzeMarathi(userMessage)
+                    } else {
+                        api.analyze(userMessage)
+                    }
 
                     runOnUiThread {
                         showAnalysis(
@@ -200,6 +207,9 @@ class MainActivity : AppCompatActivity() {
                 }
             }, "CyberSOS-analysis").start()
         }
+
+        btnAnalyze.setOnClickListener { submitMessage(asMarathi = false) }
+        btnAnalyzeMarathi.setOnClickListener { submitMessage(asMarathi = true) }
     }
 
     override fun onResume() {
@@ -250,6 +260,18 @@ class MainActivity : AppCompatActivity() {
             },
             analysis.analysisSource?.let {
                 getString(R.string.analysis_source_format, it.uppercase(Locale.ROOT))
+            },
+            analysis.prediction?.let {
+                getString(R.string.prediction_format, it)
+            },
+            analysis.classificationType?.let {
+                getString(
+                    R.string.classification_type_format,
+                    it.replace('_', ' ')
+                )
+            },
+            analysis.modelName?.let {
+                getString(R.string.model_name_format, it)
             }
         )
         tvAnalysisMeta.text = metadata.joinToString(" \u00b7 ")
@@ -261,7 +283,15 @@ class MainActivity : AppCompatActivity() {
 
         reasonsContainer.removeAllViews()
         val displayedReasons = analysis.reasons.ifEmpty {
-            listOf(getString(R.string.no_reasons_detected))
+            listOf(
+                getString(
+                    if (analysis.prediction == null) {
+                        R.string.no_reasons_detected
+                    } else {
+                        R.string.model_reasons_unavailable
+                    }
+                )
+            )
         }
         displayedReasons.forEach { reason ->
             val reasonView = TextView(this).apply {
@@ -318,6 +348,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun setLoadingState(isLoading: Boolean) {
         btnAnalyze.isEnabled = !isLoading
+        btnAnalyzeMarathi.isEnabled = !isLoading
         btnAnalyze.text = if (isLoading) "" else getString(R.string.btn_analyze_message)
         btnAnalyze.contentDescription = if (isLoading) {
             getString(R.string.status_analyzing_button)

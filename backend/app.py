@@ -1,8 +1,3 @@
-<<<<<<< HEAD
-﻿
-=======
-
->>>>>>> 60cd0c86 (Integrate Marathi SMS classifier with Flask backend and improve ML models)
 import os
 import re
 import joblib
@@ -11,10 +6,12 @@ from pathlib import Path
 from flask import Flask, jsonify, request
 from portable_predictor import PortablePredictor
 from services.sms_classifier import SmsClassifierUnavailable, classify_sms
-<<<<<<< HEAD
+from services.marathi_classifier import (
+    MarathiClassifierUnavailable,
+    MarathiPredictionFailed,
+    classify_marathi,
+)
 from qr_inspection import qr_payload_blueprint
-=======
->>>>>>> 60cd0c86 (Integrate Marathi SMS classifier with Flask backend and improve ML models)
 
 app = Flask(__name__)
 app.register_blueprint(qr_payload_blueprint)
@@ -51,6 +48,19 @@ app.config.setdefault(
             / "ml_practice"
             / "saved_models"
             / "sms_advanced_pipeline_v2.joblib"
+        ),
+    ),
+)
+
+app.config.setdefault(
+    "CYBERSOS_MARATHI_MODEL_PATH",
+    os.environ.get(
+        "CYBERSOS_MARATHI_MODEL_PATH",
+        str(
+            BASE_DIR
+            / "ml_practice"
+            / "saved_models"
+            / "sms_advanced_pipeline_v3.joblib"
         ),
     ),
 )
@@ -198,11 +208,11 @@ def read_message():
 
 @app.errorhandler(405)
 def handle_method_not_allowed(error):
-    if request.path.rstrip("/") == "/api/analyze-sms":
+    if request.path.rstrip("/") in {"/api/analyze-sms", "/api/predict-marathi"}:
         return jsonify({
             "success": False,
             "error": "method_not_allowed",
-            "message": "Only POST is supported for SMS analysis."
+            "message": "Only POST is supported for message analysis."
         }), 405
 
     return error
@@ -479,6 +489,67 @@ def predict_scam_marathi_experimental():
         ),
         "message": message,
         **result
+    }), 200
+
+
+@app.route("/api/predict-marathi", methods=["POST"])
+def predict_marathi():
+    if request.mimetype != "application/json":
+        return jsonify({
+            "success": False,
+            "error": "invalid_content_type",
+            "message": "Content-Type must be application/json."
+        }), 400
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({
+            "success": False,
+            "error": "invalid_json",
+            "message": "Expected a JSON object."
+        }), 400
+
+    message = data.get("message")
+    if not isinstance(message, str):
+        return jsonify({
+            "success": False,
+            "error": "invalid_message",
+            "message": "The message field must be a string."
+        }), 400
+    if not message.strip():
+        return jsonify({
+            "success": False,
+            "error": "empty_message",
+            "message": "The message must not be empty."
+        }), 400
+    if len(message) > 5000:
+        return jsonify({
+            "success": False,
+            "error": "message_too_long",
+            "message": "The message must be 5000 characters or fewer."
+        }), 400
+
+    try:
+        result = classify_marathi(message)
+    except MarathiClassifierUnavailable:
+        return jsonify({
+            "success": False,
+            "error": "service_unavailable",
+            "message": "Marathi message analysis is temporarily unavailable."
+        }), 503
+    except MarathiPredictionFailed:
+        return jsonify({
+            "success": False,
+            "error": "prediction_failed",
+            "message": "Marathi message analysis could not complete."
+        }), 500
+
+    return jsonify({
+        "success": True,
+        "language": "Marathi",
+        "classification_type": "binary_spam_detection",
+        "received_text": message.strip(),
+        **result,
     }), 200
 
 

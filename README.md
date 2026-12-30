@@ -2,30 +2,17 @@
 
 ## SMS classifier
 
-The Flask API accepts `POST /analyze` with a JSON object containing a
-`message` string. It returns the existing assessment fields:
-`status`, `analysis_status`, `risk_level`, `message`, `reasons`,
-`recommended_action`, and `received_text`, plus optional `analysis_source`
-(`ml`, `rules`, or `hybrid`).
+The Android message analyzer sends `POST /analyze`; it uses
+`backend/models/sms_portable.json` and a small set of English rule indicators.
+`POST /api/predict-sms` uses the same portable model. The score is not a
+calibrated probability that a message is safe or fraudulent, and `LOW` is not
+a guarantee of safety.
 
-The backend loads `ml/models/sms_spam_model.joblib` once when
-`backend/app.py` is imported. It expects a fitted scikit-learn model with
-`predict`, `predict_proba`, and classes `0` (ham) and `1` (spam). The model
-result is labeled `ML prediction (experimental)`. Matching configured rule
-indicators are returned separately in `reasons`; the source is then `hybrid`.
-The display mapping is:
-
-- `HIGH`: spam predicted with at least 75% model confidence, or two or more
-  rule indicators match.
-- `MEDIUM`: uncertain model prediction, or one rule indicator matches.
-- `LOW`: ham predicted with at least 75% model confidence and no rule indicator.
-
-The confidence comes from `predict_proba`; it is not a calibrated probability
-that a message is safe or fraudulent. `LOW` is never a guarantee of safety.
-If the artifact is missing or inference fails, the API returns a clearly
-labeled English-keyword rule fallback (`analysis_source: rules`). The checked-in
-backend currently has no multilingual rule implementation. This classifier is
-for SMS spam/ham only, not a comprehensive fraud detector.
+`POST /api/analyze-sms/` is a separate experimental spam/ham endpoint. It
+loads `ml_practice/saved_models/sms_advanced_pipeline_v2.joblib` lazily and
+caches the fitted pipeline. The Marathi endpoint documented below uses its own
+v3 artifact; neither changes the existing three-class `/api/predict-scam`
+route.
 
 ## QR payload analysis API
 
@@ -114,7 +101,7 @@ image route.
 
 ## Data and training
 
-The raw training dataset is not included in this repository. A suitable
+The UCI English training file is not included in this repository. A suitable
 starting source is the [UCI SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection)
 (5,574 English SMS messages; UCI license: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 Please attribute Almeida and Hidalgo (2011), UCI Machine Learning Repository,
@@ -124,7 +111,8 @@ Download the UCI archive and place its `SMSSpamCollection` file at
 `datasets/raw/SMSSpamCollection`. Each row must be tab-separated: `ham` or
 `spam`, then the message. These are spam/ham labels; spam can include
 promotions and nuisance messages and is not equivalent to confirmed fraud.
-The data is English; no Hindi or Marathi training/evaluation is claimed.
+This UCI workflow is English-only. Separate experimental Marathi datasets and
+their limitations are documented below.
 Dataset files are git-ignored.
 
 From the repository root in PowerShell, using the backend virtual environment:
@@ -148,13 +136,13 @@ failure is required before the trained model can serve predictions here.
 ## Multilingual scam candidate (review only)
 
 The optional multilingual candidate workflow does not modify the current Flask
-models or API. From the repository root in PowerShell, using the existing ML
-environment:
+models or API. From the repository root in PowerShell, using the backend
+virtual environment:
 
 ```powershell
-.\.venv-ml\Scripts\python.exe ml\prepare_multilingual_seed.py
-.\.venv-ml\Scripts\python.exe ml\train_multilingual_candidate.py
-.\.venv-ml\Scripts\python.exe ml\evaluate_multilingual_candidate.py
+.\backend\venv\Scripts\python.exe ml\prepare_multilingual_seed.py
+.\backend\venv\Scripts\python.exe ml\train_multilingual_candidate.py
+.\backend\venv\Scripts\python.exe ml\evaluate_multilingual_candidate.py
 ```
 
 Preparation reads `datasets/raw/cybersos_multilingual_seed.csv` as UTF-8,
@@ -190,7 +178,7 @@ After placing `datasets/evaluation/independent_messages.csv`, run this from the
 repository root in PowerShell:
 
 ```powershell
-.\.venv-ml\Scripts\python.exe ml\evaluate_independent_multilingual.py
+.\backend\venv\Scripts\python.exe ml\evaluate_independent_multilingual.py
 ```
 
 The CSV requires `text`, `label`, and `language`; `scenario_id` is preserved
@@ -206,10 +194,116 @@ experimental classifier's class-2 decision and the candidate threshold from
 `ml/models/multilingual_v2/manifest.json`, and never retrains or tunes on the
 test file. It writes the report, predictions, errors, and excluded rows to
 `reports/multilingual_v2/independent_evaluation`; it does not modify datasets
-or model artifacts. The current `.venv-ml` has the required pandas,
+or model artifacts. The backend virtual environment has the required pandas,
 scikit-learn, and joblib packages; Flask, pyarrow, and openpyxl are not
 required by this evaluator. If the test CSV is absent, it stops with an
 explicit file-not-found error.
+
+## Marathi spam/ham classifier (experimental)
+
+The separate `POST /api/predict-marathi` endpoint uses the fitted
+`ml_practice/saved_models/sms_advanced_pipeline_v3.joblib` pipeline. It combines
+NFC Unicode normalization, word TF-IDF (unigrams/bigrams), character TF-IDF
+(3–6 character n-grams), and `LinearSVC`. The pipeline contains its fitted
+vectorizers; there is no separate vectorizer artifact. The endpoint loads and
+caches the pipeline on first use. Configure another artifact with
+`CYBERSOS_MARATHI_MODEL_PATH`.
+
+The model returns only `HAM` or `SPAM`. These are dataset labels, not
+`LEGITIMATE` and `SCAM`; spam can be unwanted advertising, and a ham result
+does not establish safety. The SVM score is not a calibrated probability, so
+the API deliberately does not return a confidence value. It has no model
+explanations, so `reasons` is empty rather than fabricated. Its risk display is
+`MEDIUM` for SPAM and `LOW` for HAM, with an explicit safety disclaimer.
+
+### Data and evaluation
+
+The v3 training set at `ml_practice/data/marathi_sms_advanced_v3.csv` has
+1,944 synthetic/template-generated Marathi examples: 1,296 train, 324
+validation, and 324 test. The grouped split keeps category/template families
+apart; the audit records no exact duplicates and no group overlap between
+partitions. Each partition includes Devanagari, Romanized, and mixed
+Marathi-English samples. The test set has 108 messages per script and 162 HAM
+and 162 SPAM labels. Its test results were previously inspected for an earlier
+candidate, so this is diagnostic evidence, not a completely blind final test.
+
+On that 324-message test, v3 reported accuracy **86.7%**, SPAM precision
+**82.5%**, recall **93.2%**, F1 **87.5%**, and confusion matrix
+`[[130, 32], [11, 151]]` (HAM row first). The corresponding false-positive
+and false-negative rates are **19.8%** and **6.8%**. By script, SPAM
+precision/recall/F1 were: Devanagari **83.6% / 94.4% / 88.7%** (108 rows),
+mixed **84.1% / 98.1% / 90.6%** (108), and Roman **79.7% / 87.0% / 83.2%**
+(108). All of these messages are synthetic.
+
+The candidates were also compared on the same 200-row
+`datasets/evaluation/marathi_sms_holdout.csv`. These are additional
+diagnostic-only results; this synthetic holdout was previously evaluated for
+v2 and contains no SPAM examples among its 23 pure-Devanagari messages, so
+Devanagari recall/F1 cannot be measured there.
+
+| Candidate | Accuracy | SPAM precision | SPAM recall | SPAM F1 | FPR / FNR | FP / FN |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| advanced_v2 | 97.0% | 96.1% | 98.0% | 97.0% | 4.0% / 2.0% | 4 / 2 |
+| advanced_v3 | 94.5% | 96.8% | 92.0% | 94.4% | 3.0% / 8.0% | 3 / 8 |
+| marathi_v3_1 | 73.5% | 73.3% | 74.0% | 73.6% | 27.0% / 26.0% | 27 / 26 |
+| marathi_v3 | 63.5% | 59.4% | 85.0% | 70.0% | 58.0% / 15.0% | 58 / 15 |
+
+`advanced_v3` is the provisional endpoint model because its separately
+reported grouped test has balanced coverage of all three scripts and, on that
+same test, slightly higher F1 and recall than v2 (v2: F1 86.2%, recall 87.0%).
+The shared 200-row diagnostic instead favors v2. Together with synthetic
+generation, prior inspection, and the empty positive Devanagari subgroup,
+these results are not sufficient to establish a reliable production winner
+or real-world accuracy. More independently collected and human-reviewed
+Marathi messages are required.
+
+The Marathi source data and evaluation artifacts are under `datasets/marathi`,
+`datasets/raw/marathi_sms_*`, `datasets/evaluation/marathi_sms_holdout.csv`,
+and `ml_practice/data`. Reports are in
+`reports/marathi_sms_advanced_v3` and `reports/marathi_v3_1`.
+
+To intentionally regenerate the data and retrain from the repository root in
+PowerShell (both scripts protect existing outputs unless `--overwrite` is
+provided):
+
+```powershell
+.\backend\venv\Scripts\python.exe ml_practice\generate_advanced_v3.py
+.\backend\venv\Scripts\python.exe ml_practice\train_advanced_v3.py
+```
+
+Only add `--overwrite` when you intend to replace the generated v3 data,
+model, and reports.
+
+### API
+
+Request:
+
+```json
+{"message":"तुमचे बँक खाते बंद होणार आहे. लगेच लिंक उघडा."}
+```
+
+The following is the actual response captured from the checked-in model:
+
+```json
+{
+  "success": true,
+  "language": "Marathi",
+  "prediction": "SPAM",
+  "classification_type": "binary_spam_detection",
+  "risk_level": "MEDIUM",
+  "reasons": [],
+  "recommended_action": "Treat this as potentially unwanted. Do not follow links or share OTPs or banking details; verify requests through an official channel.",
+  "model_name": "marathi_advanced_v3",
+  "message": "The experimental Marathi model classified this message as SPAM. Spam is not confirmation of fraud.",
+  "received_text": "तुमचे बँक खाते बंद होणार आहे. लगेच लिंक उघडा."
+}
+```
+
+Invalid input returns HTTP 400; a missing/incompatible model returns 503; an
+inference error returns 500. Romanized and mixed-script text are accepted by
+the model, but the available evidence for those scripts is synthetic only.
+There is no automatic language detector: the Android user explicitly chooses
+Marathi analysis, avoiding a guess based on script alone.
 
 ## Run and verify the backend
 
@@ -243,9 +337,25 @@ Send a sample request from PowerShell with:
 Invoke-RestMethod -Uri http://127.0.0.1:5000/api/qr/analyze -Method Post -ContentType 'application/json; charset=utf-8' -Body '{"payload":"https://192.0.2.1/login","payload_type":"URL"}'
 ```
 
-For Android verification, use the backend address already configured in the
-Android app. Submit a safe-looking message and a scam-like message, and compare
-the returned `received_text`, `analysis_status`, and `risk_level` with the
-assessment card. This checkout does not contain Android Gradle or manifest
-files, so Android endpoint configuration, JSON parsing, builds, and device
-tests must be checked in the separate Android project.
+The Android project is in `android-frontend`. The existing “Analyze Message”
+button continues to use `/analyze`; “Analyze as Marathi (experimental)” uses
+`/api/predict-marathi`. The client reuses `AnalysisApi` and
+`BuildConfig.API_BASE_URL`. Set the Gradle property
+`CYBERSOS_API_BASE_URL` when the default emulator URL is not appropriate, for
+example:
+
+```powershell
+cd android-frontend
+.\gradlew.bat -PCYBERSOS_API_BASE_URL=http://<backend-host>:5000 :app:assembleDebug
+```
+
+Run Android unit tests and build the debug APK with:
+
+```powershell
+cd android-frontend
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
+```
+
+This checkout was built with a complete JDK 25 installation. A JRE without
+`jlink` is not sufficient for the Android build. No emulator/device test was
+run as part of this integration.

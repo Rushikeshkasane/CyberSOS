@@ -302,6 +302,18 @@
 
         </FrameLayout>
 
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnAnalyzeMarathi"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/chip_bg_selector"
+            android:text="@string/btn_analyze_marathi"
+            android:textAllCaps="false"
+            android:textColor="@color/accent_cyan"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
         <TextView
             android:id="@+id/tvError"
             android:layout_width="match_parent"
