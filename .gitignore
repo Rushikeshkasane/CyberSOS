@@ -25,3 +25,11 @@ Thumbs.db
 ~$*
 
 .venv-ml/
+
+# Additional Python virtual environments
+.venv*/
+venv*/
+
+# Android and Gradle generated files
+.gradle/
+**/build/
