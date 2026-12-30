@@ -8,14 +8,13 @@ import android.view.View
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlin.math.roundToInt
 
-class QRDashboardActivity : AppCompatActivity() {
+class QRDashboardActivity : QrThemeActivity() {
 
     private val navigationGuard = QrNavigationGuard()
     private lateinit var repository: QrScanHistoryRepository
@@ -32,6 +31,7 @@ class QRDashboardActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_qr_dashboard)
+        QrBottomNavigation.bind(this, QrBottomTab.HOME, navigationGuard)
 
         repository = QrScanHistoryRepository.getInstance(applicationContext)
         loading = findViewById(R.id.qrDashboardLoadingContainer)
@@ -45,18 +45,6 @@ class QRDashboardActivity : AppCompatActivity() {
         findViewById<ImageButton>(R.id.btnQrDashboardBack).setOnClickListener { finish() }
         retryButton.setOnClickListener { repository.refresh() }
         findViewById<AppCompatButton>(R.id.btnQrDashboardScan).setOnClickListener {
-            navigationGuard.navigate(this, Intent(this, QRScannerActivity::class.java))
-        }
-        findViewById<AppCompatButton>(R.id.btnQrDashboardHistory).setOnClickListener {
-            navigationGuard.navigate(this, Intent(this, QRHistoryActivity::class.java))
-        }
-        findViewById<AppCompatButton>(R.id.btnQrDashboardSettings).setOnClickListener {
-            navigationGuard.navigate(this, Intent(this, QRScannerSettingsActivity::class.java))
-        }
-        findViewById<TextView>(R.id.btnQrDashboardViewAll).setOnClickListener {
-            navigationGuard.navigate(this, Intent(this, QRHistoryActivity::class.java))
-        }
-        findViewById<AppCompatButton>(R.id.btnQrDashboardEmptyScan).setOnClickListener {
             navigationGuard.navigate(this, Intent(this, QRScannerActivity::class.java))
         }
     }
@@ -155,14 +143,14 @@ class QRDashboardActivity : AppCompatActivity() {
         val analysis = entry.analysis
         val risk = analysis.riskAssessment
         val riskColor = when (risk.level) {
-            QrRiskLevel.LOW -> R.color.risk_low
-            QrRiskLevel.MEDIUM -> R.color.risk_medium
-            QrRiskLevel.HIGH -> R.color.risk_high
+            QrRiskLevel.LOW -> R.color.qr_safe
+            QrRiskLevel.MEDIUM -> R.color.qr_warning
+            QrRiskLevel.HIGH -> R.color.qr_danger
         }
         val riskBackground = when (risk.level) {
-            QrRiskLevel.LOW -> R.color.risk_low_bg
-            QrRiskLevel.MEDIUM -> R.color.risk_medium_bg
-            QrRiskLevel.HIGH -> R.color.risk_high_bg
+            QrRiskLevel.LOW -> R.color.qr_safe_soft
+            QrRiskLevel.MEDIUM -> R.color.qr_warning_soft
+            QrRiskLevel.HIGH -> R.color.qr_danger_soft
         }
         val title = when (analysis.payloadType) {
             QrContentType.URL -> analysis.extractedDomain

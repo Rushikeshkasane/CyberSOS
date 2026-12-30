@@ -1,4 +1,8 @@
 <resources>
+    <style name="Theme.CyberSOS.Qr">
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
     <!-- Base application theme. -->
     <style name="Base.Theme.CyberSOS" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Main Dark Background & System Bar Colors -->

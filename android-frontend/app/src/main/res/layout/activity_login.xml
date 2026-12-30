@@ -119,6 +119,8 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:focusable="true"
+                android:gravity="center"
+                android:minHeight="48dp"
                 android:padding="4dp"
                 android:text="@string/link_forgot_password"
                 android:textColor="@color/accent_cyan"
@@ -130,6 +132,7 @@
                 android:id="@+id/tvLoginError"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
                 android:layout_marginTop="16dp"
                 android:background="@drawable/recommendation_bg"
                 android:lineSpacingExtra="3dp"
@@ -154,7 +157,7 @@
                     android:gravity="center"
                     android:text="@string/btn_login"
                     android:textAllCaps="false"
-                    android:textColor="#0B1220"
+                    android:textColor="@color/bg_main"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -164,7 +167,7 @@
                     android:layout_width="28dp"
                     android:layout_height="28dp"
                     android:layout_gravity="center"
-                    android:indeterminateTint="#0B1220"
+                    android:indeterminateTint="@color/bg_main"
                     android:visibility="gone" />
             </FrameLayout>
 
@@ -179,7 +182,7 @@
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnBypassToAnalyzer"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="48dp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/chip_bg_selector"
                 android:paddingHorizontal="16dp"
@@ -221,6 +224,8 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
+            android:gravity="center"
+            android:minHeight="48dp"
             android:padding="8dp"
             android:text="@string/link_create_account"
             android:textColor="@color/text_secondary"

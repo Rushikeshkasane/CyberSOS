@@ -17,10 +17,10 @@ import android.os.VibratorManager
 import android.util.Log
 import android.view.View
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ExperimentalGetImage
@@ -46,7 +46,7 @@ import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
-class QRScannerActivity : AppCompatActivity() {
+class QRScannerActivity : QrThemeActivity() {
 
     private val navigationGuard = QrNavigationGuard()
     private lateinit var tvCameraStatus: TextView
@@ -56,6 +56,8 @@ class QRScannerActivity : AppCompatActivity() {
     private lateinit var progressAnalyze: ProgressBar
     private lateinit var cameraPreview: PreviewView
     private lateinit var cameraPlaceholderPanel: View
+    private lateinit var galleryPreview: ImageView
+    private lateinit var scanFrame: View
     private lateinit var flashlightButton: ImageButton
 
     private var selectedImageUri: Uri? = null
@@ -81,7 +83,8 @@ class QRScannerActivity : AppCompatActivity() {
         if (uri != null) {
             stopCamera()
             selectedImageUri = uri
-            tvCameraStatus.setText(R.string.qr_image_selected)
+            showGalleryPreview(uri)
+            btnAnalyze.setText(R.string.qr_scan_selected_image)
             tvScannerMessage.visibility = View.GONE
         }
     }
@@ -100,6 +103,7 @@ class QRScannerActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_qr_scanner)
+        QrBottomNavigation.bind(this, QrBottomTab.SCAN, navigationGuard)
 
         tvCameraStatus = findViewById(R.id.tvQrCameraStatus)
         tvScannerMessage = findViewById(R.id.tvQrScannerMessage)
@@ -108,31 +112,25 @@ class QRScannerActivity : AppCompatActivity() {
         progressAnalyze = findViewById(R.id.progressQrAnalyze)
         cameraPreview = findViewById(R.id.qrCameraPreview)
         cameraPlaceholderPanel = findViewById(R.id.qrCameraPlaceholderPanel)
+        galleryPreview = findViewById(R.id.qrGalleryPreview)
+        scanFrame = findViewById(R.id.qrScanFrame)
         flashlightButton = findViewById(R.id.btnQrFlashlight)
 
         selectedImageUri = savedInstanceState
             ?.getString(KEY_SELECTED_IMAGE_URI)
             ?.let(Uri::parse)
         val resumeCamera = savedInstanceState?.getBoolean(KEY_CAMERA_SCANNING) == true
-        if (selectedImageUri != null) {
-            tvCameraStatus.setText(R.string.qr_image_selected)
-        }
         setFlashlightUi(isOn = false)
+        selectedImageUri?.let {
+            showGalleryPreview(it)
+            btnAnalyze.setText(R.string.qr_scan_selected_image)
+        }
 
         findViewById<ImageButton>(R.id.btnQrBack).setOnClickListener {
             if (isTaskRoot) {
                 startActivity(Intent(this, MainActivity::class.java))
             }
             finish()
-        }
-        findViewById<ImageButton>(R.id.btnQrHistory).setOnClickListener {
-            navigationGuard.navigate(this, Intent(this, QRHistoryActivity::class.java))
-        }
-        findViewById<ImageButton>(R.id.btnQrDashboard).setOnClickListener {
-            navigationGuard.navigate(this, Intent(this, QRDashboardActivity::class.java))
-        }
-        findViewById<ImageButton>(R.id.btnQrSettings).setOnClickListener {
-            navigationGuard.navigate(this, Intent(this, QRScannerSettingsActivity::class.java))
         }
         flashlightButton.setOnClickListener { toggleFlashlight() }
         findViewById<View>(R.id.qrCameraContainer).setOnClickListener {
@@ -224,6 +222,7 @@ class QRScannerActivity : AppCompatActivity() {
         if (cameraScanningRequested || cameraPermissionRequestPending) return
 
         cameraScanningRequested = true
+        btnAnalyze.setText(R.string.qr_start_button)
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) ==
             PackageManager.PERMISSION_GRANTED
         ) {
@@ -243,6 +242,11 @@ class QRScannerActivity : AppCompatActivity() {
         if (cameraInitializationInProgress || isFinishing || isDestroyed) return
         cameraScanningRequested = true
         selectedImageUri = null
+        galleryPreview.setImageDrawable(null)
+        galleryPreview.visibility = View.GONE
+        scanFrame.visibility = View.VISIBLE
+        flashlightButton.visibility = View.VISIBLE
+        btnAnalyze.setText(R.string.qr_start_button)
         cameraInitializationInProgress = true
         val generation = ++cameraStartGeneration
         cameraQrHandled.set(false)
@@ -520,7 +524,7 @@ class QRScannerActivity : AppCompatActivity() {
 
     private fun setFlashlightUi(isOn: Boolean) {
         flashlightButton.imageTintList = ColorStateList.valueOf(
-            getColor(if (isOn) R.color.accent_cyan else R.color.text_primary)
+            getColor(if (isOn) R.color.qr_primary else R.color.qr_text_primary)
         )
         flashlightButton.contentDescription = getString(
             if (isOn) R.string.qr_flashlight_turn_off else R.string.qr_flashlight_turn_on
@@ -538,10 +542,14 @@ class QRScannerActivity : AppCompatActivity() {
         camera = null
         cameraPreview.visibility = View.GONE
         cameraPlaceholderPanel.visibility = View.VISIBLE
+        galleryPreview.visibility = View.GONE
+        scanFrame.visibility = View.VISIBLE
+        flashlightButton.visibility = View.VISIBLE
         tvCameraStatus.setText(
             if (selectedImageUri == null) R.string.qr_camera_placeholder
             else R.string.qr_image_selected
         )
+        selectedImageUri?.let(::showGalleryPreview)
         tvScannerMessage.visibility = View.GONE
         setFlashlightUi(isOn = false)
     }
@@ -556,6 +564,9 @@ class QRScannerActivity : AppCompatActivity() {
         camera = null
         cameraPreview.visibility = View.GONE
         cameraPlaceholderPanel.visibility = View.VISIBLE
+        galleryPreview.visibility = View.GONE
+        scanFrame.visibility = View.VISIBLE
+        flashlightButton.visibility = View.VISIBLE
         tvCameraStatus.setText(messageResource)
         tvScannerMessage.visibility = View.GONE
         setFlashlightUi(isOn = false)
@@ -564,7 +575,7 @@ class QRScannerActivity : AppCompatActivity() {
     private fun showScannerStatus(messageResource: Int, isError: Boolean = false) {
         tvScannerMessage.setText(messageResource)
         tvScannerMessage.setTextColor(
-            getColor(if (isError) R.color.error_red else R.color.text_secondary)
+            getColor(if (isError) R.color.qr_danger else R.color.qr_text_secondary)
         )
         tvScannerMessage.visibility = View.VISIBLE
     }
@@ -579,6 +590,16 @@ class QRScannerActivity : AppCompatActivity() {
 
     private fun resetImageAnalysisState() {
         setAnalyzing(false)
+        tvCameraStatus.setText(R.string.qr_image_selected)
+    }
+
+    private fun showGalleryPreview(uri: Uri) {
+        galleryPreview.setImageURI(uri)
+        galleryPreview.visibility = View.VISIBLE
+        cameraPreview.visibility = View.GONE
+        cameraPlaceholderPanel.visibility = View.GONE
+        scanFrame.visibility = View.GONE
+        flashlightButton.visibility = View.GONE
         tvCameraStatus.setText(R.string.qr_image_selected)
     }
 

@@ -3,16 +3,16 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_main"
+    android:background="@color/qr_background"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
-    android:paddingHorizontal="18dp"
     android:paddingTop="12dp"
     android:paddingBottom="12dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="18dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -24,7 +24,7 @@
             android:contentDescription="@string/qr_back"
             android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/text_primary" />
+            app:tint="@color/qr_text_primary" />
 
         <TextView
             android:layout_width="0dp"
@@ -32,7 +32,7 @@
             android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:text="@string/qr_history_title"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/qr_text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -40,12 +40,12 @@
             android:id="@+id/btnQrHistoryClearAll"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
-            android:background="@drawable/chip_bg_selector"
+            android:background="@drawable/qr_secondary_button_bg"
             android:minWidth="0dp"
             android:paddingHorizontal="10dp"
             android:text="@string/qr_history_clear_all"
             android:textAllCaps="false"
-            android:textColor="@color/error_red"
+            android:textColor="@color/qr_danger"
             android:textSize="11sp"
             android:textStyle="bold"
             android:visibility="gone" />
@@ -55,8 +55,9 @@
         android:id="@+id/etQrHistorySearch"
         android:layout_width="match_parent"
         android:layout_height="50dp"
+        android:layout_marginHorizontal="18dp"
         android:layout_marginTop="10dp"
-        android:background="@drawable/message_input_bg"
+        android:background="@drawable/qr_input_bg"
         android:drawableStart="@drawable/ic_search"
         android:drawablePadding="10dp"
         android:hint="@string/qr_history_search_hint"
@@ -64,15 +65,16 @@
         android:inputType="text"
         android:maxLines="1"
         android:paddingHorizontal="14dp"
-        android:textColor="@color/text_primary"
-        android:textColorHint="@color/text_muted"
+        android:textColor="@color/qr_text_primary"
+        android:textColorHint="@color/qr_text_muted"
         android:textSize="14sp"
-        android:drawableTint="@color/text_secondary" />
+        android:drawableTint="@color/qr_text_secondary" />
 
     <HorizontalScrollView
         android:id="@+id/qrHistoryFiltersScroll"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="18dp"
         android:layout_marginTop="12dp"
         android:fillViewport="false"
         android:overScrollMode="never"
@@ -89,6 +91,8 @@
         android:id="@+id/qrHistoryLoadingState"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="18dp"
+        android:accessibilityLiveRegion="polite"
         android:layout_marginTop="10dp"
         android:gravity="center"
         android:orientation="horizontal"
@@ -98,14 +102,14 @@
         <ProgressBar
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:indeterminateTint="@color/accent_cyan" />
+            android:indeterminateTint="@color/qr_primary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:text="@string/qr_history_loading"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/qr_text_secondary"
             android:textSize="13sp" />
     </LinearLayout>
 
@@ -113,11 +117,13 @@
         android:id="@+id/tvQrHistoryError"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="18dp"
+        android:accessibilityLiveRegion="polite"
         android:layout_marginTop="8dp"
-        android:background="@drawable/recommendation_bg"
+        android:background="@drawable/qr_info_bg"
         android:padding="10dp"
         android:text="@string/qr_history_error"
-        android:textColor="@color/error_red"
+        android:textColor="@color/qr_danger"
         android:textSize="12sp"
         android:visibility="gone" />
 
@@ -125,11 +131,12 @@
         android:id="@+id/btnQrHistoryRetry"
         android:layout_width="match_parent"
         android:layout_height="48dp"
+        android:layout_marginHorizontal="18dp"
         android:layout_marginTop="6dp"
-        android:background="@drawable/chip_bg_selector"
+        android:background="@drawable/qr_secondary_button_bg"
         android:text="@string/qr_history_retry"
         android:textAllCaps="false"
-        android:textColor="@color/accent_cyan"
+        android:textColor="@color/qr_primary"
         android:textSize="12sp"
         android:visibility="gone" />
 
@@ -137,6 +144,7 @@
         android:id="@+id/qrHistoryContent"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_marginHorizontal="18dp"
         android:layout_marginTop="12dp"
         android:layout_weight="1"
         android:fillViewport="true"
@@ -168,7 +176,7 @@
                     android:layout_height="52dp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_history"
-                    app:tint="@color/accent_cyan" />
+                    app:tint="@color/qr_primary" />
 
                 <TextView
                     android:id="@+id/tvQrHistoryEmptyTitle"
@@ -177,7 +185,7 @@
                     android:layout_marginTop="14dp"
                     android:gravity="center"
                     android:text="@string/qr_history_empty_title"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/qr_text_primary"
                     android:textSize="17sp"
                     android:textStyle="bold" />
 
@@ -188,21 +196,14 @@
                     android:layout_marginTop="7dp"
                     android:gravity="center"
                     android:text="@string/qr_history_empty_message"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="@color/qr_text_secondary"
                     android:textSize="13sp" />
 
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnQrHistoryScan"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="18dp"
-                    android:background="@drawable/analyze_button_bg"
-                    android:text="@string/qr_history_scan_button"
-                    android:textAllCaps="false"
-                    android:textColor="@color/bg_main"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
+    <include
+        layout="@layout/include_qr_bottom_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="64dp" />
 </LinearLayout>

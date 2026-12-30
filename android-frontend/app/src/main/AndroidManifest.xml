@@ -39,31 +39,74 @@
         <activity
             android:name=".QRScannerActivity"
             android:exported="false"
+            android:theme="@style/Theme.CyberSOS.Qr"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".QRResultActivity"
             android:exported="false"
+            android:theme="@style/Theme.CyberSOS.Qr"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".QRDetailsActivity"
             android:exported="false"
+            android:theme="@style/Theme.CyberSOS.Qr"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".QRHistoryActivity"
             android:exported="false"
+            android:theme="@style/Theme.CyberSOS.Qr"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".QRDashboardActivity"
             android:exported="false"
+            android:theme="@style/Theme.CyberSOS.Qr"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".QRScannerSettingsActivity"
             android:exported="false"
+            android:theme="@style/Theme.CyberSOS.Qr"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- INDEPENDENT URL SCANNER MODULE -->
+        <activity
+            android:name=".urlscanner.ui.URLDashboardActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.Qr"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".urlscanner.ui.URLScanActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.Qr"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".urlscanner.ui.URLResultActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.Qr"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".urlscanner.ui.URLHistoryActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.Qr"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".urlscanner.ui.URLDetailsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.Qr"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".urlscanner.ui.URLSettingsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.Qr"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- MESSAGE ANALYZER DASHBOARD -->

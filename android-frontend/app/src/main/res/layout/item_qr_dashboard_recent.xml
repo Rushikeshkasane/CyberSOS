@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
-    android:background="@drawable/card_bg_shape"
+    android:background="@drawable/qr_card_bg"
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
@@ -25,7 +25,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/qr_text_primary"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -36,7 +36,7 @@
             android:layout_marginTop="5dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="@color/text_muted"
+            android:textColor="@color/qr_text_muted"
             android:textSize="11sp" />
     </LinearLayout>
 
@@ -44,11 +44,11 @@
         android:id="@+id/tvQrDashboardRecentRisk"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@drawable/risk_badge_bg"
+        android:background="@drawable/qr_risk_badge_bg"
         android:gravity="center"
         android:paddingHorizontal="9dp"
         android:paddingVertical="7dp"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/qr_text_primary"
         android:textSize="11sp"
         android:textStyle="bold" />
 </LinearLayout>

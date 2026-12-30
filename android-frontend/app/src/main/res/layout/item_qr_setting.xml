@@ -20,7 +20,7 @@
             android:id="@+id/tvQrSettingTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/qr_text_primary"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -29,7 +29,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/qr_text_secondary"
             android:textSize="11sp" />
     </LinearLayout>
 
@@ -38,5 +38,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:contentDescription="@string/qr_settings_title"
-        app:useMaterialThemeColors="true" />
+        app:thumbTint="@color/qr_switch_thumb_tint"
+        app:trackTint="@color/qr_switch_track_tint"
+        app:useMaterialThemeColors="false" />
 </LinearLayout>

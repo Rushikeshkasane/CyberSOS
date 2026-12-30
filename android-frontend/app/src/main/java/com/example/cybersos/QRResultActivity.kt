@@ -11,7 +11,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
@@ -36,7 +35,7 @@ internal const val EXTRA_QR_REASONS = "com.example.cybersos.extra.QR_REASONS"
 internal const val EXTRA_QR_RECOMMENDED_ACTION =
     "com.example.cybersos.extra.QR_RECOMMENDED_ACTION"
 
-class QRResultActivity : AppCompatActivity() {
+class QRResultActivity : QrThemeActivity() {
 
     private val navigationGuard = QrNavigationGuard()
     private var scannedAtMillis: Long = 0L
@@ -46,6 +45,7 @@ class QRResultActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_qr_result)
+        QrBottomNavigation.bind(this, QrBottomTab.SCAN, navigationGuard)
 
         val isSample = intent.getBooleanExtra(EXTRA_QR_IS_SAMPLE, false)
         val isFromHistory = intent.getBooleanExtra(EXTRA_QR_FROM_HISTORY, false)
@@ -79,10 +79,6 @@ class QRResultActivity : AppCompatActivity() {
                 resultNotice.setText(R.string.qr_sample_disclaimer)
                 resultNotice.visibility = View.VISIBLE
             }
-            content.isNotBlank() -> {
-                resultNotice.setText(R.string.qr_detection_success)
-                resultNotice.visibility = View.VISIBLE
-            }
             else -> resultNotice.visibility = View.GONE
         }
         val detectedCount = intent.getIntExtra(EXTRA_QR_MULTIPLE_COUNT, 0)
@@ -114,7 +110,7 @@ class QRResultActivity : AppCompatActivity() {
 
                         if (firstPreferences) {
                             firstPreferences = false
-                            if (shouldHandleCompletedScan && initialAnalysis != null) {
+                            if (shouldHandleCompletedScan) {
                                 apiLoading.visibility = View.VISIBLE
                                 val serverResult = try {
                                     withContext(Dispatchers.IO) {
@@ -214,18 +210,6 @@ class QRResultActivity : AppCompatActivity() {
                 finishCurrent = true
             )
         }
-        findViewById<AppCompatButton>(R.id.btnQrViewHistory).setOnClickListener {
-            navigationGuard.navigate(this, Intent(this, QRHistoryActivity::class.java))
-        }
-        findViewById<AppCompatButton>(R.id.btnQrBackHome).setOnClickListener {
-            navigationGuard.navigate(
-                this,
-                Intent(this, MainActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                },
-                finishCurrent = true
-            )
-        }
     }
 
     private fun bindAnalysisUi(
@@ -243,11 +227,11 @@ class QRResultActivity : AppCompatActivity() {
         val risk = assessment?.let { result ->
             when (result.level) {
                 QrRiskLevel.LOW ->
-                    Triple(R.string.qr_risk_low, R.color.risk_low, R.color.risk_low_bg)
+                    Triple(R.string.qr_risk_low, R.color.qr_safe, R.color.qr_safe_soft)
                 QrRiskLevel.MEDIUM ->
-                    Triple(R.string.qr_risk_medium, R.color.risk_medium, R.color.risk_medium_bg)
+                    Triple(R.string.qr_risk_medium, R.color.qr_warning, R.color.qr_warning_soft)
                 QrRiskLevel.HIGH ->
-                    Triple(R.string.qr_risk_high, R.color.risk_high, R.color.risk_high_bg)
+                    Triple(R.string.qr_risk_high, R.color.qr_danger, R.color.qr_danger_soft)
             }
         } ?: when (
             intent.getStringExtra(EXTRA_QR_RISK_LEVEL)
@@ -255,16 +239,16 @@ class QRResultActivity : AppCompatActivity() {
                 ?.replace('_', ' ')
                 ?.replace('-', ' ')
         ) {
-            "LOW", "SAFE" -> Triple(R.string.qr_status_safe, R.color.risk_low, R.color.risk_low_bg)
+            "LOW", "SAFE" -> Triple(R.string.qr_status_safe, R.color.qr_safe, R.color.qr_safe_soft)
             "MEDIUM", "SUSPICIOUS" -> Triple(
                 R.string.qr_status_suspicious,
-                R.color.risk_medium,
-                R.color.risk_medium_bg
+                R.color.qr_warning,
+                R.color.qr_warning_soft
             )
             "HIGH", "HIGH RISK", "DANGEROUS" -> Triple(
                 R.string.qr_status_high_risk,
-                R.color.risk_high,
-                R.color.risk_high_bg
+                R.color.qr_danger,
+                R.color.qr_danger_soft
             )
             else -> null
         }
@@ -283,7 +267,7 @@ class QRResultActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvQrRiskScore).text =
             score?.toString() ?: getString(R.string.qr_score_unknown)
         findViewById<TextView>(R.id.tvQrRiskScore).setTextColor(
-            getColor(risk?.second ?: R.color.accent_cyan)
+            getColor(risk?.second ?: R.color.qr_primary)
         )
         findViewById<TextView>(R.id.tvQrRiskDisclaimer).setText(
             if (assessment?.isLimited == true) R.string.qr_risk_limited_notice
@@ -328,7 +312,7 @@ class QRResultActivity : AppCompatActivity() {
             indicatorsEmptyState.visibility = View.GONE
             indicatorRows.visibility = View.VISIBLE
             indicatorRows.removeAllViews()
-            val indicatorColor = getColor(risk?.second ?: R.color.risk_medium)
+            val indicatorColor = getColor(risk?.second ?: R.color.qr_warning)
             indicators.forEach { indicator ->
                 indicatorRows.addView(createIndicatorRow(indicator, indicatorColor))
             }
@@ -390,7 +374,7 @@ class QRResultActivity : AppCompatActivity() {
             addView(
                 TextView(this@QRResultActivity).apply {
                     text = indicator
-                    setTextColor(getColor(R.color.text_secondary))
+                    setTextColor(getColor(R.color.qr_text_secondary))
                     textSize = 13f
                     setLineSpacing(dp(2).toFloat(), 1f)
                 },

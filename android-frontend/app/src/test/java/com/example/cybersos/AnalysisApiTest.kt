@@ -1,9 +1,9 @@
 package com.example.cybersos
 
 import java.io.IOException
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.json.JSONObject
 import org.junit.Test
 
 class AnalysisApiTest {
@@ -131,9 +131,17 @@ class AnalysisApiTest {
                       "payload_type": "UPI",
                       "risk_level": "medium",
                       "risk_score": 58,
-                      "classification": "REVIEW",
-                      "reasons": ["Recipient cannot be independently verified"],
-                      "recommendation": "Check the payment details before proceeding."
+                      "findings": [
+                        {
+                          "code": "unverified_recipient",
+                          "severity": "medium",
+                          "description": "Recipient cannot be independently verified"
+                        }
+                      ],
+                      "explanation": "REVIEW",
+                      "recommended_action": "Check the payment details before proceeding.",
+                      "fraud_verdict": "not_assessed",
+                      "safety": {}
                     }
                     """.trimIndent()
                 )
@@ -142,7 +150,7 @@ class AnalysisApiTest {
 
         val result = api.analyzeQr("  upi://pay?pa=merchant@upi  ", "upi")
 
-        assertEquals("/api/analyzer/qr", requestedPath)
+        assertEquals("/api/qr/analyze", requestedPath)
         val request = JSONObject(requestedBody!!)
         assertEquals("  upi://pay?pa=merchant@upi  ", request.getString("payload"))
         assertEquals("UPI", request.getString("payload_type"))
@@ -153,6 +161,38 @@ class AnalysisApiTest {
         assertEquals("REVIEW", result.classification)
         assertEquals(listOf("Recipient cannot be independently verified"), result.reasons)
         assertEquals("Check the payment details before proceeding.", result.recommendation)
+    }
+
+    @Test
+    fun analyzeQrAcceptsUrlAndPlainTextPayloads() {
+        listOf(
+            "URL" to "https://example.test/path",
+            "TEXT" to "Meeting at 10:30"
+        ).forEach { (type, payload) ->
+            val api = AnalysisApi(
+                baseUrl = "http://localhost:5000",
+                transport = AnalysisTransport { path, body ->
+                    assertEquals("/api/qr/analyze", path)
+                    assertEquals(type, JSONObject(body).getString("payload_type"))
+                    ApiHttpResponse(
+                        200,
+                        """
+                        {
+                          "success": true,
+                          "payload_type": "$type",
+                          "risk_level": "low",
+                          "risk_score": 0,
+                          "explanation": "REVIEW",
+                          "findings": [],
+                          "recommended_action": "Check the destination or payment details independently."
+                        }
+                        """.trimIndent()
+                    )
+                }
+            )
+
+            assertEquals(type, api.analyzeQr(payload, type).payloadType)
+        }
     }
 
     @Test

@@ -18,6 +18,21 @@
 
     <style name="Theme.CyberSOS" parent="Base.Theme.CyberSOS" />
 
+    <style name="Theme.CyberSOS.Qr" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/qr_background</item>
+        <item name="android:statusBarColor">@color/qr_background</item>
+        <item name="android:navigationBarColor">@color/qr_legacy_navigation_bar</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="colorPrimary">@color/qr_primary</item>
+        <item name="colorOnPrimary">@color/qr_on_primary</item>
+        <item name="colorSecondary">@color/qr_teal</item>
+        <item name="colorOnSecondary">@color/qr_on_secondary</item>
+        <item name="colorSurface">@color/qr_surface</item>
+        <item name="colorOnSurface">@color/qr_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/qr_text_secondary</item>
+        <item name="colorControlActivated">@color/qr_primary</item>
+    </style>
+
     <style name="Widget.CyberSOS.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxBackgroundColor">@color/input_bg</item>
         <item name="boxStrokeColor">@color/card_border</item>

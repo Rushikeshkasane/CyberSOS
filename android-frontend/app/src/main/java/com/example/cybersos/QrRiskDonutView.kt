@@ -20,12 +20,12 @@ internal class QrRiskDonutView @JvmOverloads constructor(
         strokeCap = Paint.Cap.BUTT
     }
     private val scorePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = context.getColor(R.color.text_primary)
+        color = context.getColor(R.color.qr_text_primary)
         textAlign = Paint.Align.CENTER
         typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
     }
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = context.getColor(R.color.text_secondary)
+        color = context.getColor(R.color.qr_text_secondary)
         textAlign = Paint.Align.CENTER
         typeface = Typeface.create("sans-serif", Typeface.NORMAL)
     }
@@ -54,7 +54,7 @@ internal class QrRiskDonutView @JvmOverloads constructor(
         arcPaint.strokeWidth = strokeWidth
         val total = lowCount + mediumCount + highCount
         if (total == 0) {
-            arcPaint.color = context.getColor(R.color.card_border)
+            arcPaint.color = context.getColor(R.color.qr_border)
             canvas.drawCircle(centerX, centerY, radius, arcPaint)
         } else {
             val bounds = RectF(
@@ -64,9 +64,9 @@ internal class QrRiskDonutView @JvmOverloads constructor(
                 centerY + radius
             )
             val segments = listOf(
-                lowCount to R.color.risk_low,
-                mediumCount to R.color.risk_medium,
-                highCount to R.color.risk_high
+                lowCount to R.color.qr_safe,
+                mediumCount to R.color.qr_warning,
+                highCount to R.color.qr_danger
             )
             var startAngle = -90f
             segments.forEach { (count, colorResource) ->
