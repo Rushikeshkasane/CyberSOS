@@ -1,12 +1,13 @@
 <resources>
-    <!-- Base application theme. -->
     <style name="Base.Theme.CyberSOS" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Main Dark Background & System Bar Colors -->
         <item name="android:windowBackground">@color/bg_main</item>
         <item name="android:statusBarColor">@color/bg_main</item>
         <item name="android:navigationBarColor">@color/bg_main</item>
-        <item name="colorPrimary">@color/accent_cyan</item>
-        <item name="colorOnPrimary">@color/bg_main</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="colorPrimary">@color/btn_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/qr_teal</item>
+        <item name="colorOnSecondary">@color/text_primary</item>
         <item name="colorSurface">@color/card_bg</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
@@ -21,7 +22,7 @@
     <style name="Theme.CyberSOS.Qr" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/qr_background</item>
         <item name="android:statusBarColor">@color/qr_background</item>
-        <item name="android:navigationBarColor">@color/qr_legacy_navigation_bar</item>
+        <item name="android:navigationBarColor">@color/qr_background</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="colorPrimary">@color/qr_primary</item>
         <item name="colorOnPrimary">@color/qr_on_primary</item>

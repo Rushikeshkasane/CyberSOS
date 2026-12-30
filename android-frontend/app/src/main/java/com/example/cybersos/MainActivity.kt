@@ -50,11 +50,30 @@ class MainActivity : AppCompatActivity() {
         btnPrize = findViewById(R.id.btnPrize)
         btnNormal = findViewById(R.id.btnNormal)
         progressAnalyze = findViewById(R.id.progressAnalyze)
-        findViewById<Button>(R.id.btnOpenQrScanner).setOnClickListener {
+        bindSecurityToolCard(
+            card = findViewById(R.id.cardSecurityToolQr),
+            iconResource = R.drawable.ic_qr_scan_nav,
+            titleResource = R.string.security_tool_qr_title,
+            descriptionResource = R.string.security_tool_qr_description
+        ) {
             navigationGuard.navigate(this, Intent(this, QRDashboardActivity::class.java))
         }
-        findViewById<Button>(R.id.btnOpenUrlScanner).setOnClickListener {
+        bindSecurityToolCard(
+            card = findViewById(R.id.cardSecurityToolUrl),
+            iconResource = R.drawable.ic_link,
+            titleResource = R.string.security_tool_url_title,
+            descriptionResource = R.string.security_tool_url_description
+        ) {
             navigationGuard.navigate(this, Intent(this, com.example.cybersos.urlscanner.ui.URLDashboardActivity::class.java))
+        }
+        val analyzerHeading = findViewById<View>(R.id.headingAnalyzeMessage)
+        bindSecurityToolCard(
+            card = findViewById(R.id.cardSecurityToolMessage),
+            iconResource = R.drawable.ic_email,
+            titleResource = R.string.security_tool_message_title,
+            descriptionResource = R.string.security_tool_message_description
+        ) {
+            scrollView.smoothScrollTo(0, analyzerHeading.top)
         }
         val tvCount = findViewById<TextView>(R.id.tvCount)
         val tvRiskLevel = findViewById<TextView>(R.id.tvRiskLevel)
@@ -205,6 +224,27 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         navigationGuard.reset()
+    }
+
+    private fun bindSecurityToolCard(
+        card: View,
+        iconResource: Int,
+        titleResource: Int,
+        descriptionResource: Int,
+        onClick: () -> Unit
+    ) {
+        val title = getString(titleResource)
+        val description = getString(descriptionResource)
+        card.findViewById<ImageView>(R.id.ivSecurityToolIcon)
+            .setImageResource(iconResource)
+        card.findViewById<TextView>(R.id.tvSecurityToolTitle).text = title
+        card.findViewById<TextView>(R.id.tvSecurityToolDescription).text = description
+        card.contentDescription = getString(
+            R.string.security_tool_accessibility,
+            title,
+            description
+        )
+        card.setOnClickListener { onClick() }
     }
 
     private fun showAnalysis(

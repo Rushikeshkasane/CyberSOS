@@ -4,6 +4,14 @@
 
     <!-- Message Analyzer Strings -->
     <string name="title_message_analyzer">Message Analyzer</string>
+    <string name="security_tools_heading">Choose a Security Tool</string>
+    <string name="security_tool_qr_title">QR Security Scanner</string>
+    <string name="security_tool_qr_description">Scan QR codes and check suspicious links.</string>
+    <string name="security_tool_url_title">URL Scanner</string>
+    <string name="security_tool_url_description">Check websites and suspicious URLs.</string>
+    <string name="security_tool_message_title">Message Analyzer</string>
+    <string name="security_tool_message_description">Identify suspicious SMS, emails and chat messages.</string>
+    <string name="security_tool_accessibility">%1$s. %2$s</string>
     <string name="heading_analyze_message">Analyze a message</string>
     <string name="helper_analyze_message">Check suspicious SMS, emails, and chat messages for common scam warning signs.</string>
     <string name="message_privacy_tip">Tip: remove personal details before checking a message.</string>

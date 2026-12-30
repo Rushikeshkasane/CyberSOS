@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <style name="Theme.CyberSOS" parent="Base.Theme.CyberSOS">
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
     <style name="Theme.CyberSOS.Qr">
         <item name="android:navigationBarColor">@color/qr_surface</item>
         <item name="android:windowLightNavigationBar">true</item>

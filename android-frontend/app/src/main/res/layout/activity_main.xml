@@ -65,8 +65,14 @@
             android:layout_marginBottom="16dp"
             android:background="@color/card_border" />
 
+        <include
+            layout="@layout/include_security_tool_selection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
         <!-- 2. SCREEN HEADING -->
         <TextView
+            android:id="@+id/headingAnalyzeMessage"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/heading_analyze_message"
@@ -81,45 +87,6 @@
             android:text="@string/helper_analyze_message"
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:orientation="horizontal">
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnOpenQrScanner"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:background="@drawable/chip_bg_selector"
-                android:drawableStart="@drawable/ic_dashboard"
-                android:drawablePadding="8dp"
-                android:gravity="center"
-                android:text="@string/qr_open_dashboard"
-                android:textAllCaps="false"
-                android:textColor="@color/accent_cyan"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnOpenUrlScanner"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginStart="6dp"
-                android:layout_weight="1"
-                android:background="@drawable/chip_bg_selector"
-                android:drawableStart="@drawable/ic_link"
-                android:drawablePadding="8dp"
-                android:gravity="center"
-                android:text="@string/url_nav_title"
-                android:textAllCaps="false"
-                android:textColor="@color/accent_cyan"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -287,7 +254,7 @@
                 android:paddingHorizontal="20dp"
                 android:text="@string/btn_analyze_message"
                 android:textAllCaps="false"
-                android:textColor="@color/bg_main"
+                android:textColor="@color/white"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -297,7 +264,7 @@
                 android:layout_width="26dp"
                 android:layout_height="26dp"
                 android:layout_gravity="center"
-                android:indeterminateTint="@color/bg_main"
+                android:indeterminateTint="@color/white"
                 android:visibility="gone" />
 
         </FrameLayout>
