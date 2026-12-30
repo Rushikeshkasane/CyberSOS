@@ -82,20 +82,44 @@
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnOpenQrScanner"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:background="@drawable/chip_bg_selector"
-            android:drawableStart="@drawable/ic_dashboard"
-            android:drawablePadding="8dp"
-            android:gravity="center"
-            android:text="@string/qr_open_dashboard"
-            android:textAllCaps="false"
-            android:textColor="@color/accent_cyan"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnOpenQrScanner"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/chip_bg_selector"
+                android:drawableStart="@drawable/ic_dashboard"
+                android:drawablePadding="8dp"
+                android:gravity="center"
+                android:text="@string/qr_open_dashboard"
+                android:textAllCaps="false"
+                android:textColor="@color/accent_cyan"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnOpenUrlScanner"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/chip_bg_selector"
+                android:drawableStart="@drawable/ic_link"
+                android:drawablePadding="8dp"
+                android:gravity="center"
+                android:text="@string/url_nav_title"
+                android:textAllCaps="false"
+                android:textColor="@color/accent_cyan"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"

@@ -56,4 +56,20 @@
     <color name="qr_legacy_navigation_bar">#172B4D</color>
     <color name="qr_switch_track_tint_off">#668192AA</color>
     <color name="qr_switch_track_tint_on">#4D2563EB</color>
+
+    <!-- URL Scanner palette -->
+    <color name="url_background">#EDF3F9</color>
+    <color name="url_card_bg">#FBFCFE</color>
+    <color name="url_primary">#1D5C9B</color>
+    <color name="url_secondary">#0F766E</color>
+    <color name="url_text_primary">#172B4D</color>
+    <color name="url_text_secondary">#64748B</color>
+    <color name="url_text_muted">#94A3B8</color>
+    <color name="url_safe">#16834A</color>
+    <color name="url_safe_bg">#DCFCE7</color>
+    <color name="url_warning">#D68A18</color>
+    <color name="url_warning_bg">#FEF3C7</color>
+    <color name="url_danger">#D93636</color>
+    <color name="url_danger_bg">#FEE2E2</color>
+    <color name="url_border">#D7E2EE</color>
 </resources>

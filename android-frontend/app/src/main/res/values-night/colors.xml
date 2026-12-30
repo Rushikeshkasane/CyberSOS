@@ -23,4 +23,20 @@
     <color name="qr_surface_ripple">#338DB2FF</color>
     <color name="qr_switch_track_tint_off">#668C9BB1</color>
     <color name="qr_switch_track_tint_on">#668DB2FF</color>
+
+    <!-- URL Scanner palette -->
+    <color name="url_background">#111B2B</color>
+    <color name="url_card_bg">#1B293B</color>
+    <color name="url_primary">#2563EB</color>
+    <color name="url_secondary">#5BC7B7</color>
+    <color name="url_text_primary">#F8FAFC</color>
+    <color name="url_text_secondary">#94A3B8</color>
+    <color name="url_text_muted">#64748B</color>
+    <color name="url_safe">#34D399</color>
+    <color name="url_safe_bg">#173C31</color>
+    <color name="url_warning">#FBBF24</color>
+    <color name="url_warning_bg">#49371C</color>
+    <color name="url_danger">#F87171</color>
+    <color name="url_danger_bg">#4A2930</color>
+    <color name="url_border">#334155</color>
 </resources>

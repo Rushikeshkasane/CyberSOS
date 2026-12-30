@@ -53,6 +53,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnOpenQrScanner).setOnClickListener {
             navigationGuard.navigate(this, Intent(this, QRDashboardActivity::class.java))
         }
+        findViewById<Button>(R.id.btnOpenUrlScanner).setOnClickListener {
+            navigationGuard.navigate(this, Intent(this, com.example.cybersos.urlscanner.ui.URLDashboardActivity::class.java))
+        }
         val tvCount = findViewById<TextView>(R.id.tvCount)
         val tvRiskLevel = findViewById<TextView>(R.id.tvRiskLevel)
         val tvAssessment = findViewById<TextView>(R.id.tvAssessment)

@@ -172,7 +172,7 @@ class AnalysisApiTest {
             val api = AnalysisApi(
                 baseUrl = "http://localhost:5000",
                 transport = AnalysisTransport { path, body ->
-                    assertEquals("/api/analyzer/qr", path)
+                    assertEquals("/api/qr/analyze", path)
                     assertEquals(type, JSONObject(body).getString("payload_type"))
                     ApiHttpResponse(
                         200,
@@ -182,9 +182,9 @@ class AnalysisApiTest {
                           "payload_type": "$type",
                           "risk_level": "low",
                           "risk_score": 0,
-                          "classification": "REVIEW",
-                          "reasons": [],
-                          "recommendation": "Check the destination or payment details independently."
+                          "explanation": "REVIEW",
+                          "findings": [],
+                          "recommended_action": "Check the destination or payment details independently."
                         }
                         """.trimIndent()
                     )
