@@ -67,7 +67,7 @@ internal class AnalysisApi(
             put("payload", payload)
             put("payload_type", normalizedPayloadType)
         }
-        val response = transport.post("/api/analyzer/qr", requestJson.toString())
+        val response = transport.post("/api/qr/analyze", requestJson.toString())
         if (response.statusCode !in 200..299) {
             throw BackendApiException(
                 response.statusCode,
@@ -106,19 +106,19 @@ internal class AnalysisApi(
             throw InvalidAnalysisResponseException("Risk score must be an integer from 0 to 100.")
         }
 
-        val reasonsValue = json.opt("reasons")
-        if (reasonsValue !is JSONArray) {
-            throw InvalidAnalysisResponseException("Reasons were malformed.")
+        val findingsValue = json.opt("findings")
+        if (findingsValue !is JSONArray) {
+            throw InvalidAnalysisResponseException("Findings were malformed.")
         }
-        val reasons = (0 until reasonsValue.length()).map { index ->
-            val reason = reasonsValue.opt(index)
-            if (reason !is String || reason.isBlank()) {
-                throw InvalidAnalysisResponseException("A reason was malformed.")
+        val reasons = (0 until findingsValue.length()).map { index ->
+            val finding = findingsValue.opt(index)
+            if (finding !is JSONObject) {
+                throw InvalidAnalysisResponseException("A finding was malformed.")
             }
-            reason.trim()
+            requiredString(finding, "description")
         }
-        val classification = requiredString(json, "classification")
-        val recommendation = requiredString(json, "recommendation")
+        val classification = requiredString(json, "explanation")
+        val recommendation = requiredString(json, "recommended_action")
 
         return QrAnalysisApiResponse(
             success = true,

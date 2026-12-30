@@ -131,9 +131,17 @@ class AnalysisApiTest {
                       "payload_type": "UPI",
                       "risk_level": "medium",
                       "risk_score": 58,
-                      "classification": "REVIEW",
-                      "reasons": ["Recipient cannot be independently verified"],
-                      "recommendation": "Check the payment details before proceeding."
+                      "findings": [
+                        {
+                          "code": "unverified_recipient",
+                          "severity": "medium",
+                          "description": "Recipient cannot be independently verified"
+                        }
+                      ],
+                      "explanation": "REVIEW",
+                      "recommended_action": "Check the payment details before proceeding.",
+                      "fraud_verdict": "not_assessed",
+                      "safety": {}
                     }
                     """.trimIndent()
                 )
@@ -142,7 +150,7 @@ class AnalysisApiTest {
 
         val result = api.analyzeQr("  upi://pay?pa=merchant@upi  ", "upi")
 
-        assertEquals("/api/analyzer/qr", requestedPath)
+        assertEquals("/api/qr/analyze", requestedPath)
         val request = JSONObject(requestedBody!!)
         assertEquals("  upi://pay?pa=merchant@upi  ", request.getString("payload"))
         assertEquals("UPI", request.getString("payload_type"))
