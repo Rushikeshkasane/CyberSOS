@@ -2,29 +2,33 @@ package com.example.cybersos
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.ImageButton
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.switchmaterial.SwitchMaterial
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import java.io.IOException
 
-class QRScannerSettingsActivity : AppCompatActivity() {
+class QRScannerSettingsActivity : QrThemeActivity() {
 
+    private val navigationGuard = QrNavigationGuard()
     private lateinit var settingsRepository: QrScannerSettingsRepository
     private lateinit var settingsRoot: View
+    private lateinit var themeModeGroup: RadioGroup
     private val switches = mutableMapOf<QrScannerPreference, SwitchMaterial>()
     private var currentPreferences = QrScannerPreferences()
     private var applyingPreferences = false
@@ -49,9 +53,28 @@ class QRScannerSettingsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_qr_scanner_settings)
+        QrBottomNavigation.bind(this, QrBottomTab.SETTINGS, navigationGuard)
 
         settingsRepository = QrScannerSettingsRepository.getInstance(applicationContext)
         settingsRoot = findViewById(R.id.qrSettingsRoot)
+        themeModeGroup = findViewById(R.id.qrThemeModeGroup)
+        val themeButtonTint = ColorStateList(
+            arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+            intArrayOf(getColor(R.color.qr_primary), getColor(R.color.qr_nav_inactive))
+        )
+        listOf(R.id.qrThemeLight, R.id.qrThemeDark, R.id.qrThemeSystem).forEach { id ->
+            findViewById<RadioButton>(id).buttonTintList = themeButtonTint
+        }
+        themeModeGroup.setOnCheckedChangeListener { _, checkedId ->
+            if (applyingPreferences) return@setOnCheckedChangeListener
+            val mode = when (checkedId) {
+                R.id.qrThemeLight -> QrThemeMode.LIGHT
+                R.id.qrThemeDark -> QrThemeMode.DARK
+                R.id.qrThemeSystem -> QrThemeMode.SYSTEM
+                else -> return@setOnCheckedChangeListener
+            }
+            selectThemeMode(mode)
+        }
         findViewById<ImageButton>(R.id.btnQrSettingsBack).setOnClickListener { finish() }
         findViewById<TextView>(R.id.tvQrSettingsVersion).text =
             getString(R.string.qr_settings_app_version, BuildConfig.VERSION_NAME)
@@ -159,6 +182,46 @@ class QRScannerSettingsActivity : AppCompatActivity() {
             preferences.showSecurityRecommendations
         )
         setChecked(QrScannerPreference.SAVE_SCAN_HISTORY, preferences.saveScanHistory)
+        QrThemeController.rememberMode(preferences.themeMode)
+        themeModeGroup.check(
+            when (preferences.themeMode) {
+                QrThemeMode.LIGHT -> R.id.qrThemeLight
+                QrThemeMode.DARK -> R.id.qrThemeDark
+                QrThemeMode.SYSTEM -> R.id.qrThemeSystem
+            }
+        )
+        applyingPreferences = false
+    }
+
+    private fun selectThemeMode(mode: QrThemeMode) {
+        if (mode == currentPreferences.themeMode) return
+        lifecycleScope.launch {
+            try {
+                settingsRepository.setThemeMode(mode)
+                currentPreferences = currentPreferences.copy(themeMode = mode)
+                QrThemeController.rememberMode(mode)
+                delegate.localNightMode = mode.toAppCompatNightMode()
+            } catch (error: IOException) {
+                Log.e(TAG, "Could not save QR appearance preference", error)
+                restoreThemeSelection()
+                showSettingsError()
+            } catch (error: IllegalStateException) {
+                Log.e(TAG, "Could not save QR appearance preference", error)
+                restoreThemeSelection()
+                showSettingsError()
+            }
+        }
+    }
+
+    private fun restoreThemeSelection() {
+        applyingPreferences = true
+        themeModeGroup.check(
+            when (currentPreferences.themeMode) {
+                QrThemeMode.LIGHT -> R.id.qrThemeLight
+                QrThemeMode.DARK -> R.id.qrThemeDark
+                QrThemeMode.SYSTEM -> R.id.qrThemeSystem
+            }
+        )
         applyingPreferences = false
     }
 
@@ -203,7 +266,7 @@ class QRScannerSettingsActivity : AppCompatActivity() {
     }
 
     private fun confirmClearHistory() {
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.qr_settings_clear_history_title)
             .setMessage(R.string.qr_settings_clear_history_message)
             .setNegativeButton(R.string.qr_history_delete_cancel, null)
@@ -226,14 +289,16 @@ class QRScannerSettingsActivity : AppCompatActivity() {
                 )
             }
             .show()
+            .applyQrColors(this, R.color.qr_danger)
     }
 
     private fun showAboutDialog() {
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.qr_settings_app_name)
             .setMessage(getString(R.string.qr_settings_about_message, BuildConfig.VERSION_NAME))
             .setPositiveButton(android.R.string.ok, null)
             .show()
+            .applyQrColors(this)
     }
 
     private fun showSettingsError() {
@@ -241,6 +306,11 @@ class QRScannerSettingsActivity : AppCompatActivity() {
             Snackbar.make(settingsRoot, R.string.qr_settings_storage_error, Snackbar.LENGTH_LONG)
                 .show()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        navigationGuard.reset()
     }
 
     private companion object {

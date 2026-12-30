@@ -15,14 +15,13 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-class QRHistoryActivity : AppCompatActivity() {
+class QRHistoryActivity : QrThemeActivity() {
 
     private val navigationGuard = QrNavigationGuard()
     private lateinit var searchField: EditText
@@ -48,6 +47,7 @@ class QRHistoryActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_qr_history)
+        QrBottomNavigation.bind(this, QrBottomTab.HISTORY, navigationGuard)
 
         repository = QrScanHistoryRepository.getInstance(applicationContext)
         searchField = findViewById(R.id.etQrHistorySearch)
@@ -63,13 +63,6 @@ class QRHistoryActivity : AppCompatActivity() {
         clearAllButton = findViewById(R.id.btnQrHistoryClearAll)
 
         findViewById<ImageButton>(R.id.btnQrHistoryBack).setOnClickListener { finish() }
-        findViewById<AppCompatButton>(R.id.btnQrHistoryScan).setOnClickListener {
-            navigationGuard.navigate(
-                this,
-                Intent(this, QRScannerActivity::class.java),
-                finishCurrent = true
-            )
-        }
         retryButton.setOnClickListener { repository.refresh() }
         clearAllButton.setOnClickListener { confirmClearAll() }
         searchField.setOnEditorActionListener { _, actionId, _ ->
@@ -125,7 +118,7 @@ class QRHistoryActivity : AppCompatActivity() {
                 gravity = Gravity.CENTER
                 text = getString(labelResource)
                 textSize = 12f
-                setPadding(dp(14), dp(9), dp(14), dp(9))
+                setPadding(dp(8), dp(9), dp(8), dp(9))
                 isClickable = true
                 isFocusable = true
                 setOnClickListener {
@@ -151,14 +144,14 @@ class QRHistoryActivity : AppCompatActivity() {
     private fun updateFilterChipStyles() {
         filterViews.forEach { (filter, chip) ->
             val isSelected = filter == activeFilter
-            val accent = getColor(R.color.accent_cyan)
+            val accent = getColor(R.color.qr_primary)
             chip.background = GradientDrawable().apply {
                 cornerRadius = dp(12).toFloat()
-                setColor(getColor(if (isSelected) R.color.accent_cyan else R.color.chip_bg))
-                setStroke(dp(1), if (isSelected) accent else getColor(R.color.chip_border))
+                setColor(getColor(if (isSelected) R.color.qr_primary else R.color.qr_primary_soft))
+                setStroke(dp(1), if (isSelected) accent else getColor(R.color.qr_border))
             }
             chip.setTextColor(
-                getColor(if (isSelected) R.color.bg_main else R.color.text_secondary)
+                getColor(if (isSelected) R.color.qr_surface else R.color.qr_text_secondary)
             )
         }
     }
@@ -224,8 +217,14 @@ class QRHistoryActivity : AppCompatActivity() {
         }
 
         item.findViewById<TextView>(R.id.tvQrHistoryItemTitle).text = title
-        item.findViewById<TextView>(R.id.tvQrHistoryItemPayload).text =
-            analysis.originalPayload
+        item.findViewById<TextView>(R.id.tvQrHistoryItemPayload).apply {
+            text = analysis.originalPayload
+            visibility = if (title == analysis.originalPayload.lineSequence().firstOrNull()) {
+                View.GONE
+            } else {
+                View.VISIBLE
+            }
+        }
         item.findViewById<TextView>(R.id.tvQrHistoryItemType).text =
             analysis.payloadType.name
         item.findViewById<TextView>(R.id.tvQrHistoryItemScore).apply {
@@ -259,7 +258,7 @@ class QRHistoryActivity : AppCompatActivity() {
     }
 
     private fun confirmDelete(entry: QrHistoryEntry) {
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.qr_history_delete_title)
             .setMessage(R.string.qr_history_delete_message)
             .setNegativeButton(R.string.qr_history_delete_cancel, null)
@@ -267,11 +266,12 @@ class QRHistoryActivity : AppCompatActivity() {
                 repository.delete(entry.id)
             }
             .show()
+            .applyQrColors(this, R.color.qr_danger)
     }
 
     private fun confirmClearAll() {
         if (entries.isEmpty()) return
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.qr_history_clear_all_title)
             .setMessage(R.string.qr_history_clear_all_message)
             .setNegativeButton(R.string.qr_history_delete_cancel, null)
@@ -279,12 +279,13 @@ class QRHistoryActivity : AppCompatActivity() {
                 repository.clearAll()
             }
             .show()
+            .applyQrColors(this, R.color.qr_danger)
     }
 
     private fun riskColors(level: QrRiskLevel): Pair<Int, Int> = when (level) {
-        QrRiskLevel.LOW -> R.color.risk_low to R.color.risk_low_bg
-        QrRiskLevel.MEDIUM -> R.color.risk_medium to R.color.risk_medium_bg
-        QrRiskLevel.HIGH -> R.color.risk_high to R.color.risk_high_bg
+        QrRiskLevel.LOW -> R.color.qr_safe to R.color.qr_safe_soft
+        QrRiskLevel.MEDIUM -> R.color.qr_warning to R.color.qr_warning_soft
+        QrRiskLevel.HIGH -> R.color.qr_danger to R.color.qr_danger_soft
     }
 
     private fun dp(value: Int): Int =

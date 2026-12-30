@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_main"
-    android:fillViewport="true"
-    android:fitsSystemWindows="true">
+    android:background="@color/qr_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+      <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
@@ -27,7 +34,7 @@
                 android:contentDescription="@string/qr_back"
                 android:padding="12dp"
                 android:src="@drawable/ic_arrow_back"
-                app:tint="@color/text_primary" />
+                app:tint="@color/qr_text_primary" />
 
             <ImageView
                 android:layout_width="30dp"
@@ -35,17 +42,31 @@
                 android:layout_marginStart="8dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_shield"
-                app:tint="@color/accent_cyan" />
+                app:tint="@color/qr_primary" />
 
-            <TextView
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
-                android:text="@string/qr_dashboard_title"
-                android:textColor="@color/text_primary"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/qr_settings_app_name"
+                    android:textColor="@color/qr_text_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/qr_dashboard_screen_label"
+                    android:textColor="@color/qr_text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
         </LinearLayout>
 
         <TextView
@@ -53,7 +74,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:text="@string/qr_dashboard_welcome"
-            android:textColor="@color/accent_cyan"
+            android:textColor="@color/qr_primary"
             android:textSize="22sp"
             android:textStyle="bold" />
 
@@ -62,13 +83,30 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
             android:text="@string/qr_dashboard_subtitle"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/qr_text_secondary"
             android:textSize="13sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnQrDashboardScan"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/qr_primary_button_bg"
+            android:drawableStart="@drawable/ic_qr_scan_nav"
+            android:drawablePadding="10dp"
+            android:drawableTint="@color/qr_on_primary"
+            android:gravity="center"
+            android:text="@string/qr_dashboard_scan_action"
+            android:textAllCaps="false"
+            android:textColor="@color/qr_on_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
 
         <LinearLayout
             android:id="@+id/qrDashboardLoadingContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
             android:layout_marginTop="24dp"
             android:gravity="center"
             android:orientation="horizontal"
@@ -78,14 +116,14 @@
             <ProgressBar
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:indeterminateTint="@color/accent_cyan" />
+                android:indeterminateTint="@color/qr_primary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:text="@string/qr_dashboard_loading"
-                android:textColor="@color/text_secondary"
+                android:textColor="@color/qr_text_secondary"
                 android:textSize="13sp" />
         </LinearLayout>
 
@@ -93,11 +131,12 @@
             android:id="@+id/tvQrDashboardError"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
             android:layout_marginTop="16dp"
-            android:background="@drawable/recommendation_bg"
+            android:background="@drawable/qr_info_bg"
             android:padding="12dp"
             android:text="@string/qr_dashboard_error"
-            android:textColor="@color/error_red"
+            android:textColor="@color/qr_danger"
             android:textSize="13sp"
             android:visibility="gone" />
 
@@ -106,10 +145,10 @@
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginTop="8dp"
-            android:background="@drawable/chip_bg_selector"
+            android:background="@drawable/qr_secondary_button_bg"
             android:text="@string/qr_dashboard_retry"
             android:textAllCaps="false"
-            android:textColor="@color/accent_cyan"
+            android:textColor="@color/qr_primary"
             android:textSize="13sp"
             android:visibility="gone" />
 
@@ -125,7 +164,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="22dp"
                 android:text="@string/qr_dashboard_statistics"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/qr_text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -140,7 +179,7 @@
                     android:layout_height="100dp"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/card_bg_shape"
+                    android:background="@drawable/qr_card_bg"
                     android:gravity="center_vertical"
                     android:orientation="vertical"
                     android:padding="14dp">
@@ -149,7 +188,7 @@
                         android:id="@+id/tvQrDashboardTotal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/accent_cyan"
+                        android:textColor="@color/qr_primary"
                         android:textSize="26sp"
                         android:textStyle="bold" />
 
@@ -158,7 +197,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
                         android:text="@string/qr_dashboard_total_scans"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="@color/qr_text_secondary"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -167,7 +206,7 @@
                     android:layout_height="100dp"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/card_bg_shape"
+                    android:background="@drawable/qr_card_bg"
                     android:gravity="center_vertical"
                     android:orientation="vertical"
                     android:padding="14dp">
@@ -176,7 +215,7 @@
                         android:id="@+id/tvQrDashboardLow"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/risk_low"
+                        android:textColor="@color/qr_safe"
                         android:textSize="26sp"
                         android:textStyle="bold" />
 
@@ -185,7 +224,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
                         android:text="@string/qr_dashboard_low_risk"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="@color/qr_text_secondary"
                         android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -201,7 +240,7 @@
                     android:layout_height="100dp"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/card_bg_shape"
+                    android:background="@drawable/qr_card_bg"
                     android:gravity="center_vertical"
                     android:orientation="vertical"
                     android:padding="14dp">
@@ -210,7 +249,7 @@
                         android:id="@+id/tvQrDashboardMedium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/risk_medium"
+                        android:textColor="@color/qr_warning"
                         android:textSize="26sp"
                         android:textStyle="bold" />
 
@@ -219,7 +258,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
                         android:text="@string/qr_dashboard_medium_risk"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="@color/qr_text_secondary"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -228,7 +267,7 @@
                     android:layout_height="100dp"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/card_bg_shape"
+                    android:background="@drawable/qr_card_bg"
                     android:gravity="center_vertical"
                     android:orientation="vertical"
                     android:padding="14dp">
@@ -237,7 +276,7 @@
                         android:id="@+id/tvQrDashboardHigh"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/risk_high"
+                        android:textColor="@color/qr_danger"
                         android:textSize="26sp"
                         android:textStyle="bold" />
 
@@ -246,7 +285,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
                         android:text="@string/qr_dashboard_high_risk"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="@color/qr_text_secondary"
                         android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -255,15 +294,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:background="@drawable/card_bg_shape"
+                android:background="@drawable/qr_card_bg"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="16dp"
+                android:visibility="gone">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/qr_dashboard_distribution"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/qr_text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -293,7 +333,7 @@
                             android:drawableStart="@drawable/risk_low_dot"
                             android:drawablePadding="8dp"
                             android:gravity="center_vertical"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="@color/qr_text_secondary"
                             android:textSize="12sp" />
 
                         <TextView
@@ -304,7 +344,7 @@
                             android:drawableStart="@drawable/risk_medium_dot"
                             android:drawablePadding="8dp"
                             android:gravity="center_vertical"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="@color/qr_text_secondary"
                             android:textSize="12sp" />
 
                         <TextView
@@ -315,7 +355,7 @@
                             android:drawableStart="@drawable/risk_high_dot"
                             android:drawablePadding="8dp"
                             android:gravity="center_vertical"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="@color/qr_text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -327,7 +367,7 @@
                     android:layout_marginTop="12dp"
                     android:gravity="center"
                     android:text="@string/qr_dashboard_zero_distribution"
-                    android:textColor="@color/text_muted"
+                    android:textColor="@color/qr_text_muted"
                     android:textSize="12sp"
                     android:visibility="gone" />
             </LinearLayout>
@@ -336,7 +376,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:background="@drawable/card_bg_shape"
+                android:background="@drawable/qr_card_bg"
                 android:orientation="vertical"
                 android:padding="16dp">
 
@@ -351,23 +391,10 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="@string/qr_dashboard_recent"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/qr_text_primary"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:id="@+id/btnQrDashboardViewAll"
-                        android:layout_width="wrap_content"
-                        android:layout_height="48dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center"
-                        android:paddingHorizontal="8dp"
-                        android:text="@string/qr_dashboard_view_all"
-                        android:textColor="@color/accent_cyan"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -391,85 +418,17 @@
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:text="@string/qr_dashboard_no_recent"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="@color/qr_text_secondary"
                         android:textSize="13sp" />
 
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btnQrDashboardEmptyScan"
-                        android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:layout_marginTop="10dp"
-                        android:background="@drawable/chip_bg_selector"
-                        android:text="@string/qr_dashboard_scan_first"
-                        android:textAllCaps="false"
-                        android:textColor="@color/accent_cyan"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="@string/qr_dashboard_quick_actions"
-                android:textColor="@color/text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnQrDashboardScan"
-                android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/analyze_button_bg"
-                android:drawableStart="@drawable/ic_scan"
-                android:drawablePadding="10dp"
-                android:gravity="center"
-                android:text="@string/qr_dashboard_scan_action"
-                android:textAllCaps="false"
-                android:textColor="@color/bg_main"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:orientation="horizontal">
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnQrDashboardHistory"
-                    android:layout_width="0dp"
-                    android:layout_height="50dp"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/chip_bg_selector"
-                    android:drawableStart="@drawable/ic_history"
-                    android:drawablePadding="6dp"
-                    android:gravity="center"
-                    android:text="@string/qr_dashboard_history_action"
-                    android:textAllCaps="false"
-                    android:textColor="@color/accent_cyan"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnQrDashboardSettings"
-                    android:layout_width="0dp"
-                    android:layout_height="50dp"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/chip_bg_selector"
-                    android:drawableStart="@drawable/ic_settings"
-                    android:drawablePadding="6dp"
-                    android:gravity="center"
-                    android:text="@string/qr_dashboard_settings_action"
-                    android:textAllCaps="false"
-                    android:textColor="@color/accent_cyan"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
-</ScrollView>
+      </LinearLayout>
+    </ScrollView>
+    <include
+        layout="@layout/include_qr_bottom_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="64dp" />
+</LinearLayout>

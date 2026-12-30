@@ -40,6 +40,9 @@ class QrContentAnalyzerTest {
         assertEquals(QrRiskLevel.LOW, result.riskAssessment.level)
         assertEquals(10, result.riskAssessment.score)
         assertEquals(1, result.riskAssessment.reasons.size)
+        assertTrue(
+            result.riskAssessment.recommendations.any { it.contains("HTTPS destination") }
+        )
     }
 
     @Test
@@ -55,6 +58,9 @@ class QrContentAnalyzerTest {
         assertEquals("INR", result.upiDetails?.currency)
         assertEquals("Order payment", result.upiDetails?.transactionNote)
         assertNull(result.extractedDomain)
+        assertTrue(
+            result.riskAssessment.recommendations.any { it.contains("encoded payee is unverified") }
+        )
     }
 
     @Test
@@ -104,6 +110,9 @@ class QrContentAnalyzerTest {
         assertEquals(QrProcessingStatus.CLASSIFIED, result.processingStatus)
         assertEquals(QrRiskLevel.MEDIUM, result.riskAssessment.level)
         assertTrue(result.riskAssessment.isLimited)
+        assertTrue(
+            result.riskAssessment.recommendations.any { it.contains("Treat unsupported content") }
+        )
     }
 
     @Test
@@ -116,6 +125,18 @@ class QrContentAnalyzerTest {
     }
 
     @Test
+    fun emptyPayloadRemainsUnsupportedAndCarriesAWarning() {
+        val result = QrContentAnalyzer.analyze("")
+
+        assertEquals(QrContentType.OTHER, result.payloadType)
+        assertEquals(QrRiskLevel.MEDIUM, result.riskAssessment.level)
+        assertTrue(result.riskAssessment.isLimited)
+        assertTrue(
+            result.riskAssessment.recommendations.any { it.contains("Treat unsupported content") }
+        )
+    }
+
+    @Test
     fun credentialRequestsProduceHighRiskWithAnExplicitReason() {
         val result = QrContentAnalyzer.analyze("Please share your OTP to receive the refund.")
 
@@ -125,6 +146,9 @@ class QrContentAnalyzerTest {
             result.riskAssessment.reasons.any {
                 it.description.startsWith("Requests an OTP") && it.points > 0
             }
+        )
+        assertTrue(
+            result.riskAssessment.recommendations.any { it.contains("Never share OTPs") }
         )
     }
 

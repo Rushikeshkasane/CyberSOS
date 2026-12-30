@@ -1,0 +1,3 @@
+<resources>
+    <dimen name="qr_camera_preview_height">310dp</dimen>
+</resources>

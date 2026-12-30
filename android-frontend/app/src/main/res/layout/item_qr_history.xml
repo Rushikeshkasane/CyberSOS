@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    android:background="@drawable/card_bg_shape"
+    android:background="@drawable/qr_card_bg"
     android:orientation="vertical"
     android:padding="15dp">
 
@@ -21,7 +21,7 @@
             android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="2"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/qr_text_primary"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -34,7 +34,7 @@
         android:layout_marginTop="5dp"
         android:ellipsize="end"
         android:maxLines="2"
-        android:textColor="@color/text_secondary"
+        android:textColor="@color/qr_text_secondary"
         android:textSize="12sp" />
 
     <LinearLayout
@@ -48,10 +48,10 @@
             android:id="@+id/tvQrHistoryItemType"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/chip_bg_selector"
+            android:background="@drawable/qr_secondary_button_bg"
             android:paddingHorizontal="9dp"
             android:paddingVertical="5dp"
-            android:textColor="@color/accent_cyan"
+            android:textColor="@color/qr_primary"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -60,10 +60,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:background="@drawable/risk_badge_bg"
+            android:background="@drawable/qr_risk_badge_bg"
             android:paddingHorizontal="9dp"
             android:paddingVertical="5dp"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/qr_text_primary"
             android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -73,14 +73,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:textColor="@color/text_muted"
+        android:textColor="@color/qr_text_muted"
         android:textSize="11sp" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginTop="12dp"
-        android:background="@color/card_border" />
+        android:background="@color/qr_border" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -94,10 +94,10 @@
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_weight="1"
-            android:background="@drawable/chip_bg_selector"
+            android:background="@drawable/qr_secondary_button_bg"
             android:text="@string/qr_history_view_details"
             android:textAllCaps="false"
-            android:textColor="@color/accent_cyan"
+            android:textColor="@color/qr_primary"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -106,10 +106,10 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginStart="8dp"
-            android:background="@drawable/chip_bg_selector"
+            android:background="@drawable/qr_secondary_button_bg"
             android:contentDescription="@string/qr_history_delete"
             android:padding="11dp"
             android:src="@drawable/ic_delete"
-            app:tint="@color/error_red" />
+            app:tint="@color/qr_danger" />
     </LinearLayout>
 </LinearLayout>
