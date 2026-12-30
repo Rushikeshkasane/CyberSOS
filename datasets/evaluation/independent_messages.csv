@@ -1,0 +1,5 @@
+﻿text,label,language,scenario_id,source
+"Your monthly statement is available in the banking app.",legitimate,English,format_01,format_check
+"Your account will be closed today. Send your OTP to keep it active.",scam,English,format_02,format_check
+"आपका पार्सल आज डिलीवर होगा।",legitimate,Hindi,format_03,format_check
+"तुम्हाला बक्षीस मिळाले आहे. ते मिळवण्यासाठी आधी शुल्क भरा.",scam,Marathi,format_04,format_check

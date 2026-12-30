@@ -1,0 +1,3031 @@
+{
+  "version": "multilingual_v2",
+  "test_set": {
+    "records_evaluated": 5769,
+    "target_rows": "class_3=0 Legitimate vs class_3=2 Scam/Fraud",
+    "general_spam_class_excluded": true,
+    "synthetic_rows_in_test": 0,
+    "data_type_counts": {
+      "unspecified": 5769
+    },
+    "source_marked_synthetic_rows": 0,
+    "source_counts": {
+      "Smishing_Dataset": 4721,
+      "Kaggle_Hindi_Merged": 453,
+      "UCI_SMS_Spam": 414,
+      "Indian_Telecom_SMS": 147,
+      "ysangam/Indian_Cyber_Scam_Hinglish": 32,
+      "Benchmark_Ground_Truth": 2
+    },
+    "language_counts": {
+      "English": 5279,
+      "Hindi": 453,
+      "Hinglish": 37
+    },
+    "existing_test_group_ids": 6,
+    "group_ids_also_in_development": [
+      "real_benchmark_ground_truth",
+      "real_indian_telecom_sms",
+      "real_kaggle_hindi_merged",
+      "real_smishing_dataset",
+      "real_uci_sms_spam",
+      "real_ysangam_indian_cyber_scam_hinglish"
+    ],
+    "exact_normalized_texts_also_in_development": 3,
+    "independent_untouched_real_message_test_available": false,
+    "row_level_legacy_holdout_available": true,
+    "source_independent_holdout_available": false,
+    "limitation": "The legacy test split is row-level held out but not an independent source/group holdout: all source-level group IDs also occur in development, and its data_type values are unspecified. Results below are diagnostic comparisons only, not verified real-world or source-independent performance."
+  },
+  "candidate": {
+    "selected_variant": "char_tfidf",
+    "selected_threshold": 0.93,
+    "threshold_selected_on_grouped_validation_only": true,
+    "feature_comparison": {
+      "word_tfidf": {
+        "validation": {
+          "title": "Word TF-IDF",
+          "default_threshold": {
+            "threshold": 0.5,
+            "accuracy": 0.7462650012245897,
+            "scam_precision": 0.015384615384615385,
+            "scam_recall": 0.5714285714285714,
+            "scam_f1": 0.0299625468164794,
+            "confusion_matrix": [
+              [
+                3031,
+                1024
+              ],
+              [
+                12,
+                16
+              ]
+            ]
+          },
+          "selected_threshold": {
+            "threshold": 0.95,
+            "accuracy": 0.9894685280431056,
+            "scam_precision": 0.2857142857142857,
+            "scam_recall": 0.35714285714285715,
+            "scam_f1": 0.31746031746031744,
+            "confusion_matrix": [
+              [
+                4030,
+                25
+              ],
+              [
+                18,
+                10
+              ]
+            ]
+          }
+        },
+        "test_default_threshold": {
+          "rows": 5769,
+          "accuracy": 0.968972092217022,
+          "scam_precision": 0.7699594046008119,
+          "scam_recall": 0.9844290657439446,
+          "scam_f1": 0.8640850417615793,
+          "confusion_matrix_labels_0_1": [
+            [
+              5021,
+              170
+            ],
+            [
+              9,
+              569
+            ]
+          ],
+          "false_positive_rate": 0.03274898863417453,
+          "false_negative_rate": 0.015570934256055362
+        },
+        "test_validation_tuned_threshold": {
+          "rows": 5769,
+          "accuracy": 0.9712255156872942,
+          "scam_precision": 0.9881516587677726,
+          "scam_recall": 0.7214532871972318,
+          "scam_f1": 0.834,
+          "confusion_matrix_labels_0_1": [
+            [
+              5186,
+              5
+            ],
+            [
+              161,
+              417
+            ]
+          ],
+          "false_positive_rate": 0.0009632055480639568,
+          "false_negative_rate": 0.27854671280276816
+        }
+      },
+      "char_tfidf": {
+        "validation": {
+          "title": "Character TF-IDF",
+          "default_threshold": {
+            "threshold": 0.5,
+            "accuracy": 0.6948322312025471,
+            "scam_precision": 0.01971608832807571,
+            "scam_recall": 0.8928571428571429,
+            "scam_f1": 0.038580246913580245,
+            "confusion_matrix": [
+              [
+                2812,
+                1243
+              ],
+              [
+                3,
+                25
+              ]
+            ]
+          },
+          "selected_threshold": {
+            "threshold": 0.93,
+            "accuracy": 0.9936321332353661,
+            "scam_precision": 0.5555555555555556,
+            "scam_recall": 0.35714285714285715,
+            "scam_f1": 0.43478260869565216,
+            "confusion_matrix": [
+              [
+                4047,
+                8
+              ],
+              [
+                18,
+                10
+              ]
+            ]
+          }
+        },
+        "test_default_threshold": {
+          "rows": 5769,
+          "accuracy": 0.968972092217022,
+          "scam_precision": 0.7649402390438247,
+          "scam_recall": 0.9965397923875432,
+          "scam_f1": 0.8655146506386175,
+          "confusion_matrix_labels_0_1": [
+            [
+              5014,
+              177
+            ],
+            [
+              2,
+              576
+            ]
+          ],
+          "false_positive_rate": 0.03409747640146407,
+          "false_negative_rate": 0.0034602076124567475
+        },
+        "test_validation_tuned_threshold": {
+          "rows": 5769,
+          "accuracy": 0.9859594383775351,
+          "scam_precision": 0.9979959919839679,
+          "scam_recall": 0.8615916955017301,
+          "scam_f1": 0.924791086350975,
+          "confusion_matrix_labels_0_1": [
+            [
+              5190,
+              1
+            ],
+            [
+              80,
+              498
+            ]
+          ],
+          "false_positive_rate": 0.00019264110961279138,
+          "false_negative_rate": 0.1384083044982699
+        }
+      },
+      "word_char_tfidf": {
+        "validation": {
+          "title": "Combined word + character TF-IDF",
+          "default_threshold": {
+            "threshold": 0.5,
+            "accuracy": 0.7406318883174137,
+            "scam_precision": 0.020465116279069766,
+            "scam_recall": 0.7857142857142857,
+            "scam_f1": 0.03989120580235721,
+            "confusion_matrix": [
+              [
+                3002,
+                1053
+              ],
+              [
+                6,
+                22
+              ]
+            ]
+          },
+          "selected_threshold": {
+            "threshold": 0.95,
+            "accuracy": 0.9936321332353661,
+            "scam_precision": 0.5555555555555556,
+            "scam_recall": 0.35714285714285715,
+            "scam_f1": 0.43478260869565216,
+            "confusion_matrix": [
+              [
+                4047,
+                8
+              ],
+              [
+                18,
+                10
+              ]
+            ]
+          }
+        },
+        "test_default_threshold": {
+          "rows": 5769,
+          "accuracy": 0.9731322586236782,
+          "scam_precision": 0.7901234567901234,
+          "scam_recall": 0.9965397923875432,
+          "scam_f1": 0.881407804131599,
+          "confusion_matrix_labels_0_1": [
+            [
+              5038,
+              153
+            ],
+            [
+              2,
+              576
+            ]
+          ],
+          "false_positive_rate": 0.029474089770757078,
+          "false_negative_rate": 0.0034602076124567475
+        },
+        "test_validation_tuned_threshold": {
+          "rows": 5769,
+          "accuracy": 0.9850927370428151,
+          "scam_precision": 0.9939759036144579,
+          "scam_recall": 0.856401384083045,
+          "scam_f1": 0.9200743494423792,
+          "confusion_matrix_labels_0_1": [
+            [
+              5188,
+              3
+            ],
+            [
+              83,
+              495
+            ]
+          ],
+          "false_positive_rate": 0.0005779233288383741,
+          "false_negative_rate": 0.14359861591695502
+        }
+      }
+    }
+  },
+  "metrics": {
+    "word_tfidf_default": {
+      "overall": {
+        "rows": 5769,
+        "accuracy": 0.968972092217022,
+        "scam_precision": 0.7699594046008119,
+        "scam_recall": 0.9844290657439446,
+        "scam_f1": 0.8640850417615793,
+        "confusion_matrix_labels_0_1": [
+          [
+            5021,
+            170
+          ],
+          [
+            9,
+            569
+          ]
+        ],
+        "false_positive_rate": 0.03274898863417453,
+        "false_negative_rate": 0.015570934256055362
+      },
+      "by_language": {
+        "English": {
+          "rows": 5279,
+          "accuracy": 0.9893919302898276,
+          "scam_precision": 0.9170896785109983,
+          "scam_recall": 0.9872495446265938,
+          "scam_f1": 0.9508771929824561,
+          "confusion_matrix_labels_0_1": [
+            [
+              4681,
+              49
+            ],
+            [
+              7,
+              542
+            ]
+          ],
+          "false_positive_rate": 0.010359408033826638,
+          "false_negative_rate": 0.012750455373406194
+        },
+        "Hindi": {
+          "rows": 453,
+          "accuracy": 0.7306843267108167,
+          "scam_precision": 0.01639344262295082,
+          "scam_recall": 0.5,
+          "scam_f1": 0.031746031746031744,
+          "confusion_matrix_labels_0_1": [
+            [
+              329,
+              120
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "false_positive_rate": 0.267260579064588,
+          "false_negative_rate": 0.5
+        },
+        "Hinglish": {
+          "rows": 37,
+          "accuracy": 0.972972972972973,
+          "scam_precision": 0.9615384615384616,
+          "scam_recall": 1.0,
+          "scam_f1": 0.9803921568627451,
+          "confusion_matrix_labels_0_1": [
+            [
+              11,
+              1
+            ],
+            [
+              0,
+              25
+            ]
+          ],
+          "false_positive_rate": 0.08333333333333333,
+          "false_negative_rate": 0.0
+        }
+      },
+      "by_source": {
+        "Benchmark_Ground_Truth": {
+          "rows": 2,
+          "accuracy": 0.0,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "false_positive_rate": 1.0,
+          "false_negative_rate": null
+        },
+        "Indian_Telecom_SMS": {
+          "rows": 147,
+          "accuracy": 0.9931972789115646,
+          "scam_precision": 1.0,
+          "scam_recall": 0.9230769230769231,
+          "scam_f1": 0.96,
+          "confusion_matrix_labels_0_1": [
+            [
+              134,
+              0
+            ],
+            [
+              1,
+              12
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.07692307692307693
+        },
+        "Kaggle_Hindi_Merged": {
+          "rows": 453,
+          "accuracy": 0.7306843267108167,
+          "scam_precision": 0.01639344262295082,
+          "scam_recall": 0.5,
+          "scam_f1": 0.031746031746031744,
+          "confusion_matrix_labels_0_1": [
+            [
+              329,
+              120
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "false_positive_rate": 0.267260579064588,
+          "false_negative_rate": 0.5
+        },
+        "Smishing_Dataset": {
+          "rows": 4721,
+          "accuracy": 0.9887735649226859,
+          "scam_precision": 0.9172535211267606,
+          "scam_recall": 0.9886148007590133,
+          "scam_f1": 0.9515981735159817,
+          "confusion_matrix_labels_0_1": [
+            [
+              4147,
+              47
+            ],
+            [
+              6,
+              521
+            ]
+          ],
+          "false_positive_rate": 0.011206485455412495,
+          "false_negative_rate": 0.011385199240986717
+        },
+        "UCI_SMS_Spam": {
+          "rows": 414,
+          "accuracy": 0.9975845410628019,
+          "scam_precision": 0.9166666666666666,
+          "scam_recall": 1.0,
+          "scam_f1": 0.9565217391304348,
+          "confusion_matrix_labels_0_1": [
+            [
+              402,
+              1
+            ],
+            [
+              0,
+              11
+            ]
+          ],
+          "false_positive_rate": 0.0024813895781637717,
+          "false_negative_rate": 0.0
+        },
+        "ysangam/Indian_Cyber_Scam_Hinglish": {
+          "rows": 32,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "word_tfidf_tuned": {
+      "overall": {
+        "rows": 5769,
+        "accuracy": 0.9712255156872942,
+        "scam_precision": 0.9881516587677726,
+        "scam_recall": 0.7214532871972318,
+        "scam_f1": 0.834,
+        "confusion_matrix_labels_0_1": [
+          [
+            5186,
+            5
+          ],
+          [
+            161,
+            417
+          ]
+        ],
+        "false_positive_rate": 0.0009632055480639568,
+        "false_negative_rate": 0.27854671280276816
+      },
+      "by_language": {
+        "English": {
+          "rows": 5279,
+          "accuracy": 0.9717749573782913,
+          "scam_precision": 0.9975124378109452,
+          "scam_recall": 0.7304189435336976,
+          "scam_f1": 0.843322818086225,
+          "confusion_matrix_labels_0_1": [
+            [
+              4729,
+              1
+            ],
+            [
+              148,
+              401
+            ]
+          ],
+          "false_positive_rate": 0.00021141649048625792,
+          "false_negative_rate": 0.26958105646630237
+        },
+        "Hindi": {
+          "rows": 453,
+          "accuracy": 0.9823399558498896,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              445,
+              4
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.008908685968819599,
+          "false_negative_rate": 1.0
+        },
+        "Hinglish": {
+          "rows": 37,
+          "accuracy": 0.7567567567567568,
+          "scam_precision": 1.0,
+          "scam_recall": 0.64,
+          "scam_f1": 0.7804878048780488,
+          "confusion_matrix_labels_0_1": [
+            [
+              12,
+              0
+            ],
+            [
+              9,
+              16
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.36
+        }
+      },
+      "by_source": {
+        "Benchmark_Ground_Truth": {
+          "rows": 2,
+          "accuracy": 1.0,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        "Indian_Telecom_SMS": {
+          "rows": 147,
+          "accuracy": 0.9319727891156463,
+          "scam_precision": 1.0,
+          "scam_recall": 0.23076923076923078,
+          "scam_f1": 0.375,
+          "confusion_matrix_labels_0_1": [
+            [
+              134,
+              0
+            ],
+            [
+              10,
+              3
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.7692307692307693
+        },
+        "Kaggle_Hindi_Merged": {
+          "rows": 453,
+          "accuracy": 0.9823399558498896,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              445,
+              4
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.008908685968819599,
+          "false_negative_rate": 1.0
+        },
+        "Smishing_Dataset": {
+          "rows": 4721,
+          "accuracy": 0.9714043634823131,
+          "scam_precision": 0.9974619289340102,
+          "scam_recall": 0.74573055028463,
+          "scam_f1": 0.8534201954397395,
+          "confusion_matrix_labels_0_1": [
+            [
+              4193,
+              1
+            ],
+            [
+              134,
+              393
+            ]
+          ],
+          "false_positive_rate": 0.0002384358607534573,
+          "false_negative_rate": 0.25426944971537
+        },
+        "UCI_SMS_Spam": {
+          "rows": 414,
+          "accuracy": 0.9879227053140096,
+          "scam_precision": 1.0,
+          "scam_recall": 0.5454545454545454,
+          "scam_f1": 0.7058823529411765,
+          "confusion_matrix_labels_0_1": [
+            [
+              403,
+              0
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.45454545454545453
+        },
+        "ysangam/Indian_Cyber_Scam_Hinglish": {
+          "rows": 32,
+          "accuracy": 0.75,
+          "scam_precision": 1.0,
+          "scam_recall": 0.6521739130434783,
+          "scam_f1": 0.7894736842105263,
+          "confusion_matrix_labels_0_1": [
+            [
+              9,
+              0
+            ],
+            [
+              8,
+              15
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.34782608695652173
+        }
+      }
+    },
+    "char_tfidf_default": {
+      "overall": {
+        "rows": 5769,
+        "accuracy": 0.968972092217022,
+        "scam_precision": 0.7649402390438247,
+        "scam_recall": 0.9965397923875432,
+        "scam_f1": 0.8655146506386175,
+        "confusion_matrix_labels_0_1": [
+          [
+            5014,
+            177
+          ],
+          [
+            2,
+            576
+          ]
+        ],
+        "false_positive_rate": 0.03409747640146407,
+        "false_negative_rate": 0.0034602076124567475
+      },
+      "by_language": {
+        "English": {
+          "rows": 5279,
+          "accuracy": 0.992801666982383,
+          "scam_precision": 0.9382504288164666,
+          "scam_recall": 0.9963570127504554,
+          "scam_f1": 0.9664310954063604,
+          "confusion_matrix_labels_0_1": [
+            [
+              4694,
+              36
+            ],
+            [
+              2,
+              547
+            ]
+          ],
+          "false_positive_rate": 0.007610993657505285,
+          "false_negative_rate": 0.0036429872495446266
+        },
+        "Hindi": {
+          "rows": 453,
+          "accuracy": 0.6887417218543046,
+          "scam_precision": 0.027586206896551724,
+          "scam_recall": 1.0,
+          "scam_f1": 0.053691275167785234,
+          "confusion_matrix_labels_0_1": [
+            [
+              308,
+              141
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "false_positive_rate": 0.31403118040089084,
+          "false_negative_rate": 0.0
+        },
+        "Hinglish": {
+          "rows": 37,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              25
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      },
+      "by_source": {
+        "Benchmark_Ground_Truth": {
+          "rows": 2,
+          "accuracy": 0.5,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.5,
+          "false_negative_rate": null
+        },
+        "Indian_Telecom_SMS": {
+          "rows": 147,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              134,
+              0
+            ],
+            [
+              0,
+              13
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "Kaggle_Hindi_Merged": {
+          "rows": 453,
+          "accuracy": 0.6887417218543046,
+          "scam_precision": 0.027586206896551724,
+          "scam_recall": 1.0,
+          "scam_f1": 0.053691275167785234,
+          "confusion_matrix_labels_0_1": [
+            [
+              308,
+              141
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "false_positive_rate": 0.31403118040089084,
+          "false_negative_rate": 0.0
+        },
+        "Smishing_Dataset": {
+          "rows": 4721,
+          "accuracy": 0.9923744969286168,
+          "scam_precision": 0.9391771019677997,
+          "scam_recall": 0.9962049335863378,
+          "scam_f1": 0.9668508287292817,
+          "confusion_matrix_labels_0_1": [
+            [
+              4160,
+              34
+            ],
+            [
+              2,
+              525
+            ]
+          ],
+          "false_positive_rate": 0.008106819265617548,
+          "false_negative_rate": 0.003795066413662239
+        },
+        "UCI_SMS_Spam": {
+          "rows": 414,
+          "accuracy": 0.9975845410628019,
+          "scam_precision": 0.9166666666666666,
+          "scam_recall": 1.0,
+          "scam_f1": 0.9565217391304348,
+          "confusion_matrix_labels_0_1": [
+            [
+              402,
+              1
+            ],
+            [
+              0,
+              11
+            ]
+          ],
+          "false_positive_rate": 0.0024813895781637717,
+          "false_negative_rate": 0.0
+        },
+        "ysangam/Indian_Cyber_Scam_Hinglish": {
+          "rows": 32,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "char_tfidf_tuned": {
+      "overall": {
+        "rows": 5769,
+        "accuracy": 0.9859594383775351,
+        "scam_precision": 0.9979959919839679,
+        "scam_recall": 0.8615916955017301,
+        "scam_f1": 0.924791086350975,
+        "confusion_matrix_labels_0_1": [
+          [
+            5190,
+            1
+          ],
+          [
+            80,
+            498
+          ]
+        ],
+        "false_positive_rate": 0.00019264110961279138,
+        "false_negative_rate": 0.1384083044982699
+      },
+      "by_language": {
+        "English": {
+          "rows": 5279,
+          "accuracy": 0.9854139041485129,
+          "scam_precision": 0.9978902953586498,
+          "scam_recall": 0.8615664845173042,
+          "scam_f1": 0.9247311827956989,
+          "confusion_matrix_labels_0_1": [
+            [
+              4729,
+              1
+            ],
+            [
+              76,
+              473
+            ]
+          ],
+          "false_positive_rate": 0.00021141649048625792,
+          "false_negative_rate": 0.1384335154826958
+        },
+        "Hindi": {
+          "rows": 453,
+          "accuracy": 0.9911699779249448,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              449,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        "Hinglish": {
+          "rows": 37,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              25
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      },
+      "by_source": {
+        "Benchmark_Ground_Truth": {
+          "rows": 2,
+          "accuracy": 1.0,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        "Indian_Telecom_SMS": {
+          "rows": 147,
+          "accuracy": 0.9387755102040817,
+          "scam_precision": 1.0,
+          "scam_recall": 0.3076923076923077,
+          "scam_f1": 0.47058823529411764,
+          "confusion_matrix_labels_0_1": [
+            [
+              134,
+              0
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.6923076923076923
+        },
+        "Kaggle_Hindi_Merged": {
+          "rows": 453,
+          "accuracy": 0.9911699779249448,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              449,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        "Smishing_Dataset": {
+          "rows": 4721,
+          "accuracy": 0.9862317305655581,
+          "scam_precision": 0.9978448275862069,
+          "scam_recall": 0.8785578747628083,
+          "scam_f1": 0.934409687184662,
+          "confusion_matrix_labels_0_1": [
+            [
+              4193,
+              1
+            ],
+            [
+              64,
+              463
+            ]
+          ],
+          "false_positive_rate": 0.0002384358607534573,
+          "false_negative_rate": 0.12144212523719165
+        },
+        "UCI_SMS_Spam": {
+          "rows": 414,
+          "accuracy": 0.9927536231884058,
+          "scam_precision": 1.0,
+          "scam_recall": 0.7272727272727273,
+          "scam_f1": 0.8421052631578947,
+          "confusion_matrix_labels_0_1": [
+            [
+              403,
+              0
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.2727272727272727
+        },
+        "ysangam/Indian_Cyber_Scam_Hinglish": {
+          "rows": 32,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "candidate_default": {
+      "overall": {
+        "rows": 5769,
+        "accuracy": 0.968972092217022,
+        "scam_precision": 0.7649402390438247,
+        "scam_recall": 0.9965397923875432,
+        "scam_f1": 0.8655146506386175,
+        "confusion_matrix_labels_0_1": [
+          [
+            5014,
+            177
+          ],
+          [
+            2,
+            576
+          ]
+        ],
+        "false_positive_rate": 0.03409747640146407,
+        "false_negative_rate": 0.0034602076124567475
+      },
+      "by_language": {
+        "English": {
+          "rows": 5279,
+          "accuracy": 0.992801666982383,
+          "scam_precision": 0.9382504288164666,
+          "scam_recall": 0.9963570127504554,
+          "scam_f1": 0.9664310954063604,
+          "confusion_matrix_labels_0_1": [
+            [
+              4694,
+              36
+            ],
+            [
+              2,
+              547
+            ]
+          ],
+          "false_positive_rate": 0.007610993657505285,
+          "false_negative_rate": 0.0036429872495446266
+        },
+        "Hindi": {
+          "rows": 453,
+          "accuracy": 0.6887417218543046,
+          "scam_precision": 0.027586206896551724,
+          "scam_recall": 1.0,
+          "scam_f1": 0.053691275167785234,
+          "confusion_matrix_labels_0_1": [
+            [
+              308,
+              141
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "false_positive_rate": 0.31403118040089084,
+          "false_negative_rate": 0.0
+        },
+        "Hinglish": {
+          "rows": 37,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              25
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      },
+      "by_source": {
+        "Benchmark_Ground_Truth": {
+          "rows": 2,
+          "accuracy": 0.5,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.5,
+          "false_negative_rate": null
+        },
+        "Indian_Telecom_SMS": {
+          "rows": 147,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              134,
+              0
+            ],
+            [
+              0,
+              13
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "Kaggle_Hindi_Merged": {
+          "rows": 453,
+          "accuracy": 0.6887417218543046,
+          "scam_precision": 0.027586206896551724,
+          "scam_recall": 1.0,
+          "scam_f1": 0.053691275167785234,
+          "confusion_matrix_labels_0_1": [
+            [
+              308,
+              141
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "false_positive_rate": 0.31403118040089084,
+          "false_negative_rate": 0.0
+        },
+        "Smishing_Dataset": {
+          "rows": 4721,
+          "accuracy": 0.9923744969286168,
+          "scam_precision": 0.9391771019677997,
+          "scam_recall": 0.9962049335863378,
+          "scam_f1": 0.9668508287292817,
+          "confusion_matrix_labels_0_1": [
+            [
+              4160,
+              34
+            ],
+            [
+              2,
+              525
+            ]
+          ],
+          "false_positive_rate": 0.008106819265617548,
+          "false_negative_rate": 0.003795066413662239
+        },
+        "UCI_SMS_Spam": {
+          "rows": 414,
+          "accuracy": 0.9975845410628019,
+          "scam_precision": 0.9166666666666666,
+          "scam_recall": 1.0,
+          "scam_f1": 0.9565217391304348,
+          "confusion_matrix_labels_0_1": [
+            [
+              402,
+              1
+            ],
+            [
+              0,
+              11
+            ]
+          ],
+          "false_positive_rate": 0.0024813895781637717,
+          "false_negative_rate": 0.0
+        },
+        "ysangam/Indian_Cyber_Scam_Hinglish": {
+          "rows": 32,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "candidate_tuned": {
+      "overall": {
+        "rows": 5769,
+        "accuracy": 0.9859594383775351,
+        "scam_precision": 0.9979959919839679,
+        "scam_recall": 0.8615916955017301,
+        "scam_f1": 0.924791086350975,
+        "confusion_matrix_labels_0_1": [
+          [
+            5190,
+            1
+          ],
+          [
+            80,
+            498
+          ]
+        ],
+        "false_positive_rate": 0.00019264110961279138,
+        "false_negative_rate": 0.1384083044982699
+      },
+      "by_language": {
+        "English": {
+          "rows": 5279,
+          "accuracy": 0.9854139041485129,
+          "scam_precision": 0.9978902953586498,
+          "scam_recall": 0.8615664845173042,
+          "scam_f1": 0.9247311827956989,
+          "confusion_matrix_labels_0_1": [
+            [
+              4729,
+              1
+            ],
+            [
+              76,
+              473
+            ]
+          ],
+          "false_positive_rate": 0.00021141649048625792,
+          "false_negative_rate": 0.1384335154826958
+        },
+        "Hindi": {
+          "rows": 453,
+          "accuracy": 0.9911699779249448,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              449,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        "Hinglish": {
+          "rows": 37,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              25
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      },
+      "by_source": {
+        "Benchmark_Ground_Truth": {
+          "rows": 2,
+          "accuracy": 1.0,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        "Indian_Telecom_SMS": {
+          "rows": 147,
+          "accuracy": 0.9387755102040817,
+          "scam_precision": 1.0,
+          "scam_recall": 0.3076923076923077,
+          "scam_f1": 0.47058823529411764,
+          "confusion_matrix_labels_0_1": [
+            [
+              134,
+              0
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.6923076923076923
+        },
+        "Kaggle_Hindi_Merged": {
+          "rows": 453,
+          "accuracy": 0.9911699779249448,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              449,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        "Smishing_Dataset": {
+          "rows": 4721,
+          "accuracy": 0.9862317305655581,
+          "scam_precision": 0.9978448275862069,
+          "scam_recall": 0.8785578747628083,
+          "scam_f1": 0.934409687184662,
+          "confusion_matrix_labels_0_1": [
+            [
+              4193,
+              1
+            ],
+            [
+              64,
+              463
+            ]
+          ],
+          "false_positive_rate": 0.0002384358607534573,
+          "false_negative_rate": 0.12144212523719165
+        },
+        "UCI_SMS_Spam": {
+          "rows": 414,
+          "accuracy": 0.9927536231884058,
+          "scam_precision": 1.0,
+          "scam_recall": 0.7272727272727273,
+          "scam_f1": 0.8421052631578947,
+          "confusion_matrix_labels_0_1": [
+            [
+              403,
+              0
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.2727272727272727
+        },
+        "ysangam/Indian_Cyber_Scam_Hinglish": {
+          "rows": 32,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "word_char_tfidf_default": {
+      "overall": {
+        "rows": 5769,
+        "accuracy": 0.9731322586236782,
+        "scam_precision": 0.7901234567901234,
+        "scam_recall": 0.9965397923875432,
+        "scam_f1": 0.881407804131599,
+        "confusion_matrix_labels_0_1": [
+          [
+            5038,
+            153
+          ],
+          [
+            2,
+            576
+          ]
+        ],
+        "false_positive_rate": 0.029474089770757078,
+        "false_negative_rate": 0.0034602076124567475
+      },
+      "by_language": {
+        "English": {
+          "rows": 5279,
+          "accuracy": 0.9937488160636484,
+          "scam_precision": 0.9463667820069204,
+          "scam_recall": 0.9963570127504554,
+          "scam_f1": 0.9707187222715173,
+          "confusion_matrix_labels_0_1": [
+            [
+              4699,
+              31
+            ],
+            [
+              2,
+              547
+            ]
+          ],
+          "false_positive_rate": 0.006553911205073996,
+          "false_negative_rate": 0.0036429872495446266
+        },
+        "Hindi": {
+          "rows": 453,
+          "accuracy": 0.7306843267108167,
+          "scam_precision": 0.031746031746031744,
+          "scam_recall": 1.0,
+          "scam_f1": 0.06153846153846154,
+          "confusion_matrix_labels_0_1": [
+            [
+              327,
+              122
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "false_positive_rate": 0.2717149220489978,
+          "false_negative_rate": 0.0
+        },
+        "Hinglish": {
+          "rows": 37,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              25
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      },
+      "by_source": {
+        "Benchmark_Ground_Truth": {
+          "rows": 2,
+          "accuracy": 0.5,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.5,
+          "false_negative_rate": null
+        },
+        "Indian_Telecom_SMS": {
+          "rows": 147,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              134,
+              0
+            ],
+            [
+              0,
+              13
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "Kaggle_Hindi_Merged": {
+          "rows": 453,
+          "accuracy": 0.7306843267108167,
+          "scam_precision": 0.031746031746031744,
+          "scam_recall": 1.0,
+          "scam_f1": 0.06153846153846154,
+          "confusion_matrix_labels_0_1": [
+            [
+              327,
+              122
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "false_positive_rate": 0.2717149220489978,
+          "false_negative_rate": 0.0
+        },
+        "Smishing_Dataset": {
+          "rows": 4721,
+          "accuracy": 0.9934335945774201,
+          "scam_precision": 0.9476534296028881,
+          "scam_recall": 0.9962049335863378,
+          "scam_f1": 0.971322849213691,
+          "confusion_matrix_labels_0_1": [
+            [
+              4165,
+              29
+            ],
+            [
+              2,
+              525
+            ]
+          ],
+          "false_positive_rate": 0.006914639961850262,
+          "false_negative_rate": 0.003795066413662239
+        },
+        "UCI_SMS_Spam": {
+          "rows": 414,
+          "accuracy": 0.9975845410628019,
+          "scam_precision": 0.9166666666666666,
+          "scam_recall": 1.0,
+          "scam_f1": 0.9565217391304348,
+          "confusion_matrix_labels_0_1": [
+            [
+              402,
+              1
+            ],
+            [
+              0,
+              11
+            ]
+          ],
+          "false_positive_rate": 0.0024813895781637717,
+          "false_negative_rate": 0.0
+        },
+        "ysangam/Indian_Cyber_Scam_Hinglish": {
+          "rows": 32,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "word_char_tfidf_tuned": {
+      "overall": {
+        "rows": 5769,
+        "accuracy": 0.9850927370428151,
+        "scam_precision": 0.9939759036144579,
+        "scam_recall": 0.856401384083045,
+        "scam_f1": 0.9200743494423792,
+        "confusion_matrix_labels_0_1": [
+          [
+            5188,
+            3
+          ],
+          [
+            83,
+            495
+          ]
+        ],
+        "false_positive_rate": 0.0005779233288383741,
+        "false_negative_rate": 0.14359861591695502
+      },
+      "by_language": {
+        "English": {
+          "rows": 5279,
+          "accuracy": 0.9850350445160069,
+          "scam_precision": 0.9978813559322034,
+          "scam_recall": 0.8579234972677595,
+          "scam_f1": 0.9226248775710089,
+          "confusion_matrix_labels_0_1": [
+            [
+              4729,
+              1
+            ],
+            [
+              78,
+              471
+            ]
+          ],
+          "false_positive_rate": 0.00021141649048625792,
+          "false_negative_rate": 0.14207650273224043
+        },
+        "Hindi": {
+          "rows": 453,
+          "accuracy": 0.9867549668874173,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              447,
+              2
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.004454342984409799,
+          "false_negative_rate": 1.0
+        },
+        "Hinglish": {
+          "rows": 37,
+          "accuracy": 0.972972972972973,
+          "scam_precision": 1.0,
+          "scam_recall": 0.96,
+          "scam_f1": 0.9795918367346939,
+          "confusion_matrix_labels_0_1": [
+            [
+              12,
+              0
+            ],
+            [
+              1,
+              24
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.04
+        }
+      },
+      "by_source": {
+        "Benchmark_Ground_Truth": {
+          "rows": 2,
+          "accuracy": 1.0,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        "Indian_Telecom_SMS": {
+          "rows": 147,
+          "accuracy": 0.9455782312925171,
+          "scam_precision": 1.0,
+          "scam_recall": 0.38461538461538464,
+          "scam_f1": 0.5555555555555556,
+          "confusion_matrix_labels_0_1": [
+            [
+              134,
+              0
+            ],
+            [
+              8,
+              5
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.6153846153846154
+        },
+        "Kaggle_Hindi_Merged": {
+          "rows": 453,
+          "accuracy": 0.9867549668874173,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              447,
+              2
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.004454342984409799,
+          "false_negative_rate": 1.0
+        },
+        "Smishing_Dataset": {
+          "rows": 4721,
+          "accuracy": 0.9853844524465156,
+          "scam_precision": 0.9978260869565218,
+          "scam_recall": 0.8709677419354839,
+          "scam_f1": 0.9300911854103343,
+          "confusion_matrix_labels_0_1": [
+            [
+              4193,
+              1
+            ],
+            [
+              68,
+              459
+            ]
+          ],
+          "false_positive_rate": 0.0002384358607534573,
+          "false_negative_rate": 0.12903225806451613
+        },
+        "UCI_SMS_Spam": {
+          "rows": 414,
+          "accuracy": 0.9927536231884058,
+          "scam_precision": 1.0,
+          "scam_recall": 0.7272727272727273,
+          "scam_f1": 0.8421052631578947,
+          "confusion_matrix_labels_0_1": [
+            [
+              403,
+              0
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.2727272727272727
+        },
+        "ysangam/Indian_Cyber_Scam_Hinglish": {
+          "rows": 32,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "current_experimental_multilingual": {
+      "overall": {
+        "rows": 5769,
+        "accuracy": 0.9878661813139192,
+        "scam_precision": 0.9601449275362319,
+        "scam_recall": 0.916955017301038,
+        "scam_f1": 0.9380530973451328,
+        "confusion_matrix_labels_0_1": [
+          [
+            5169,
+            22
+          ],
+          [
+            48,
+            530
+          ]
+        ],
+        "false_positive_rate": 0.00423810441148141,
+        "false_negative_rate": 0.08304498269896193
+      },
+      "by_language": {
+        "English": {
+          "rows": 5279,
+          "accuracy": 0.9876870619435499,
+          "scam_precision": 0.9636015325670498,
+          "scam_recall": 0.9162112932604736,
+          "scam_f1": 0.9393090569561158,
+          "confusion_matrix_labels_0_1": [
+            [
+              4711,
+              19
+            ],
+            [
+              46,
+              503
+            ]
+          ],
+          "false_positive_rate": 0.0040169133192389005,
+          "false_negative_rate": 0.08378870673952642
+        },
+        "Hindi": {
+          "rows": 453,
+          "accuracy": 0.9955849889624724,
+          "scam_precision": 0.75,
+          "scam_recall": 0.75,
+          "scam_f1": 0.75,
+          "confusion_matrix_labels_0_1": [
+            [
+              448,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "false_positive_rate": 0.0022271714922048997,
+          "false_negative_rate": 0.25
+        },
+        "Hinglish": {
+          "rows": 37,
+          "accuracy": 0.918918918918919,
+          "scam_precision": 0.9230769230769231,
+          "scam_recall": 0.96,
+          "scam_f1": 0.9411764705882353,
+          "confusion_matrix_labels_0_1": [
+            [
+              10,
+              2
+            ],
+            [
+              1,
+              24
+            ]
+          ],
+          "false_positive_rate": 0.16666666666666666,
+          "false_negative_rate": 0.04
+        }
+      },
+      "by_source": {
+        "Benchmark_Ground_Truth": {
+          "rows": 2,
+          "accuracy": 1.0,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        "Indian_Telecom_SMS": {
+          "rows": 147,
+          "accuracy": 0.9659863945578231,
+          "scam_precision": 0.9,
+          "scam_recall": 0.6923076923076923,
+          "scam_f1": 0.782608695652174,
+          "confusion_matrix_labels_0_1": [
+            [
+              133,
+              1
+            ],
+            [
+              4,
+              9
+            ]
+          ],
+          "false_positive_rate": 0.007462686567164179,
+          "false_negative_rate": 0.3076923076923077
+        },
+        "Kaggle_Hindi_Merged": {
+          "rows": 453,
+          "accuracy": 0.9955849889624724,
+          "scam_precision": 0.75,
+          "scam_recall": 0.75,
+          "scam_f1": 0.75,
+          "confusion_matrix_labels_0_1": [
+            [
+              448,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "false_positive_rate": 0.0022271714922048997,
+          "false_negative_rate": 0.25
+        },
+        "Smishing_Dataset": {
+          "rows": 4721,
+          "accuracy": 0.9868671891548401,
+          "scam_precision": 0.9603960396039604,
+          "scam_recall": 0.920303605313093,
+          "scam_f1": 0.939922480620155,
+          "confusion_matrix_labels_0_1": [
+            [
+              4174,
+              20
+            ],
+            [
+              42,
+              485
+            ]
+          ],
+          "false_positive_rate": 0.004768717215069146,
+          "false_negative_rate": 0.07969639468690702
+        },
+        "UCI_SMS_Spam": {
+          "rows": 414,
+          "accuracy": 0.9975845410628019,
+          "scam_precision": 1.0,
+          "scam_recall": 0.9090909090909091,
+          "scam_f1": 0.9523809523809523,
+          "confusion_matrix_labels_0_1": [
+            [
+              403,
+              0
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.09090909090909091
+        },
+        "ysangam/Indian_Cyber_Scam_Hinglish": {
+          "rows": 32,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "current_production_three_class": {
+      "overall": {
+        "rows": 5769,
+        "accuracy": 0.9880395215808633,
+        "scam_precision": 0.9602169981916817,
+        "scam_recall": 0.9186851211072664,
+        "scam_f1": 0.9389920424403183,
+        "confusion_matrix_labels_0_1": [
+          [
+            5169,
+            22
+          ],
+          [
+            47,
+            531
+          ]
+        ],
+        "false_positive_rate": 0.00423810441148141,
+        "false_negative_rate": 0.08131487889273356
+      },
+      "by_language": {
+        "English": {
+          "rows": 5279,
+          "accuracy": 0.987876491759803,
+          "scam_precision": 0.9636711281070746,
+          "scam_recall": 0.9180327868852459,
+          "scam_f1": 0.9402985074626866,
+          "confusion_matrix_labels_0_1": [
+            [
+              4711,
+              19
+            ],
+            [
+              45,
+              504
+            ]
+          ],
+          "false_positive_rate": 0.0040169133192389005,
+          "false_negative_rate": 0.08196721311475409
+        },
+        "Hindi": {
+          "rows": 453,
+          "accuracy": 0.9955849889624724,
+          "scam_precision": 0.75,
+          "scam_recall": 0.75,
+          "scam_f1": 0.75,
+          "confusion_matrix_labels_0_1": [
+            [
+              448,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "false_positive_rate": 0.0022271714922048997,
+          "false_negative_rate": 0.25
+        },
+        "Hinglish": {
+          "rows": 37,
+          "accuracy": 0.918918918918919,
+          "scam_precision": 0.9230769230769231,
+          "scam_recall": 0.96,
+          "scam_f1": 0.9411764705882353,
+          "confusion_matrix_labels_0_1": [
+            [
+              10,
+              2
+            ],
+            [
+              1,
+              24
+            ]
+          ],
+          "false_positive_rate": 0.16666666666666666,
+          "false_negative_rate": 0.04
+        }
+      },
+      "by_source": {
+        "Benchmark_Ground_Truth": {
+          "rows": 2,
+          "accuracy": 1.0,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        "Indian_Telecom_SMS": {
+          "rows": 147,
+          "accuracy": 0.9659863945578231,
+          "scam_precision": 0.9,
+          "scam_recall": 0.6923076923076923,
+          "scam_f1": 0.782608695652174,
+          "confusion_matrix_labels_0_1": [
+            [
+              133,
+              1
+            ],
+            [
+              4,
+              9
+            ]
+          ],
+          "false_positive_rate": 0.007462686567164179,
+          "false_negative_rate": 0.3076923076923077
+        },
+        "Kaggle_Hindi_Merged": {
+          "rows": 453,
+          "accuracy": 0.9955849889624724,
+          "scam_precision": 0.75,
+          "scam_recall": 0.75,
+          "scam_f1": 0.75,
+          "confusion_matrix_labels_0_1": [
+            [
+              448,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "false_positive_rate": 0.0022271714922048997,
+          "false_negative_rate": 0.25
+        },
+        "Smishing_Dataset": {
+          "rows": 4721,
+          "accuracy": 0.9870790086846007,
+          "scam_precision": 0.9604743083003953,
+          "scam_recall": 0.9222011385199241,
+          "scam_f1": 0.9409486931268151,
+          "confusion_matrix_labels_0_1": [
+            [
+              4174,
+              20
+            ],
+            [
+              41,
+              486
+            ]
+          ],
+          "false_positive_rate": 0.004768717215069146,
+          "false_negative_rate": 0.0777988614800759
+        },
+        "UCI_SMS_Spam": {
+          "rows": 414,
+          "accuracy": 0.9975845410628019,
+          "scam_precision": 1.0,
+          "scam_recall": 0.9090909090909091,
+          "scam_f1": 0.9523809523809523,
+          "confusion_matrix_labels_0_1": [
+            [
+              403,
+              0
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.09090909090909091
+        },
+        "ysangam/Indian_Cyber_Scam_Hinglish": {
+          "rows": 32,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "existing_rules_any_indicator": {
+      "overall": {
+        "rows": 5769,
+        "accuracy": 0.921996879875195,
+        "scam_precision": 0.6739130434782609,
+        "scam_recall": 0.4290657439446367,
+        "scam_f1": 0.5243128964059197,
+        "confusion_matrix_labels_0_1": [
+          [
+            5071,
+            120
+          ],
+          [
+            330,
+            248
+          ]
+        ],
+        "false_positive_rate": 0.023116933153534965,
+        "false_negative_rate": 0.5709342560553633
+      },
+      "by_language": {
+        "English": {
+          "rows": 5279,
+          "accuracy": 0.9196817579086948,
+          "scam_precision": 0.6712328767123288,
+          "scam_recall": 0.44626593806921677,
+          "scam_f1": 0.5361050328227571,
+          "confusion_matrix_labels_0_1": [
+            [
+              4610,
+              120
+            ],
+            [
+              304,
+              245
+            ]
+          ],
+          "false_positive_rate": 0.02536997885835095,
+          "false_negative_rate": 0.5537340619307832
+        },
+        "Hindi": {
+          "rows": 453,
+          "accuracy": 0.9911699779249448,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              449,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        "Hinglish": {
+          "rows": 37,
+          "accuracy": 0.40540540540540543,
+          "scam_precision": 1.0,
+          "scam_recall": 0.12,
+          "scam_f1": 0.21428571428571427,
+          "confusion_matrix_labels_0_1": [
+            [
+              12,
+              0
+            ],
+            [
+              22,
+              3
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.88
+        }
+      },
+      "by_source": {
+        "Benchmark_Ground_Truth": {
+          "rows": 2,
+          "accuracy": 0.5,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.5,
+          "false_negative_rate": null
+        },
+        "Indian_Telecom_SMS": {
+          "rows": 147,
+          "accuracy": 0.9251700680272109,
+          "scam_precision": 0.6666666666666666,
+          "scam_recall": 0.3076923076923077,
+          "scam_f1": 0.42105263157894735,
+          "confusion_matrix_labels_0_1": [
+            [
+              132,
+              2
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          "false_positive_rate": 0.014925373134328358,
+          "false_negative_rate": 0.6923076923076923
+        },
+        "Kaggle_Hindi_Merged": {
+          "rows": 453,
+          "accuracy": 0.9911699779249448,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              449,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        "Smishing_Dataset": {
+          "rows": 4721,
+          "accuracy": 0.9133658123278966,
+          "scam_precision": 0.6676136363636364,
+          "scam_recall": 0.4459203036053131,
+          "scam_f1": 0.534698521046644,
+          "confusion_matrix_labels_0_1": [
+            [
+              4077,
+              117
+            ],
+            [
+              292,
+              235
+            ]
+          ],
+          "false_positive_rate": 0.027896995708154508,
+          "false_negative_rate": 0.5540796963946869
+        },
+        "UCI_SMS_Spam": {
+          "rows": 414,
+          "accuracy": 0.9903381642512077,
+          "scam_precision": 1.0,
+          "scam_recall": 0.6363636363636364,
+          "scam_f1": 0.7777777777777778,
+          "confusion_matrix_labels_0_1": [
+            [
+              403,
+              0
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.36363636363636365
+        },
+        "ysangam/Indian_Cyber_Scam_Hinglish": {
+          "rows": 32,
+          "accuracy": 0.34375,
+          "scam_precision": 1.0,
+          "scam_recall": 0.08695652173913043,
+          "scam_f1": 0.16,
+          "confusion_matrix_labels_0_1": [
+            [
+              9,
+              0
+            ],
+            [
+              21,
+              2
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.9130434782608695
+        }
+      }
+    },
+    "existing_rules_two_or_more": {
+      "overall": {
+        "rows": 5769,
+        "accuracy": 0.906396255850234,
+        "scam_precision": 0.8275862068965517,
+        "scam_recall": 0.08304498269896193,
+        "scam_f1": 0.1509433962264151,
+        "confusion_matrix_labels_0_1": [
+          [
+            5181,
+            10
+          ],
+          [
+            530,
+            48
+          ]
+        ],
+        "false_positive_rate": 0.0019264110961279136,
+        "false_negative_rate": 0.916955017301038
+      },
+      "by_language": {
+        "English": {
+          "rows": 5279,
+          "accuracy": 0.903201363894677,
+          "scam_precision": 0.8275862068965517,
+          "scam_recall": 0.08743169398907104,
+          "scam_f1": 0.15815485996705106,
+          "confusion_matrix_labels_0_1": [
+            [
+              4720,
+              10
+            ],
+            [
+              501,
+              48
+            ]
+          ],
+          "false_positive_rate": 0.0021141649048625794,
+          "false_negative_rate": 0.912568306010929
+        },
+        "Hindi": {
+          "rows": 453,
+          "accuracy": 0.9911699779249448,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              449,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        "Hinglish": {
+          "rows": 37,
+          "accuracy": 0.32432432432432434,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              12,
+              0
+            ],
+            [
+              25,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        }
+      },
+      "by_source": {
+        "Benchmark_Ground_Truth": {
+          "rows": 2,
+          "accuracy": 1.0,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        "Indian_Telecom_SMS": {
+          "rows": 147,
+          "accuracy": 0.9183673469387755,
+          "scam_precision": 1.0,
+          "scam_recall": 0.07692307692307693,
+          "scam_f1": 0.14285714285714285,
+          "confusion_matrix_labels_0_1": [
+            [
+              134,
+              0
+            ],
+            [
+              12,
+              1
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.9230769230769231
+        },
+        "Kaggle_Hindi_Merged": {
+          "rows": 453,
+          "accuracy": 0.9911699779249448,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              449,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        "Smishing_Dataset": {
+          "rows": 4721,
+          "accuracy": 0.8953611522982419,
+          "scam_precision": 0.8113207547169812,
+          "scam_recall": 0.08159392789373814,
+          "scam_f1": 0.1482758620689655,
+          "confusion_matrix_labels_0_1": [
+            [
+              4184,
+              10
+            ],
+            [
+              484,
+              43
+            ]
+          ],
+          "false_positive_rate": 0.002384358607534573,
+          "false_negative_rate": 0.9184060721062619
+        },
+        "UCI_SMS_Spam": {
+          "rows": 414,
+          "accuracy": 0.9830917874396136,
+          "scam_precision": 1.0,
+          "scam_recall": 0.36363636363636365,
+          "scam_f1": 0.5333333333333333,
+          "confusion_matrix_labels_0_1": [
+            [
+              403,
+              0
+            ],
+            [
+              7,
+              4
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.6363636363636364
+        },
+        "ysangam/Indian_Cyber_Scam_Hinglish": {
+          "rows": 32,
+          "accuracy": 0.28125,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              9,
+              0
+            ],
+            [
+              23,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        }
+      }
+    },
+    "current_hybrid_non_low_warning": {
+      "overall": {
+        "rows": 5769,
+        "accuracy": 0.8869821459525048,
+        "scam_precision": 0.4685374149659864,
+        "scam_recall": 0.9532871972318339,
+        "scam_f1": 0.6282782212086659,
+        "confusion_matrix_labels_0_1": [
+          [
+            4566,
+            625
+          ],
+          [
+            27,
+            551
+          ]
+        ],
+        "false_positive_rate": 0.12040069350799461,
+        "false_negative_rate": 0.04671280276816609
+      },
+      "by_language": {
+        "English": {
+          "rows": 5279,
+          "accuracy": 0.9069899602197385,
+          "scam_precision": 0.5287128712871287,
+          "scam_recall": 0.9726775956284153,
+          "scam_f1": 0.6850545221295702,
+          "confusion_matrix_labels_0_1": [
+            [
+              4254,
+              476
+            ],
+            [
+              15,
+              534
+            ]
+          ],
+          "false_positive_rate": 0.10063424947145877,
+          "false_negative_rate": 0.0273224043715847
+        },
+        "Hindi": {
+          "rows": 453,
+          "accuracy": 0.6710816777041942,
+          "scam_precision": 0.026143790849673203,
+          "scam_recall": 1.0,
+          "scam_f1": 0.050955414012738856,
+          "confusion_matrix_labels_0_1": [
+            [
+              300,
+              149
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "false_positive_rate": 0.33184855233853006,
+          "false_negative_rate": 0.0
+        },
+        "Hinglish": {
+          "rows": 37,
+          "accuracy": 0.6756756756756757,
+          "scam_precision": 1.0,
+          "scam_recall": 0.52,
+          "scam_f1": 0.6842105263157895,
+          "confusion_matrix_labels_0_1": [
+            [
+              12,
+              0
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.48
+        }
+      },
+      "by_source": {
+        "Benchmark_Ground_Truth": {
+          "rows": 2,
+          "accuracy": 0.0,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "false_positive_rate": 1.0,
+          "false_negative_rate": null
+        },
+        "Indian_Telecom_SMS": {
+          "rows": 147,
+          "accuracy": 0.7959183673469388,
+          "scam_precision": 0.2926829268292683,
+          "scam_recall": 0.9230769230769231,
+          "scam_f1": 0.4444444444444444,
+          "confusion_matrix_labels_0_1": [
+            [
+              105,
+              29
+            ],
+            [
+              1,
+              12
+            ]
+          ],
+          "false_positive_rate": 0.21641791044776118,
+          "false_negative_rate": 0.07692307692307693
+        },
+        "Kaggle_Hindi_Merged": {
+          "rows": 453,
+          "accuracy": 0.6710816777041942,
+          "scam_precision": 0.026143790849673203,
+          "scam_recall": 1.0,
+          "scam_f1": 0.050955414012738856,
+          "confusion_matrix_labels_0_1": [
+            [
+              300,
+              149
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "false_positive_rate": 0.33184855233853006,
+          "false_negative_rate": 0.0
+        },
+        "Smishing_Dataset": {
+          "rows": 4721,
+          "accuracy": 0.9059521287862741,
+          "scam_precision": 0.5440084835630965,
+          "scam_recall": 0.9734345351043643,
+          "scam_f1": 0.6979591836734694,
+          "confusion_matrix_labels_0_1": [
+            [
+              3764,
+              430
+            ],
+            [
+              14,
+              513
+            ]
+          ],
+          "false_positive_rate": 0.10252742012398665,
+          "false_negative_rate": 0.026565464895635674
+        },
+        "UCI_SMS_Spam": {
+          "rows": 414,
+          "accuracy": 0.9637681159420289,
+          "scam_precision": 0.4230769230769231,
+          "scam_recall": 1.0,
+          "scam_f1": 0.5945945945945946,
+          "confusion_matrix_labels_0_1": [
+            [
+              388,
+              15
+            ],
+            [
+              0,
+              11
+            ]
+          ],
+          "false_positive_rate": 0.03722084367245657,
+          "false_negative_rate": 0.0
+        },
+        "ysangam/Indian_Cyber_Scam_Hinglish": {
+          "rows": 32,
+          "accuracy": 0.625,
+          "scam_precision": 1.0,
+          "scam_recall": 0.4782608695652174,
+          "scam_f1": 0.6470588235294118,
+          "confusion_matrix_labels_0_1": [
+            [
+              9,
+              0
+            ],
+            [
+              12,
+              11
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.5217391304347826
+        }
+      }
+    },
+    "current_hybrid_high_risk": {
+      "overall": {
+        "rows": 5769,
+        "accuracy": 0.9086496793205061,
+        "scam_precision": 0.6545454545454545,
+        "scam_recall": 0.18685121107266436,
+        "scam_f1": 0.29071332436069985,
+        "confusion_matrix_labels_0_1": [
+          [
+            5134,
+            57
+          ],
+          [
+            470,
+            108
+          ]
+        ],
+        "false_positive_rate": 0.010980543247929108,
+        "false_negative_rate": 0.8131487889273357
+      },
+      "by_language": {
+        "English": {
+          "rows": 5279,
+          "accuracy": 0.905474521689714,
+          "scam_precision": 0.6524390243902439,
+          "scam_recall": 0.19489981785063754,
+          "scam_f1": 0.30014025245441794,
+          "confusion_matrix_labels_0_1": [
+            [
+              4673,
+              57
+            ],
+            [
+              442,
+              107
+            ]
+          ],
+          "false_positive_rate": 0.012050739957716702,
+          "false_negative_rate": 0.8051001821493625
+        },
+        "Hindi": {
+          "rows": 453,
+          "accuracy": 0.9933774834437086,
+          "scam_precision": 1.0,
+          "scam_recall": 0.25,
+          "scam_f1": 0.4,
+          "confusion_matrix_labels_0_1": [
+            [
+              449,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.75
+        },
+        "Hinglish": {
+          "rows": 37,
+          "accuracy": 0.32432432432432434,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              12,
+              0
+            ],
+            [
+              25,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        }
+      },
+      "by_source": {
+        "Benchmark_Ground_Truth": {
+          "rows": 2,
+          "accuracy": 1.0,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        "Indian_Telecom_SMS": {
+          "rows": 147,
+          "accuracy": 0.9251700680272109,
+          "scam_precision": 1.0,
+          "scam_recall": 0.15384615384615385,
+          "scam_f1": 0.26666666666666666,
+          "confusion_matrix_labels_0_1": [
+            [
+              134,
+              0
+            ],
+            [
+              11,
+              2
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.8461538461538461
+        },
+        "Kaggle_Hindi_Merged": {
+          "rows": 453,
+          "accuracy": 0.9933774834437086,
+          "scam_precision": 1.0,
+          "scam_recall": 0.25,
+          "scam_f1": 0.4,
+          "confusion_matrix_labels_0_1": [
+            [
+              449,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.75
+        },
+        "Smishing_Dataset": {
+          "rows": 4721,
+          "accuracy": 0.8962084304172845,
+          "scam_precision": 0.6225165562913907,
+          "scam_recall": 0.17836812144212524,
+          "scam_f1": 0.27728613569321536,
+          "confusion_matrix_labels_0_1": [
+            [
+              4137,
+              57
+            ],
+            [
+              433,
+              94
+            ]
+          ],
+          "false_positive_rate": 0.013590844062947067,
+          "false_negative_rate": 0.8216318785578748
+        },
+        "UCI_SMS_Spam": {
+          "rows": 414,
+          "accuracy": 1.0,
+          "scam_precision": 1.0,
+          "scam_recall": 1.0,
+          "scam_f1": 1.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              403,
+              0
+            ],
+            [
+              0,
+              11
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "ysangam/Indian_Cyber_Scam_Hinglish": {
+          "rows": 32,
+          "accuracy": 0.28125,
+          "scam_precision": 0.0,
+          "scam_recall": 0.0,
+          "scam_f1": 0.0,
+          "confusion_matrix_labels_0_1": [
+            [
+              9,
+              0
+            ],
+            [
+              23,
+              0
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        }
+      }
+    }
+  },
+  "interpretation": {
+    "existing_rules_any_indicator": "Rule-only positive means at least one configured English indicator matched.",
+    "existing_rules_two_or_more": "Rule-only high-risk condition used by the current /analyze route; not a calibrated fraud classifier.",
+    "current_hybrid_non_low_warning": "The existing portable SMS model plus current rules, reproducing /analyze risk-level logic; its model was trained on spam labels, not verified fraud labels.",
+    "current_hybrid_high_risk": "Current /analyze HIGH output; warning-level comparison only.",
+    "candidate_feature_input": "text only"
+  }
+}

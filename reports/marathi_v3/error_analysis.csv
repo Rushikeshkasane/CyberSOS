@@ -1,0 +1,308 @@
+﻿model,id,actual_label,predicted_label,score,threshold,score_type,category,script,template_id,split_group,text
+word_logistic_regression,4,ham,spam,0.8007227011811079,0.35,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹2,350 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_logistic_regression,7,ham,spam,0.38767708448779337,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+word_logistic_regression,16,ham,spam,0.38002240691846484,0.35,spam_probability,bank_alert,devanagari,47,group-0007,HDFC: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+word_logistic_regression,28,ham,spam,0.8445322544523851,0.35,spam_probability,personal,devanagari,39,group-0020,"प्रिया, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,56,ham,spam,0.3755856477331292,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+word_logistic_regression,67,ham,spam,0.3904976559355263,0.35,spam_probability,bank_alert,devanagari,47,group-0007,ICICI: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+word_logistic_regression,73,ham,spam,0.8445322544523851,0.35,spam_probability,personal,devanagari,39,group-0020,"पूजा, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,136,ham,spam,0.6841168243709284,0.35,spam_probability,personal,devanagari,39,group-0020,"वैशाली, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,156,ham,spam,0.5828614461453641,0.35,spam_probability,personal,devanagari,39,group-0020,"अमित, मी फलटण ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,163,ham,spam,0.8445322544523851,0.35,spam_probability,personal,devanagari,39,group-0020,"राहुल, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,186,ham,spam,0.8445322544523851,0.35,spam_probability,personal,devanagari,39,group-0020,"वैशाली, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,193,ham,spam,0.7147866798310585,0.35,spam_probability,personal,devanagari,39,group-0020,"सागर, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,195,ham,spam,0.6965983114595111,0.35,spam_probability,personal,devanagari,39,group-0020,"अश्विनी, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,203,ham,spam,0.7147866798310585,0.35,spam_probability,personal,devanagari,39,group-0020,"सागर, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,247,ham,spam,0.8445322544523851,0.35,spam_probability,personal,devanagari,39,group-0020,"पूजा, मी पुणे ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,273,ham,spam,0.4451085632062294,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"BOI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_logistic_regression,281,ham,spam,0.8745699762640091,0.35,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹25,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_logistic_regression,305,ham,spam,0.6794940282192505,0.35,spam_probability,personal,devanagari,39,group-0020,"गणेश, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,328,ham,spam,0.38377329473975164,0.35,spam_probability,bank_alert,devanagari,47,group-0007,PNB: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+word_logistic_regression,342,ham,spam,0.4645561564065793,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"HDFC: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+word_logistic_regression,350,ham,spam,0.9444793148900743,0.35,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹5,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_logistic_regression,361,ham,spam,0.37079745613499127,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"BOI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+word_logistic_regression,369,ham,spam,0.8445322544523851,0.35,spam_probability,personal,devanagari,39,group-0020,"निलेश, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,401,ham,spam,0.8445322544523851,0.35,spam_probability,personal,devanagari,39,group-0020,"स्नेहा, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,417,ham,spam,0.463305594796377,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+word_logistic_regression,422,ham,spam,0.36434817584396456,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+word_logistic_regression,428,ham,spam,0.6841168243709284,0.35,spam_probability,personal,devanagari,39,group-0020,"राहुल, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,434,ham,spam,0.8380888645180541,0.35,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹12,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_logistic_regression,437,ham,spam,0.6713295469904803,0.35,spam_probability,personal,devanagari,39,group-0020,"स्नेहा, मी फलटण ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,459,ham,spam,0.6099640340760772,0.35,spam_probability,personal,devanagari,39,group-0020,"सागर, मी बारामती ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,470,ham,spam,0.45973256858615685,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_logistic_regression,483,ham,spam,0.59423724654443,0.35,spam_probability,personal,devanagari,39,group-0020,"गणेश, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,494,ham,spam,0.62181470549305,0.35,spam_probability,service,devanagari,55,group-0061,तुमचा रिचार्ज आज संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_logistic_regression,496,ham,spam,0.3809697832269618,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+word_logistic_regression,498,ham,spam,0.47265539912771776,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+word_logistic_regression,527,ham,spam,0.4675076278362082,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+word_logistic_regression,541,ham,spam,0.6013605707816231,0.35,spam_probability,service,devanagari,55,group-0061,तुमचा रिचार्ज परवा संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_logistic_regression,544,ham,spam,0.8445322544523851,0.35,spam_probability,personal,devanagari,39,group-0020,"पूजा, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,550,ham,spam,0.5692464603624258,0.35,spam_probability,service,devanagari,55,group-0061,तुमचा रिचार्ज सोमवारी संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_logistic_regression,559,ham,spam,0.4505485704861825,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"HDFC: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_logistic_regression,565,ham,spam,0.5814440220781797,0.35,spam_probability,service,devanagari,55,group-0061,तुमचा रिचार्ज शुक्रवारी संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_logistic_regression,584,ham,spam,0.6841168243709284,0.35,spam_probability,personal,devanagari,39,group-0020,"स्नेहा, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,588,ham,spam,0.5814440220781797,0.35,spam_probability,service,devanagari,55,group-0061,तुमचा रिचार्ज रविवारी संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_logistic_regression,626,ham,spam,0.8204782919426035,0.35,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹50,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_logistic_regression,674,ham,spam,0.8162942093738587,0.35,spam_probability,school_work,devanagari,60,group-0004,कॉलेजची फी ₹999 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.
+word_logistic_regression,677,ham,spam,0.36035170962517754,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"HDFC: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+word_logistic_regression,705,ham,spam,0.6713295469904803,0.35,spam_probability,personal,devanagari,39,group-0020,"राहुल, मी फलटण ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,739,ham,spam,0.8283565971377378,0.35,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹1,500 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_logistic_regression,748,ham,spam,0.37073728496877956,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+word_logistic_regression,749,ham,spam,0.3737067878202486,0.35,spam_probability,bank_alert,devanagari,47,group-0007,BOI: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+word_logistic_regression,755,ham,spam,0.8445322544523851,0.35,spam_probability,personal,devanagari,39,group-0020,"निलेश, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,757,ham,spam,0.6703733702878555,0.35,spam_probability,personal,devanagari,39,group-0020,"अमित, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,799,ham,spam,0.47297009276425983,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+word_logistic_regression,812,ham,spam,0.4593880029647211,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_logistic_regression,870,ham,spam,0.3799114457105874,0.35,spam_probability,bank_alert,devanagari,47,group-0007,HDFC: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+word_logistic_regression,881,ham,spam,0.5074485594868166,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹25,000 जमा झाले आहेत."
+word_logistic_regression,890,ham,spam,0.5542736654754947,0.35,spam_probability,service,devanagari,55,group-0061,तुमचा रिचार्ज उद्या संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_logistic_regression,901,ham,spam,0.8445322544523851,0.35,spam_probability,personal,devanagari,39,group-0020,"राहुल, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,924,ham,spam,0.39042158091080326,0.35,spam_probability,bank_alert,devanagari,47,group-0007,ICICI: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+word_logistic_regression,935,ham,spam,0.8445322544523851,0.35,spam_probability,personal,devanagari,39,group-0020,"पूजा, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,973,ham,spam,0.37856077974149527,0.35,spam_probability,bank_alert,devanagari,47,group-0007,AXIS: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+word_logistic_regression,982,ham,spam,0.8226995551946938,0.35,spam_probability,school_work,devanagari,60,group-0004,कॉलेजची फी ₹499 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.
+word_logistic_regression,987,ham,spam,0.3710907228112598,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+word_logistic_regression,998,ham,spam,0.6723732195231705,0.35,spam_probability,personal,devanagari,39,group-0020,"वैशाली, मी बारामती ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,1011,ham,spam,0.37383948680465545,0.35,spam_probability,bank_alert,devanagari,47,group-0007,BOI: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+word_logistic_regression,1013,ham,spam,0.8445322544523851,0.35,spam_probability,personal,devanagari,39,group-0020,"राहुल, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,1021,ham,spam,0.387318235946866,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+word_logistic_regression,1022,ham,spam,0.7147866798310585,0.35,spam_probability,personal,devanagari,39,group-0020,"सागर, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,1027,ham,spam,0.6965983114595111,0.35,spam_probability,personal,devanagari,39,group-0020,"अश्विनी, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,1041,ham,spam,0.3588829035996462,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+word_logistic_regression,1046,ham,spam,0.8445322544523851,0.35,spam_probability,personal,devanagari,39,group-0020,"वैशाली, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,1078,ham,spam,0.4491781378265262,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_logistic_regression,1094,ham,spam,0.8445322544523851,0.35,spam_probability,personal,devanagari,39,group-0020,"निलेश, मी पुणे ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_logistic_regression,1103,ham,spam,0.45376815010400495,0.35,spam_probability,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+char_logistic_regression,4,ham,spam,0.586999048314658,0.45,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹2,350 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+char_logistic_regression,7,ham,spam,0.5255694394069842,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+char_logistic_regression,16,ham,spam,0.5015378843789985,0.45,spam_probability,bank_alert,devanagari,47,group-0007,HDFC: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+char_logistic_regression,56,ham,spam,0.5500888213214289,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+char_logistic_regression,67,ham,spam,0.4789844566871254,0.45,spam_probability,bank_alert,devanagari,47,group-0007,ICICI: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+char_logistic_regression,273,ham,spam,0.6057031176400269,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"BOI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+char_logistic_regression,281,ham,spam,0.6806379310641021,0.45,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹25,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+char_logistic_regression,302,spam,ham,0.3994983571220199,0.45,spam_probability,electricity_scam,devanagari,16,group-0060,"प्रिय ग्राहक, मागील बिल अपडेट नसल्याने आज रात्री ९:३० वाजता वीज कापली जाईल. <PHONE> वर संपर्क करा"
+char_logistic_regression,328,ham,spam,0.5176986005905512,0.45,spam_probability,bank_alert,devanagari,47,group-0007,PNB: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+char_logistic_regression,342,ham,spam,0.5966719584695034,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"HDFC: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+char_logistic_regression,350,ham,spam,0.6731559148581253,0.45,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹5,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+char_logistic_regression,361,ham,spam,0.5601807550552915,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"BOI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+char_logistic_regression,417,ham,spam,0.5978779126503752,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+char_logistic_regression,422,ham,spam,0.5255790630980868,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+char_logistic_regression,434,ham,spam,0.654934835731019,0.45,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹12,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+char_logistic_regression,470,ham,spam,0.5681578949653556,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+char_logistic_regression,494,ham,spam,0.5104141812514851,0.45,spam_probability,service,devanagari,55,group-0061,तुमचा रिचार्ज आज संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+char_logistic_regression,496,ham,spam,0.5638731554984949,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+char_logistic_regression,498,ham,spam,0.611333863352427,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+char_logistic_regression,527,ham,spam,0.6119954738885944,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+char_logistic_regression,541,ham,spam,0.4712216397507097,0.45,spam_probability,service,devanagari,55,group-0061,तुमचा रिचार्ज परवा संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+char_logistic_regression,559,ham,spam,0.5927564646598564,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"HDFC: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+char_logistic_regression,626,ham,spam,0.6746185519831351,0.45,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹50,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+char_logistic_regression,674,ham,spam,0.587600189944518,0.45,spam_probability,school_work,devanagari,60,group-0004,कॉलेजची फी ₹999 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.
+char_logistic_regression,677,ham,spam,0.5109928759725422,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"HDFC: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+char_logistic_regression,739,ham,spam,0.6230132790142036,0.45,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹1,500 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+char_logistic_regression,748,ham,spam,0.5239026719307841,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+char_logistic_regression,749,ham,spam,0.5130398703891293,0.45,spam_probability,bank_alert,devanagari,47,group-0007,BOI: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+char_logistic_regression,799,ham,spam,0.5725154755706148,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+char_logistic_regression,812,ham,spam,0.6077293356537852,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+char_logistic_regression,870,ham,spam,0.502627912326572,0.45,spam_probability,bank_alert,devanagari,47,group-0007,HDFC: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+char_logistic_regression,881,ham,spam,0.6200035615809788,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹25,000 जमा झाले आहेत."
+char_logistic_regression,890,ham,spam,0.4682748994336523,0.45,spam_probability,service,devanagari,55,group-0061,तुमचा रिचार्ज उद्या संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+char_logistic_regression,924,ham,spam,0.479867342558232,0.45,spam_probability,bank_alert,devanagari,47,group-0007,ICICI: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+char_logistic_regression,973,ham,spam,0.5028845538130504,0.45,spam_probability,bank_alert,devanagari,47,group-0007,AXIS: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+char_logistic_regression,982,ham,spam,0.5879528427575759,0.45,spam_probability,school_work,devanagari,60,group-0004,कॉलेजची फी ₹499 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.
+char_logistic_regression,987,ham,spam,0.4888484354811586,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+char_logistic_regression,1011,ham,spam,0.5117942478064994,0.45,spam_probability,bank_alert,devanagari,47,group-0007,BOI: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+char_logistic_regression,1021,ham,spam,0.5626432423060943,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+char_logistic_regression,1041,ham,spam,0.5123008094238508,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+char_logistic_regression,1078,ham,spam,0.5939852029258732,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+char_logistic_regression,1103,ham,spam,0.6083914609883577,0.45,spam_probability,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_char_logistic_regression,4,ham,spam,0.7431289504492878,0.4,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹2,350 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_char_logistic_regression,7,ham,spam,0.45799409651854217,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+word_char_logistic_regression,16,ham,spam,0.4409790693274139,0.4,spam_probability,bank_alert,devanagari,47,group-0007,HDFC: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+word_char_logistic_regression,28,ham,spam,0.6808362623903713,0.4,spam_probability,personal,devanagari,39,group-0020,"प्रिया, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,56,ham,spam,0.4657672998486993,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+word_char_logistic_regression,67,ham,spam,0.43312889193229503,0.4,spam_probability,bank_alert,devanagari,47,group-0007,ICICI: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+word_char_logistic_regression,73,ham,spam,0.6859581012156397,0.4,spam_probability,personal,devanagari,39,group-0020,"पूजा, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,136,ham,spam,0.5583516978665576,0.4,spam_probability,personal,devanagari,39,group-0020,"वैशाली, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,156,ham,spam,0.49909551039688177,0.4,spam_probability,personal,devanagari,39,group-0020,"अमित, मी फलटण ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,163,ham,spam,0.6899016190340016,0.4,spam_probability,personal,devanagari,39,group-0020,"राहुल, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,186,ham,spam,0.6799568654573848,0.4,spam_probability,personal,devanagari,39,group-0020,"वैशाली, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,193,ham,spam,0.5816695301479077,0.4,spam_probability,personal,devanagari,39,group-0020,"सागर, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,195,ham,spam,0.5580611628529709,0.4,spam_probability,personal,devanagari,39,group-0020,"अश्विनी, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,203,ham,spam,0.5653327543258313,0.4,spam_probability,personal,devanagari,39,group-0020,"सागर, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,247,ham,spam,0.6811699800926976,0.4,spam_probability,personal,devanagari,39,group-0020,"पूजा, मी पुणे ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,273,ham,spam,0.5417399292662868,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"BOI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_char_logistic_regression,281,ham,spam,0.8314357306297603,0.4,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹25,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_char_logistic_regression,305,ham,spam,0.5311129500790126,0.4,spam_probability,personal,devanagari,39,group-0020,"गणेश, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,328,ham,spam,0.45276546057353423,0.4,spam_probability,bank_alert,devanagari,47,group-0007,PNB: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+word_char_logistic_regression,342,ham,spam,0.5440864179577205,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"HDFC: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+word_char_logistic_regression,350,ham,spam,0.8918475113955636,0.4,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹5,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_char_logistic_regression,361,ham,spam,0.46938502441602353,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"BOI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+word_char_logistic_regression,369,ham,spam,0.6676030522788398,0.4,spam_probability,personal,devanagari,39,group-0020,"निलेश, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,401,ham,spam,0.6695106844855231,0.4,spam_probability,personal,devanagari,39,group-0020,"स्नेहा, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,417,ham,spam,0.5438467202109984,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+word_char_logistic_regression,422,ham,spam,0.44536846141643,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+word_char_logistic_regression,428,ham,spam,0.5548089632112583,0.4,spam_probability,personal,devanagari,39,group-0020,"राहुल, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,434,ham,spam,0.795202948567207,0.4,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹12,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_char_logistic_regression,437,ham,spam,0.560100621314554,0.4,spam_probability,personal,devanagari,39,group-0020,"स्नेहा, मी फलटण ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,459,ham,spam,0.5052767149585911,0.4,spam_probability,personal,devanagari,39,group-0020,"सागर, मी बारामती ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,470,ham,spam,0.5262824276288648,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_char_logistic_regression,483,ham,spam,0.4840563303185219,0.4,spam_probability,personal,devanagari,39,group-0020,"गणेश, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,494,ham,spam,0.5867243399343144,0.4,spam_probability,service,devanagari,55,group-0061,तुमचा रिचार्ज आज संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_char_logistic_regression,496,ham,spam,0.4777939861982538,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+word_char_logistic_regression,498,ham,spam,0.5588595105303253,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+word_char_logistic_regression,527,ham,spam,0.5553580550957213,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+word_char_logistic_regression,541,ham,spam,0.5473888346646726,0.4,spam_probability,service,devanagari,55,group-0061,तुमचा रिचार्ज परवा संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_char_logistic_regression,544,ham,spam,0.6662092834306353,0.4,spam_probability,personal,devanagari,39,group-0020,"पूजा, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,550,ham,spam,0.4865307930860317,0.4,spam_probability,service,devanagari,55,group-0061,तुमचा रिचार्ज सोमवारी संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_char_logistic_regression,559,ham,spam,0.5368511947695749,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"HDFC: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_char_logistic_regression,565,ham,spam,0.48382424138470914,0.4,spam_probability,service,devanagari,55,group-0061,तुमचा रिचार्ज शुक्रवारी संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_char_logistic_regression,584,ham,spam,0.5526056459413589,0.4,spam_probability,personal,devanagari,39,group-0020,"स्नेहा, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,588,ham,spam,0.49527633121274994,0.4,spam_probability,service,devanagari,55,group-0061,तुमचा रिचार्ज रविवारी संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_char_logistic_regression,626,ham,spam,0.790088827526957,0.4,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹50,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_char_logistic_regression,674,ham,spam,0.755470535415764,0.4,spam_probability,school_work,devanagari,60,group-0004,कॉलेजची फी ₹999 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.
+word_char_logistic_regression,677,ham,spam,0.43434372063559457,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"HDFC: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+word_char_logistic_regression,705,ham,spam,0.5626325065786324,0.4,spam_probability,personal,devanagari,39,group-0020,"राहुल, मी फलटण ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,739,ham,spam,0.7773134929116049,0.4,spam_probability,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹1,500 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_char_logistic_regression,748,ham,spam,0.4495710939084362,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+word_char_logistic_regression,749,ham,spam,0.4439664941239162,0.4,spam_probability,bank_alert,devanagari,47,group-0007,BOI: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+word_char_logistic_regression,755,ham,spam,0.664206336149329,0.4,spam_probability,personal,devanagari,39,group-0020,"निलेश, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,757,ham,spam,0.523959149347549,0.4,spam_probability,personal,devanagari,39,group-0020,"अमित, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,799,ham,spam,0.5333791446227968,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+word_char_logistic_regression,812,ham,spam,0.5523534652002288,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_char_logistic_regression,870,ham,spam,0.44159110233700327,0.4,spam_probability,bank_alert,devanagari,47,group-0007,HDFC: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+word_char_logistic_regression,881,ham,spam,0.5835763193742171,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹25,000 जमा झाले आहेत."
+word_char_logistic_regression,890,ham,spam,0.5145618775529871,0.4,spam_probability,service,devanagari,55,group-0061,तुमचा रिचार्ज उद्या संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_char_logistic_regression,901,ham,spam,0.6708024434215979,0.4,spam_probability,personal,devanagari,39,group-0020,"राहुल, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,924,ham,spam,0.4336370050504318,0.4,spam_probability,bank_alert,devanagari,47,group-0007,ICICI: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+word_char_logistic_regression,935,ham,spam,0.6715045289370881,0.4,spam_probability,personal,devanagari,39,group-0020,"पूजा, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,973,ham,spam,0.44051490117052305,0.4,spam_probability,bank_alert,devanagari,47,group-0007,AXIS: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+word_char_logistic_regression,982,ham,spam,0.7602803207453959,0.4,spam_probability,school_work,devanagari,60,group-0004,कॉलेजची फी ₹499 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.
+word_char_logistic_regression,987,ham,spam,0.4270524721373363,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+word_char_logistic_regression,998,ham,spam,0.5524524890996008,0.4,spam_probability,personal,devanagari,39,group-0020,"वैशाली, मी बारामती ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,1011,ham,spam,0.44328204721100745,0.4,spam_probability,bank_alert,devanagari,47,group-0007,BOI: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+word_char_logistic_regression,1013,ham,spam,0.6728463809401719,0.4,spam_probability,personal,devanagari,39,group-0020,"राहुल, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,1021,ham,spam,0.48223411550433093,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+word_char_logistic_regression,1022,ham,spam,0.5617310039542962,0.4,spam_probability,personal,devanagari,39,group-0020,"सागर, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,1027,ham,spam,0.5394833069818842,0.4,spam_probability,personal,devanagari,39,group-0020,"अश्विनी, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,1041,ham,spam,0.4338081296196983,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+word_char_logistic_regression,1046,ham,spam,0.674539678178473,0.4,spam_probability,personal,devanagari,39,group-0020,"वैशाली, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,1078,ham,spam,0.5364839376688544,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_char_logistic_regression,1094,ham,spam,0.6767003983889415,0.4,spam_probability,personal,devanagari,39,group-0020,"निलेश, मी पुणे ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_logistic_regression,1103,ham,spam,0.5484144059571077,0.4,spam_probability,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_char_linear_svm,4,ham,spam,0.3924815870794789,-0.156,decision_function,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹2,350 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_char_linear_svm,7,ham,spam,-0.007222462693393772,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+word_char_linear_svm,16,ham,spam,-0.0058773581167361755,-0.156,decision_function,bank_alert,devanagari,47,group-0007,HDFC: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+word_char_linear_svm,28,ham,spam,0.2323434304933576,-0.156,decision_function,personal,devanagari,39,group-0020,"प्रिया, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,56,ham,spam,0.005653432299999761,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+word_char_linear_svm,67,ham,spam,-0.015207524554202378,-0.156,decision_function,bank_alert,devanagari,47,group-0007,ICICI: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+word_char_linear_svm,73,ham,spam,0.2346002904754445,-0.156,decision_function,personal,devanagari,39,group-0020,"पूजा, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,136,ham,spam,0.06031828067404921,-0.156,decision_function,personal,devanagari,39,group-0020,"वैशाली, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,156,ham,spam,0.005282197072957684,-0.156,decision_function,personal,devanagari,39,group-0020,"अमित, मी फलटण ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,163,ham,spam,0.24154051463516202,-0.156,decision_function,personal,devanagari,39,group-0020,"राहुल, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,186,ham,spam,0.22885325914302262,-0.156,decision_function,personal,devanagari,39,group-0020,"वैशाली, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,193,ham,spam,0.08835077353395876,-0.156,decision_function,personal,devanagari,39,group-0020,"सागर, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,195,ham,spam,0.07065196194111728,-0.156,decision_function,personal,devanagari,39,group-0020,"अश्विनी, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,203,ham,spam,0.07699278734051701,-0.156,decision_function,personal,devanagari,39,group-0020,"सागर, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,247,ham,spam,0.22453605284218403,-0.156,decision_function,personal,devanagari,39,group-0020,"पूजा, मी पुणे ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,273,ham,spam,0.08167794961564062,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"BOI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_char_linear_svm,281,ham,spam,0.40179038947526546,-0.156,decision_function,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹25,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_char_linear_svm,305,ham,spam,0.060127789414593735,-0.156,decision_function,personal,devanagari,39,group-0020,"गणेश, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,328,ham,spam,-0.0033123036539798867,-0.156,decision_function,bank_alert,devanagari,47,group-0007,PNB: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+word_char_linear_svm,342,ham,spam,0.05895987488989313,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"HDFC: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+word_char_linear_svm,350,ham,spam,0.6137831312093325,-0.156,decision_function,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹5,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_char_linear_svm,361,ham,spam,0.01749873792597384,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"BOI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+word_char_linear_svm,369,ham,spam,0.22078661917233922,-0.156,decision_function,personal,devanagari,39,group-0020,"निलेश, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,401,ham,spam,0.22855657675540564,-0.156,decision_function,personal,devanagari,39,group-0020,"स्नेहा, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,417,ham,spam,0.06254290303950555,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+word_char_linear_svm,422,ham,spam,-0.0016850893521440646,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+word_char_linear_svm,428,ham,spam,0.0629572190871846,-0.156,decision_function,personal,devanagari,39,group-0020,"राहुल, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,434,ham,spam,0.36613503892280597,-0.156,decision_function,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹12,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_char_linear_svm,437,ham,spam,0.06439938612123292,-0.156,decision_function,personal,devanagari,39,group-0020,"स्नेहा, मी फलटण ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,459,ham,spam,0.013541465712647305,-0.156,decision_function,personal,devanagari,39,group-0020,"सागर, मी बारामती ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,470,ham,spam,0.053652538576869246,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_char_linear_svm,483,ham,spam,-0.009394131626097035,-0.156,decision_function,personal,devanagari,39,group-0020,"गणेश, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,494,ham,spam,0.09329527853889663,-0.156,decision_function,service,devanagari,55,group-0061,तुमचा रिचार्ज आज संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_char_linear_svm,496,ham,spam,0.008487746567726162,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+word_char_linear_svm,498,ham,spam,0.06940912079665118,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+word_char_linear_svm,527,ham,spam,0.06619658270511103,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+word_char_linear_svm,541,ham,spam,0.05075430874391684,-0.156,decision_function,service,devanagari,55,group-0061,तुमचा रिचार्ज परवा संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_char_linear_svm,544,ham,spam,0.22899366161036117,-0.156,decision_function,personal,devanagari,39,group-0020,"पूजा, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,550,ham,spam,0.02180536923855686,-0.156,decision_function,service,devanagari,55,group-0061,तुमचा रिचार्ज सोमवारी संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_char_linear_svm,559,ham,spam,0.06499409370000298,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"HDFC: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_char_linear_svm,565,ham,spam,0.03920497318843691,-0.156,decision_function,service,devanagari,55,group-0061,तुमचा रिचार्ज शुक्रवारी संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_char_linear_svm,584,ham,spam,0.055124702671705716,-0.156,decision_function,personal,devanagari,39,group-0020,"स्नेहा, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,588,ham,spam,0.047552637343164395,-0.156,decision_function,service,devanagari,55,group-0061,तुमचा रिचार्ज रविवारी संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_char_linear_svm,626,ham,spam,0.3636419001855882,-0.156,decision_function,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹50,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_char_linear_svm,674,ham,spam,0.3994011783128719,-0.156,decision_function,school_work,devanagari,60,group-0004,कॉलेजची फी ₹999 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.
+word_char_linear_svm,677,ham,spam,-0.008003949490016038,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"HDFC: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+word_char_linear_svm,705,ham,spam,0.07277528529024141,-0.156,decision_function,personal,devanagari,39,group-0020,"राहुल, मी फलटण ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,739,ham,spam,0.40291181627171635,-0.156,decision_function,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹1,500 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+word_char_linear_svm,748,ham,spam,0.0018265732313010874,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+word_char_linear_svm,749,ham,spam,0.005625173637690606,-0.156,decision_function,bank_alert,devanagari,47,group-0007,BOI: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+word_char_linear_svm,755,ham,spam,0.2198164167722796,-0.156,decision_function,personal,devanagari,39,group-0020,"निलेश, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,757,ham,spam,0.05649114119373877,-0.156,decision_function,personal,devanagari,39,group-0020,"अमित, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,799,ham,spam,0.047498680213240774,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+word_char_linear_svm,812,ham,spam,0.07523961884343006,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_char_linear_svm,870,ham,spam,-0.009760594476472262,-0.156,decision_function,bank_alert,devanagari,47,group-0007,HDFC: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+word_char_linear_svm,881,ham,spam,0.07788511022575106,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹25,000 जमा झाले आहेत."
+word_char_linear_svm,890,ham,spam,0.020758845217210276,-0.156,decision_function,service,devanagari,55,group-0061,तुमचा रिचार्ज उद्या संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+word_char_linear_svm,901,ham,spam,0.23551942852578456,-0.156,decision_function,personal,devanagari,39,group-0020,"राहुल, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,924,ham,spam,-0.01909688941569951,-0.156,decision_function,bank_alert,devanagari,47,group-0007,ICICI: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+word_char_linear_svm,935,ham,spam,0.22362229509229414,-0.156,decision_function,personal,devanagari,39,group-0020,"पूजा, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,973,ham,spam,-0.002067556130972703,-0.156,decision_function,bank_alert,devanagari,47,group-0007,AXIS: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+word_char_linear_svm,982,ham,spam,0.39905868276945844,-0.156,decision_function,school_work,devanagari,60,group-0004,कॉलेजची फी ₹499 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.
+word_char_linear_svm,987,ham,spam,-0.01676180782205111,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+word_char_linear_svm,998,ham,spam,0.07327458379598134,-0.156,decision_function,personal,devanagari,39,group-0020,"वैशाली, मी बारामती ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,1011,ham,spam,0.009478240215829548,-0.156,decision_function,bank_alert,devanagari,47,group-0007,BOI: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+word_char_linear_svm,1013,ham,spam,0.22972353931658196,-0.156,decision_function,personal,devanagari,39,group-0020,"राहुल, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,1021,ham,spam,0.012163185656601072,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+word_char_linear_svm,1022,ham,spam,0.07621705929967593,-0.156,decision_function,personal,devanagari,39,group-0020,"सागर, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,1027,ham,spam,0.05958426621201768,-0.156,decision_function,personal,devanagari,39,group-0020,"अश्विनी, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,1041,ham,spam,-0.00427495522847654,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+word_char_linear_svm,1046,ham,spam,0.23376548558483345,-0.156,decision_function,personal,devanagari,39,group-0020,"वैशाली, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,1078,ham,spam,0.06872588468115254,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+word_char_linear_svm,1094,ham,spam,0.2216023168270243,-0.156,decision_function,personal,devanagari,39,group-0020,"निलेश, मी पुणे ला निघालो आहे. पोहोचल्यावर फोन करतो."
+word_char_linear_svm,1103,ham,spam,0.07191856509202876,-0.156,decision_function,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+existing_sms_spam_baseline,7,ham,spam,,,decision_function,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+existing_sms_spam_baseline,128,spam,ham,,,decision_function,investment_betting,devanagari,27,group-0044,"शेअर मार्केट टिप्स मोफत! रोज ₹25,000 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>"
+existing_sms_spam_baseline,164,spam,ham,,,decision_function,investment_betting,devanagari,27,group-0044,शेअर मार्केट टिप्स मोफत! रोज ₹999 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>
+existing_sms_spam_baseline,168,spam,ham,,,decision_function,kyc_phishing,devanagari,13,group-0050,ICICI अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>
+existing_sms_spam_baseline,173,spam,ham,,,decision_function,investment_betting,devanagari,27,group-0044,"शेअर मार्केट टिप्स मोफत! रोज ₹5,000 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>"
+existing_sms_spam_baseline,273,ham,spam,,,decision_function,bank_alert,devanagari,47,group-0007,"BOI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+existing_sms_spam_baseline,302,spam,ham,,,decision_function,electricity_scam,devanagari,16,group-0060,"प्रिय ग्राहक, मागील बिल अपडेट नसल्याने आज रात्री ९:३० वाजता वीज कापली जाईल. <PHONE> वर संपर्क करा"
+existing_sms_spam_baseline,342,ham,spam,,,decision_function,bank_alert,devanagari,47,group-0007,"HDFC: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+existing_sms_spam_baseline,350,ham,spam,,,decision_function,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹5,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+existing_sms_spam_baseline,358,spam,ham,,,decision_function,job_scam,devanagari,24,group-0045,"सांगली येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>"
+existing_sms_spam_baseline,361,ham,spam,,,decision_function,bank_alert,devanagari,47,group-0007,"BOI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+existing_sms_spam_baseline,417,ham,spam,,,decision_function,bank_alert,devanagari,47,group-0007,"AXIS: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+existing_sms_spam_baseline,434,ham,spam,,,decision_function,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹12,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+existing_sms_spam_baseline,457,spam,ham,,,decision_function,job_scam,devanagari,24,group-0045,"पुणे येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹2,350. संपर्क <PHONE>"
+existing_sms_spam_baseline,460,spam,ham,,,decision_function,job_scam,devanagari,24,group-0045,"सोलापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>"
+existing_sms_spam_baseline,470,ham,spam,,,decision_function,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+existing_sms_spam_baseline,496,ham,spam,,,decision_function,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+existing_sms_spam_baseline,498,ham,spam,,,decision_function,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+existing_sms_spam_baseline,521,spam,ham,,,decision_function,job_scam,devanagari,24,group-0045,"फलटण येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>"
+existing_sms_spam_baseline,527,ham,spam,,,decision_function,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+existing_sms_spam_baseline,559,ham,spam,,,decision_function,bank_alert,devanagari,47,group-0007,"HDFC: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+existing_sms_spam_baseline,566,spam,ham,,,decision_function,job_scam,devanagari,24,group-0045,"सोलापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹2,350. संपर्क <PHONE>"
+existing_sms_spam_baseline,626,ham,spam,,,decision_function,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹50,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+existing_sms_spam_baseline,633,spam,ham,,,decision_function,kyc_phishing,devanagari,13,group-0050,HDFC अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>
+existing_sms_spam_baseline,662,spam,ham,,,decision_function,investment_betting,devanagari,27,group-0044,"शेअर मार्केट टिप्स मोफत! रोज ₹12,000 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>"
+existing_sms_spam_baseline,739,ham,spam,,,decision_function,school_work,devanagari,60,group-0004,"कॉलेजची फी ₹1,500 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+existing_sms_spam_baseline,762,spam,ham,,,decision_function,kyc_phishing,devanagari,13,group-0050,BOI अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>
+existing_sms_spam_baseline,798,spam,ham,,,decision_function,promotion,devanagari,35,group-0065,"नवीन कोर्स सुरू, ५०% फी माफी! मर्यादित जागा. नोंदणी <URL>"
+existing_sms_spam_baseline,799,ham,spam,,,decision_function,bank_alert,devanagari,47,group-0007,"ICICI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+existing_sms_spam_baseline,800,spam,ham,,,decision_function,investment_betting,devanagari,27,group-0044,शेअर मार्केट टिप्स मोफत! रोज ₹499 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>
+existing_sms_spam_baseline,812,ham,spam,,,decision_function,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+existing_sms_spam_baseline,857,spam,ham,,,decision_function,kyc_phishing,devanagari,13,group-0050,PNB अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>
+existing_sms_spam_baseline,858,spam,ham,,,decision_function,kyc_phishing,devanagari,13,group-0050,SBI अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>
+existing_sms_spam_baseline,878,spam,ham,,,decision_function,kyc_phishing,devanagari,13,group-0050,AXIS अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>
+existing_sms_spam_baseline,887,spam,ham,,,decision_function,job_scam,devanagari,24,group-0045,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹2,350. संपर्क <PHONE>"
+existing_sms_spam_baseline,903,spam,ham,,,decision_function,job_scam,devanagari,24,group-0045,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹999. संपर्क <PHONE>"
+existing_sms_spam_baseline,928,spam,ham,,,decision_function,job_scam,devanagari,24,group-0045,"कोल्हापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹999. संपर्क <PHONE>"
+existing_sms_spam_baseline,1018,spam,ham,,,decision_function,job_scam,devanagari,24,group-0045,"फलटण येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹999. संपर्क <PHONE>"
+existing_sms_spam_baseline,1021,ham,spam,,,decision_function,bank_alert,devanagari,47,group-0007,"SBI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+existing_sms_spam_baseline,1033,spam,ham,,,decision_function,job_scam,devanagari,24,group-0045,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>"
+existing_sms_spam_baseline,1057,spam,ham,,,decision_function,investment_betting,devanagari,27,group-0044,"शेअर मार्केट टिप्स मोफत! रोज ₹1,500 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>"
+existing_sms_spam_baseline,1080,spam,ham,,,decision_function,investment_betting,devanagari,27,group-0044,"शेअर मार्केट टिप्स मोफत! रोज ₹2,350 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>"
+existing_sms_spam_baseline,1103,ham,spam,,,decision_function,bank_alert,devanagari,47,group-0007,"PNB: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."

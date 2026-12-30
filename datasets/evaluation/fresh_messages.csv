@@ -1,0 +1,5 @@
+text,label,language,scenario_id,source
+"Your library book is due on Friday.",safe,english,library_001,synthetic
+"Your parcel is ready for pickup at the reception desk.",safe,english,parcel_001,synthetic
+"Your account will be closed unless you verify your details immediately using this link.",scam,english,account_001,synthetic
+"Congratulations! You won a prize. Pay a processing fee to claim it.",scam,english,prize_001,synthetic

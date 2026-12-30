@@ -1,0 +1,85 @@
+{
+  "input_path": "C:\\Users\\Rushikesh Kasane\\CyberSOS\\datasets\\evaluation\\fresh_messages.csv",
+  "encoding": "UTF-8",
+  "rows_before_cleaning": 4,
+  "rows_eligible_for_both_models": 4,
+  "rows_excluded": 0,
+  "required_missing_or_empty_values": {
+    "text": 0,
+    "label": 0,
+    "language": 0
+  },
+  "missing_values_by_column": {
+    "text": 0,
+    "label": 0,
+    "language": 0,
+    "scenario_id": 0,
+    "source": 0
+  },
+  "duplicate_normalized_text_groups": 0,
+  "duplicate_rows_beyond_first": 0,
+  "conflicting_normalized_text_groups": 0,
+  "same_label_duplicate_rows_excluded": 0,
+  "unmapped_label_counts": {},
+  "raw_label_counts": {
+    "safe": 2,
+    "scam": 2
+  },
+  "eligible_label_counts": {
+    "legitimate": 2,
+    "scam": 2
+  },
+  "eligible_language_counts": {
+    "English": 4
+  },
+  "scenario_id_column_present": true,
+  "eligible_rows_missing_scenario_id": 0,
+  "eligible_scenario_id_count": 4,
+  "label_mapping": {
+    "legitimate": [
+      "legitimate",
+      "safe"
+    ],
+    "scam": [
+      "scam",
+      "scam / fraud",
+      "scam/fraud"
+    ],
+    "spam_ham_conversion": false
+  },
+  "eligible_source_counts": {
+    "synthetic": 4
+  },
+  "eligible_data_type_counts": null,
+  "exact_text_overlap_with_model_data": {
+    "experimental_train": {
+      "source_rows": 69375,
+      "test_rows_with_exact_normalized_text_overlap": 0,
+      "unique_overlapping_texts": 0
+    },
+    "experimental_validation": {
+      "source_rows": 8192,
+      "test_rows_with_exact_normalized_text_overlap": 0,
+      "unique_overlapping_texts": 0
+    },
+    "candidate_base_training": {
+      "source_rows": 50520,
+      "test_rows_with_exact_normalized_text_overlap": 0,
+      "unique_overlapping_texts": 0
+    },
+    "candidate_grouped_validation": {
+      "source_rows": 4083,
+      "test_rows_with_exact_normalized_text_overlap": 0,
+      "unique_overlapping_texts": 0
+    },
+    "candidate_synthetic_seed_training": {
+      "source_rows": 80,
+      "test_rows_with_exact_normalized_text_overlap": 0,
+      "unique_overlapping_texts": 0
+    }
+  },
+  "provenance_limitations": [
+    "The input has no source and/or data_type metadata, so real-message provenance cannot be independently verified.",
+    "Overlap detection compares exact text after Unicode NFKC, case-folding, and whitespace normalization; it does not detect paraphrases."
+  ]
+}

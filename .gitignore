@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.venv-ml/
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Keep required datasets and model artifacts in Git
+# Exclude temporary files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Keep dataset folder structure
+!datasets/raw/.gitkeep
+!datasets/processed/.gitkeep
+
+# Temporary Excel files
+~$*
+
+.venv-ml/

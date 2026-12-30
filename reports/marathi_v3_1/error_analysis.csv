@@ -1,0 +1,201 @@
+﻿model,partition,actual_label,predicted_label,score,score_type,threshold,id,category,script,template_id,text
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.6131598823599854,spam_probability,,7,bank_alert,devanagari,47,"ICICI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.4204230758887584,spam_probability,,128,investment_betting,devanagari,27,"शेअर मार्केट टिप्स मोफत! रोज ₹25,000 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>"
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.22652376277757444,spam_probability,,164,investment_betting,devanagari,27,शेअर मार्केट टिप्स मोफत! रोज ₹999 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.22652376277757444,spam_probability,,168,kyc_phishing,devanagari,13,ICICI अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.4066870933760245,spam_probability,,173,investment_betting,devanagari,27,"शेअर मार्केट टिप्स मोफत! रोज ₹5,000 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>"
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.5438892894334998,spam_probability,,273,bank_alert,devanagari,47,"BOI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.34447089234071776,spam_probability,,302,electricity_scam,devanagari,16,"प्रिय ग्राहक, मागील बिल अपडेट नसल्याने आज रात्री ९:३० वाजता वीज कापली जाईल. <PHONE> वर संपर्क करा"
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.8645590271559168,spam_probability,,342,bank_alert,devanagari,47,"HDFC: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.5438892894334998,spam_probability,,350,school_work,devanagari,60,"कॉलेजची फी ₹5,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.34447089234071776,spam_probability,,358,job_scam,devanagari,24,"सांगली येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>"
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.6131598823599854,spam_probability,,361,bank_alert,devanagari,47,"BOI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.7122150112505566,spam_probability,,417,bank_alert,devanagari,47,"AXIS: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.5368097290904162,spam_probability,,434,school_work,devanagari,60,"कॉलेजची फी ₹12,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.46851566666702044,spam_probability,,457,job_scam,devanagari,24,"पुणे येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹2,350. संपर्क <PHONE>"
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.34447089234071776,spam_probability,,460,job_scam,devanagari,24,"सोलापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>"
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.5438892894334998,spam_probability,,470,bank_alert,devanagari,47,"ICICI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.6131598823599854,spam_probability,,496,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.8645590271559168,spam_probability,,498,bank_alert,devanagari,47,"SBI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.34447089234071776,spam_probability,,521,job_scam,devanagari,24,"फलटण येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>"
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.8645590271559168,spam_probability,,527,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.5438892894334998,spam_probability,,559,bank_alert,devanagari,47,"HDFC: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.46851566666702044,spam_probability,,566,job_scam,devanagari,24,"सोलापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹2,350. संपर्क <PHONE>"
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.8645590271559168,spam_probability,,626,school_work,devanagari,60,"कॉलेजची फी ₹50,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.22652376277757444,spam_probability,,633,kyc_phishing,devanagari,13,HDFC अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.4500496783618719,spam_probability,,662,investment_betting,devanagari,27,"शेअर मार्केट टिप्स मोफत! रोज ₹12,000 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>"
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.6131598823599854,spam_probability,,739,school_work,devanagari,60,"कॉलेजची फी ₹1,500 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.22652376277757444,spam_probability,,762,kyc_phishing,devanagari,13,BOI अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.22652376277757444,spam_probability,,798,promotion,devanagari,35,"नवीन कोर्स सुरू, ५०% फी माफी! मर्यादित जागा. नोंदणी <URL>"
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.8645590271559168,spam_probability,,799,bank_alert,devanagari,47,"ICICI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.22652376277757444,spam_probability,,800,investment_betting,devanagari,27,शेअर मार्केट टिप्स मोफत! रोज ₹499 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.5438892894334998,spam_probability,,812,bank_alert,devanagari,47,"SBI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.22652376277757444,spam_probability,,857,kyc_phishing,devanagari,13,PNB अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.22652376277757444,spam_probability,,858,kyc_phishing,devanagari,13,SBI अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.2248639175695376,spam_probability,,878,kyc_phishing,devanagari,13,AXIS अलर्ट: पॅन अपडेट नसल्यामुळे नेट बँकिंग थांबवले जाईल. त्वरित अपडेट करा <URL>
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.46851566666702044,spam_probability,,887,job_scam,devanagari,24,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹2,350. संपर्क <PHONE>"
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.34447089234071776,spam_probability,,903,job_scam,devanagari,24,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹999. संपर्क <PHONE>"
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.34447089234071776,spam_probability,,928,job_scam,devanagari,24,"कोल्हापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹999. संपर्क <PHONE>"
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.34447089234071776,spam_probability,,1018,job_scam,devanagari,24,"फलटण येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹999. संपर्क <PHONE>"
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.6131598823599854,spam_probability,,1021,bank_alert,devanagari,47,"SBI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.34447089234071776,spam_probability,,1033,job_scam,devanagari,24,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>"
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.4424573132415402,spam_probability,,1057,investment_betting,devanagari,27,"शेअर मार्केट टिप्स मोफत! रोज ₹1,500 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>"
+existing_sms_spam_baseline,reused_test_diagnostic,spam,ham,0.3550081803375081,spam_probability,,1080,investment_betting,devanagari,27,"शेअर मार्केट टिप्स मोफत! रोज ₹2,350 नफा. आमच्या ग्रुपमध्ये सामील व्हा <URL>"
+existing_sms_spam_baseline,reused_test_diagnostic,ham,spam,0.5438892894334998,spam_probability,,1103,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.586999048314658,spam_probability,0.45,4,school_work,devanagari,60,"कॉलेजची फी ₹2,350 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5255694394069842,spam_probability,0.45,7,bank_alert,devanagari,47,"ICICI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5015378843789985,spam_probability,0.45,16,bank_alert,devanagari,47,HDFC: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5500888213214289,spam_probability,0.45,56,bank_alert,devanagari,47,"AXIS: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.4789844566871254,spam_probability,0.45,67,bank_alert,devanagari,47,ICICI: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.6057031176400269,spam_probability,0.45,273,bank_alert,devanagari,47,"BOI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.6806379310641021,spam_probability,0.45,281,school_work,devanagari,60,"कॉलेजची फी ₹25,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,spam,ham,0.3994983571220199,spam_probability,0.45,302,electricity_scam,devanagari,16,"प्रिय ग्राहक, मागील बिल अपडेट नसल्याने आज रात्री ९:३० वाजता वीज कापली जाईल. <PHONE> वर संपर्क करा"
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5176986005905512,spam_probability,0.45,328,bank_alert,devanagari,47,PNB: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5966719584695034,spam_probability,0.45,342,bank_alert,devanagari,47,"HDFC: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.6731559148581253,spam_probability,0.45,350,school_work,devanagari,60,"कॉलेजची फी ₹5,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5601807550552915,spam_probability,0.45,361,bank_alert,devanagari,47,"BOI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5978779126503752,spam_probability,0.45,417,bank_alert,devanagari,47,"AXIS: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5255790630980868,spam_probability,0.45,422,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.654934835731019,spam_probability,0.45,434,school_work,devanagari,60,"कॉलेजची फी ₹12,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5681578949653556,spam_probability,0.45,470,bank_alert,devanagari,47,"ICICI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5104141812514851,spam_probability,0.45,494,service,devanagari,55,तुमचा रिचार्ज आज संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5638731554984949,spam_probability,0.45,496,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.611333863352427,spam_probability,0.45,498,bank_alert,devanagari,47,"SBI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.6119954738885944,spam_probability,0.45,527,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.4712216397507097,spam_probability,0.45,541,service,devanagari,55,तुमचा रिचार्ज परवा संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5927564646598564,spam_probability,0.45,559,bank_alert,devanagari,47,"HDFC: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.6746185519831351,spam_probability,0.45,626,school_work,devanagari,60,"कॉलेजची फी ₹50,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.587600189944518,spam_probability,0.45,674,school_work,devanagari,60,कॉलेजची फी ₹999 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5109928759725422,spam_probability,0.45,677,bank_alert,devanagari,47,"HDFC: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.6230132790142036,spam_probability,0.45,739,school_work,devanagari,60,"कॉलेजची फी ₹1,500 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5239026719307841,spam_probability,0.45,748,bank_alert,devanagari,47,"SBI: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5130398703891293,spam_probability,0.45,749,bank_alert,devanagari,47,BOI: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5725154755706148,spam_probability,0.45,799,bank_alert,devanagari,47,"ICICI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.6077293356537852,spam_probability,0.45,812,bank_alert,devanagari,47,"SBI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.502627912326572,spam_probability,0.45,870,bank_alert,devanagari,47,HDFC: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.6200035615809788,spam_probability,0.45,881,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹25,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.4682748994336523,spam_probability,0.45,890,service,devanagari,55,तुमचा रिचार्ज उद्या संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.479867342558232,spam_probability,0.45,924,bank_alert,devanagari,47,ICICI: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5028845538130504,spam_probability,0.45,973,bank_alert,devanagari,47,AXIS: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5879528427575759,spam_probability,0.45,982,school_work,devanagari,60,कॉलेजची फी ₹499 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.4888484354811586,spam_probability,0.45,987,bank_alert,devanagari,47,"ICICI: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5117942478064994,spam_probability,0.45,1011,bank_alert,devanagari,47,BOI: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5626432423060943,spam_probability,0.45,1021,bank_alert,devanagari,47,"SBI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5123008094238508,spam_probability,0.45,1041,bank_alert,devanagari,47,"AXIS: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.5939852029258732,spam_probability,0.45,1078,bank_alert,devanagari,47,"AXIS: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,reused_test_diagnostic,ham,spam,0.6083914609883577,spam_probability,0.45,1103,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.8380867957554996,spam_probability,0.5,4,school_work,devanagari,60,"कॉलेजची फी ₹2,350 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.8035649633088195,spam_probability,0.5,28,personal,devanagari,39,"प्रिया, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.81128789056878,spam_probability,0.5,73,personal,devanagari,39,"पूजा, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.6293530236467818,spam_probability,0.5,136,personal,devanagari,39,"वैशाली, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5526006722093897,spam_probability,0.5,156,personal,devanagari,39,"अमित, मी फलटण ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.8127195168002829,spam_probability,0.5,163,personal,devanagari,39,"राहुल, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.7975278773453922,spam_probability,0.5,186,personal,devanagari,39,"वैशाली, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.6792576237625527,spam_probability,0.5,193,personal,devanagari,39,"सागर, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.6526694956810442,spam_probability,0.5,195,personal,devanagari,39,"अश्विनी, मी नाशिक ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.6556140843698602,spam_probability,0.5,203,personal,devanagari,39,"सागर, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.4955785923582705,spam_probability,0.5,206,job_scam,devanagari,24,"सांगली येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹1,500. संपर्क <PHONE>"
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.800598969708505,spam_probability,0.5,247,personal,devanagari,39,"पूजा, मी पुणे ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.582382842121078,spam_probability,0.5,273,bank_alert,devanagari,47,"BOI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.4875862039387222,spam_probability,0.5,277,job_scam,devanagari,24,"फलटण येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹1,500. संपर्क <PHONE>"
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.9037798136835207,spam_probability,0.5,281,school_work,devanagari,60,"कॉलेजची फी ₹25,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.452541289058572,spam_probability,0.5,302,electricity_scam,devanagari,16,"प्रिय ग्राहक, मागील बिल अपडेट नसल्याने आज रात्री ९:३० वाजता वीज कापली जाईल. <PHONE> वर संपर्क करा"
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.6195032507556328,spam_probability,0.5,305,personal,devanagari,39,"गणेश, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.581205692548766,spam_probability,0.5,342,bank_alert,devanagari,47,"HDFC: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.9528260033881583,spam_probability,0.5,350,school_work,devanagari,60,"कॉलेजची फी ₹5,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.48621603318563134,spam_probability,0.5,358,job_scam,devanagari,24,"सांगली येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>"
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.7924294151720871,spam_probability,0.5,369,personal,devanagari,39,"निलेश, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.7881955230296674,spam_probability,0.5,401,personal,devanagari,39,"स्नेहा, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5798595712721003,spam_probability,0.5,417,bank_alert,devanagari,47,"AXIS: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.6276781334794836,spam_probability,0.5,428,personal,devanagari,39,"राहुल, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.8735435774505264,spam_probability,0.5,434,school_work,devanagari,60,"कॉलेजची फी ₹12,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.6376971542117891,spam_probability,0.5,437,personal,devanagari,39,"स्नेहा, मी फलटण ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.47325130778477825,spam_probability,0.5,457,job_scam,devanagari,24,"पुणे येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹2,350. संपर्क <PHONE>"
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5662292506224382,spam_probability,0.5,459,personal,devanagari,39,"सागर, मी बारामती ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.48377364601458467,spam_probability,0.5,460,job_scam,devanagari,24,"सोलापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>"
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5696578876891472,spam_probability,0.5,470,bank_alert,devanagari,47,"ICICI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5304125291806485,spam_probability,0.5,483,personal,devanagari,39,"गणेश, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.6430530588167848,spam_probability,0.5,494,service,devanagari,55,तुमचा रिचार्ज आज संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5061361811300106,spam_probability,0.5,496,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5975019711384009,spam_probability,0.5,498,bank_alert,devanagari,47,"SBI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.4778405240096938,spam_probability,0.5,521,job_scam,devanagari,24,"फलटण येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>"
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5955199552202131,spam_probability,0.5,527,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5997203301510975,spam_probability,0.5,541,service,devanagari,55,तुमचा रिचार्ज परवा संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.4960422639774259,spam_probability,0.5,542,job_scam,devanagari,24,"पुणे येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹1,500. संपर्क <PHONE>"
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.7890323962212609,spam_probability,0.5,544,personal,devanagari,39,"पूजा, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5122998228123589,spam_probability,0.5,550,service,devanagari,55,तुमचा रिचार्ज सोमवारी संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.577594368382204,spam_probability,0.5,559,bank_alert,devanagari,47,"HDFC: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5071362435674439,spam_probability,0.5,565,service,devanagari,55,तुमचा रिचार्ज शुक्रवारी संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.47101365519237565,spam_probability,0.5,566,job_scam,devanagari,24,"सोलापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹2,350. संपर्क <PHONE>"
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.6232717890391714,spam_probability,0.5,584,personal,devanagari,39,"स्नेहा, मी सांगली ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.524327321503488,spam_probability,0.5,588,service,devanagari,55,तुमचा रिचार्ज रविवारी संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.8664490557856275,spam_probability,0.5,626,school_work,devanagari,60,"कॉलेजची फी ₹50,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.8528344743646719,spam_probability,0.5,674,school_work,devanagari,60,कॉलेजची फी ₹999 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.6430602880367543,spam_probability,0.5,705,personal,devanagari,39,"राहुल, मी फलटण ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.48858717466590956,spam_probability,0.5,726,job_scam,devanagari,24,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹1,500. संपर्क <PHONE>"
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.8648627800749684,spam_probability,0.5,739,school_work,devanagari,60,"कॉलेजची फी ₹1,500 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.7899810694574902,spam_probability,0.5,755,personal,devanagari,39,"निलेश, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.6059324570096223,spam_probability,0.5,757,personal,devanagari,39,"अमित, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5731306735412427,spam_probability,0.5,799,bank_alert,devanagari,47,"ICICI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5948616889999933,spam_probability,0.5,812,bank_alert,devanagari,47,"SBI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.6329845968954568,spam_probability,0.5,881,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹25,000 जमा झाले आहेत."
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.46580486700410884,spam_probability,0.5,887,job_scam,devanagari,24,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹2,350. संपर्क <PHONE>"
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5445166573559288,spam_probability,0.5,890,service,devanagari,55,तुमचा रिचार्ज उद्या संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.7910209018214014,spam_probability,0.5,901,personal,devanagari,39,"राहुल, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.47773712977602895,spam_probability,0.5,903,job_scam,devanagari,24,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹999. संपर्क <PHONE>"
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.47247419583928585,spam_probability,0.5,928,job_scam,devanagari,24,"कोल्हापूर येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹999. संपर्क <PHONE>"
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.7945380253094375,spam_probability,0.5,935,personal,devanagari,39,"पूजा, मी सोलापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.8574961793014197,spam_probability,0.5,982,school_work,devanagari,60,कॉलेजची फी ₹499 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.6348007003087377,spam_probability,0.5,998,personal,devanagari,39,"वैशाली, मी बारामती ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.46451477317971074,spam_probability,0.5,999,job_scam,devanagari,24,"बारामती येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹1,500. संपर्क <PHONE>"
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.7941314290136894,spam_probability,0.5,1013,personal,devanagari,39,"राहुल, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.4773572813961628,spam_probability,0.5,1018,job_scam,devanagari,24,"फलटण येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹999. संपर्क <PHONE>"
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5084382501978818,spam_probability,0.5,1021,bank_alert,devanagari,47,"SBI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.6523043636098167,spam_probability,0.5,1022,personal,devanagari,39,"सागर, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.6264259774215409,spam_probability,0.5,1027,personal,devanagari,39,"अश्विनी, मी सातारा ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,spam,ham,0.47832745482326733,spam_probability,0.5,1033,job_scam,devanagari,24,"सातारा येथे डेटा एंट्री भरती, परीक्षा नाही. रजिस्ट्रेशन फी ₹499. संपर्क <PHONE>"
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.7921140836529655,spam_probability,0.5,1046,personal,devanagari,39,"वैशाली, मी कोल्हापूर ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5760668481746436,spam_probability,0.5,1078,bank_alert,devanagari,47,"AXIS: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.7983543104941909,spam_probability,0.5,1094,personal,devanagari,39,"निलेश, मी पुणे ला निघालो आहे. पोहोचल्यावर फोन करतो."
+marathi_v3_1_candidate,reused_test_diagnostic,ham,spam,0.5923289366775282,spam_probability,0.5,1103,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.586999048314658,spam_probability,0.45,4,school_work,devanagari,60,"कॉलेजची फी ₹2,350 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5255694394069842,spam_probability,0.45,7,bank_alert,devanagari,47,"ICICI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5015378843789985,spam_probability,0.45,16,bank_alert,devanagari,47,HDFC: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5500888213214289,spam_probability,0.45,56,bank_alert,devanagari,47,"AXIS: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.4789844566871254,spam_probability,0.45,67,bank_alert,devanagari,47,ICICI: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.6057031176400269,spam_probability,0.45,273,bank_alert,devanagari,47,"BOI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.6806379310641021,spam_probability,0.45,281,school_work,devanagari,60,"कॉलेजची फी ₹25,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5176986005905512,spam_probability,0.45,328,bank_alert,devanagari,47,PNB: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5966719584695034,spam_probability,0.45,342,bank_alert,devanagari,47,"HDFC: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.6731559148581253,spam_probability,0.45,350,school_work,devanagari,60,"कॉलेजची फी ₹5,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5601807550552915,spam_probability,0.45,361,bank_alert,devanagari,47,"BOI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5978779126503752,spam_probability,0.45,417,bank_alert,devanagari,47,"AXIS: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5255790630980868,spam_probability,0.45,422,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.654934835731019,spam_probability,0.45,434,school_work,devanagari,60,"कॉलेजची फी ₹12,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5681578949653556,spam_probability,0.45,470,bank_alert,devanagari,47,"ICICI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5104141812514851,spam_probability,0.45,494,service,devanagari,55,तुमचा रिचार्ज आज संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5638731554984949,spam_probability,0.45,496,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.611333863352427,spam_probability,0.45,498,bank_alert,devanagari,47,"SBI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.6119954738885944,spam_probability,0.45,527,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.4712216397507097,spam_probability,0.45,541,service,devanagari,55,तुमचा रिचार्ज परवा संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5927564646598564,spam_probability,0.45,559,bank_alert,devanagari,47,"HDFC: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.6746185519831351,spam_probability,0.45,626,school_work,devanagari,60,"कॉलेजची फी ₹50,000 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.587600189944518,spam_probability,0.45,674,school_work,devanagari,60,कॉलेजची फी ₹999 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5109928759725422,spam_probability,0.45,677,bank_alert,devanagari,47,"HDFC: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.6230132790142036,spam_probability,0.45,739,school_work,devanagari,60,"कॉलेजची फी ₹1,500 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5239026719307841,spam_probability,0.45,748,bank_alert,devanagari,47,"SBI: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5130398703891293,spam_probability,0.45,749,bank_alert,devanagari,47,BOI: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5725154755706148,spam_probability,0.45,799,bank_alert,devanagari,47,"ICICI: तुमच्या खात्यात ₹50,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.6077293356537852,spam_probability,0.45,812,bank_alert,devanagari,47,"SBI: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.502627912326572,spam_probability,0.45,870,bank_alert,devanagari,47,HDFC: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.6200035615809788,spam_probability,0.45,881,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹25,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.4682748994336523,spam_probability,0.45,890,service,devanagari,55,तुमचा रिचार्ज उद्या संपत आहे. सेवा सुरू ठेवण्यासाठी रिचार्ज करा.
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.479867342558232,spam_probability,0.45,924,bank_alert,devanagari,47,ICICI: तुमच्या खात्यात ₹499 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5028845538130504,spam_probability,0.45,973,bank_alert,devanagari,47,AXIS: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5879528427575759,spam_probability,0.45,982,school_work,devanagari,60,कॉलेजची फी ₹499 भरण्याची शेवटची तारीख जवळ आली आहे. कार्यालयात चौकशी करा.
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.4888484354811586,spam_probability,0.45,987,bank_alert,devanagari,47,"ICICI: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5117942478064994,spam_probability,0.45,1011,bank_alert,devanagari,47,BOI: तुमच्या खात्यात ₹999 जमा झाले आहेत.
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5626432423060943,spam_probability,0.45,1021,bank_alert,devanagari,47,"SBI: तुमच्या खात्यात ₹1,500 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5123008094238508,spam_probability,0.45,1041,bank_alert,devanagari,47,"AXIS: तुमच्या खात्यात ₹2,350 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.5939852029258732,spam_probability,0.45,1078,bank_alert,devanagari,47,"AXIS: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."
+marathi_v3_char_logistic_regression,previous_v3_test_errors_reused,ham,spam,0.6083914609883577,spam_probability,0.45,1103,bank_alert,devanagari,47,"PNB: तुमच्या खात्यात ₹5,000 जमा झाले आहेत."

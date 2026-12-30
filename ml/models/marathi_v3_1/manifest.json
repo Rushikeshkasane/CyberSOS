@@ -1,0 +1,80 @@
+{
+  "classifier": {
+    "C": 10,
+    "alpha": 0.1,
+    "class_weight": "balanced",
+    "max_iter": 2000,
+    "name": "LogisticRegression"
+  },
+  "evaluation_limitations": [
+    "Dataset labels are spam/ham, not verified scam/legitimate labels.",
+    "The data is likely template-generated; reported metrics are not independent real-world accuracy.",
+    "The V3 test partition was inspected during V3 and is reused here diagnostically.",
+    "The test partition has no Romanized examples, so Romanized test performance is unavailable."
+  ],
+  "feature_configuration": {
+    "character": {
+      "analyzer": "char",
+      "included": true,
+      "min_df": 1,
+      "ngram_range": [
+        3,
+        5
+      ]
+    },
+    "word": {
+      "analyzer": "word",
+      "included": true,
+      "min_df": 1,
+      "ngram_range": [
+        1,
+        2
+      ]
+    }
+  },
+  "fraud_label_verified": false,
+  "input": "NFC-normalized message text only",
+  "label_meanings": {
+    "0": "dataset-labeled ham",
+    "1": "dataset-labeled spam"
+  },
+  "model_name": "marathi_v3_1_spam_ham_experimental",
+  "model_task": "Marathi spam-versus-ham classification; not verified scam detection",
+  "real_world_independent_test_available": false,
+  "selected_configuration": {
+    "C": 10,
+    "char_ngram_range": [
+      3,
+      5
+    ],
+    "class_weight": "balanced",
+    "feature_kind": "word_char",
+    "min_df": 1,
+    "word_ngram_range": [
+      1,
+      2
+    ]
+  },
+  "spam_threshold": 0.5,
+  "template_leakage": {
+    "group_overlap": {
+      "train_vs_test": [],
+      "train_vs_validation": [],
+      "validation_vs_test": []
+    },
+    "split_reused_without_row_resplitting": true,
+    "template_id_overlap": {
+      "train_vs_test": [],
+      "train_vs_validation": [],
+      "validation_vs_test": []
+    }
+  },
+  "test_evaluation_note": "V3 test outcomes have already been inspected. This V3.1 test evaluation reuses those diagnostic messages and is not a completely fresh final test.",
+  "test_rows": 215,
+  "threshold_selected_on": "template-grouped validation partition only",
+  "threshold_type": "spam_probability",
+  "training_dataset": "datasets/raw/marathi_sms_spam.csv",
+  "training_date": "2026-12-29",
+  "training_rows": 644,
+  "validation_rows": 248
+}

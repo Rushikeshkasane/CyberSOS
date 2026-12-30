@@ -1,0 +1,60 @@
+{
+  "dataset_provenance": {
+    "real_world_independent_test_available": false,
+    "split_strategy": "reused_existing_grouped_split",
+    "synthetic_template_data_likely": true,
+    "test_rows": 215,
+    "training_rows": 644,
+    "validation_rows": 248
+  },
+  "evaluation_limitations": [
+    "Dataset labels are spam/ham, not independently verified scam/legitimate labels.",
+    "Several spam categories include advertising or ambiguous financial promotions.",
+    "Data appears likely synthetic/template-generated; results do not establish real-world performance.",
+    "The held-out test is not a genuinely independent real-world test set.",
+    "The supplied test partition has no Romanized Marathi examples; Romanized test performance is unavailable."
+  ],
+  "existing_flask_or_android_files_modified": false,
+  "feature_configuration": {
+    "character": {
+      "analyzer": "char",
+      "min_df": 2,
+      "ngram_range": [
+        2,
+        5
+      ],
+      "sublinear_tf": true
+    },
+    "word": {
+      "analyzer": "word",
+      "min_df": 2,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "sublinear_tf": true
+    }
+  },
+  "fraud_label_verified": false,
+  "hyperparameters": {
+    "class_weight": "balanced",
+    "classifier": "linear_svm",
+    "max_iter": null,
+    "regularization_C": 0.5
+  },
+  "input": "NFC-normalized message text only",
+  "label_meanings": {
+    "0": "ham (dataset label)",
+    "1": "spam (dataset label)"
+  },
+  "model_name": "marathi_v3_word_char_linear_svm",
+  "model_task": "experimental Marathi spam-versus-ham classification",
+  "prediction_rule": "Predict spam when the pipeline's positive-class probability or decision_function score meets/exceeds spam_threshold.",
+  "selected_variant": "word_char_linear_svm",
+  "spam_threshold": -0.156,
+  "test_used_for_model_selection": false,
+  "threshold_tuned_on": "grouped validation partition only",
+  "threshold_type": "decision_function",
+  "training_dataset": "datasets/raw/marathi_sms_spam.csv",
+  "training_date": "2026-12-29"
+}

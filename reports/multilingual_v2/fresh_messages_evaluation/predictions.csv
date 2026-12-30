@@ -1,0 +1,5 @@
+source_row,scenario_id,language,text,label_raw,target,experimental_prediction,candidate_prediction,candidate_scam_score,source
+2,library_001,English,Your library book is due on Friday.,safe,0,0,0,0.11596216452757892,synthetic
+3,parcel_001,English,Your parcel is ready for pickup at the reception desk.,safe,0,1,0,0.3821735034223603,synthetic
+4,account_001,English,Your account will be closed unless you verify your details immediately using this link.,scam,1,0,0,0.6521683460887177,synthetic
+5,prize_001,English,Congratulations! You won a prize. Pay a processing fee to claim it.,scam,1,1,1,0.9403610183098401,synthetic
