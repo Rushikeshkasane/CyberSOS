@@ -112,6 +112,7 @@ class QRResultActivity : QrThemeActivity() {
                             firstPreferences = false
                             if (shouldHandleCompletedScan) {
                                 apiLoading.visibility = View.VISIBLE
+                                var apiError: String? = null
                                 val serverResult = try {
                                     withContext(Dispatchers.IO) {
                                         val apiResponse = AnalysisApi(BuildConfig.API_BASE_URL)
@@ -119,11 +120,22 @@ class QRResultActivity : QrThemeActivity() {
                                         initialAnalysis.mergeWithApiResponse(apiResponse) to
                                             apiResponse.classification
                                     }
-                                } catch (_: IOException) {
+                                } catch (error: IOException) {
+                                    Log.e(TAG, "Could not reach QR analyzer", error)
+                                    apiError = networkFailureMessage(
+                                        "${BuildConfig.API_BASE_URL.trimEnd('/')}/api/qr/analyze",
+                                        error
+                                    )
                                     null
-                                } catch (_: BackendApiException) {
+                                } catch (error: BackendApiException) {
+                                    Log.w(TAG, "QR analyzer returned HTTP ${error.responseCode}")
+                                    apiError =
+                                        "QR analyzer returned HTTP ${error.responseCode}: ${error.message}"
                                     null
-                                } catch (_: InvalidAnalysisResponseException) {
+                                } catch (error: InvalidAnalysisResponseException) {
+                                    Log.e(TAG, "QR analyzer returned an invalid response", error)
+                                    apiError = error.message
+                                        ?: "QR analyzer returned an invalid response."
                                     null
                                 } finally {
                                     apiLoading.visibility = View.GONE
@@ -143,7 +155,8 @@ class QRResultActivity : QrThemeActivity() {
                                 } else {
                                     Toast.makeText(
                                         this@QRResultActivity,
-                                        R.string.qr_api_offline_notice,
+                                        getString(R.string.qr_api_offline_notice) +
+                                            (apiError?.let { "\n$it" } ?: ""),
                                         Toast.LENGTH_LONG
                                     ).show()
                                     initialAnalysis

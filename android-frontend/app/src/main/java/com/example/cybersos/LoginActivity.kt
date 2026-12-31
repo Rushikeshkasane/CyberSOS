@@ -2,6 +2,7 @@ package com.example.cybersos
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.util.Patterns
 import android.view.View
 import android.widget.Button
@@ -9,10 +10,12 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.lifecycleScope
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
-import kotlinx.coroutines.launch
+import org.json.JSONObject
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
 
 /**
  * Entry screen for CyberSOS 360 authentication flow.
@@ -30,7 +33,6 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var btnGoToRegister: Button
     private lateinit var progressLogin: ProgressBar
     private lateinit var tvRegisterLink: TextView
-    private lateinit var authRepository: AuthRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,7 +49,6 @@ class LoginActivity : AppCompatActivity() {
         btnGoToRegister = findViewById(R.id.btnGoToRegister)
         progressLogin = findViewById(R.id.progressLogin)
         tvRegisterLink = findViewById(R.id.tvRegisterLink)
-        authRepository = AuthRepository.getInstance(applicationContext)
 
         tvForgotPassword.setOnClickListener {
             Toast.makeText(
@@ -97,44 +98,70 @@ class LoginActivity : AppCompatActivity() {
             setLoadingState(true)
             tvLoginError.visibility = View.GONE
 
-            lifecycleScope.launch {
-                setLoadingState(true)
-                try {
-                    authRepository.login(email, password)
-                    openDashboard()
-                } catch (error: AuthApiException) {
-                    showLoginError(error.message ?: getString(R.string.msg_auth_request_failed))
-                } catch (error: Exception) {
-                    showLoginError(getString(R.string.msg_auth_network_error))
-                } finally {
-                    setLoadingState(false)
-                }
-            }
+            performLoginRequest(email, password)
         }
-
-        validateStoredSession()
     }
 
-    private fun validateStoredSession() {
-        lifecycleScope.launch {
+    private fun performLoginRequest(email: String, password: String) {
+        Thread({
+            var connection: HttpURLConnection? = null
             try {
-                if (!authRepository.hasStoredToken()) return@launch
-                setLoadingState(true)
-                val user = authRepository.currentUser()
-                if (user != null) {
-                    openDashboard()
-                }
-            } catch (error: Exception) {
-                showLoginError(getString(R.string.msg_session_verification_failed))
-            } finally {
-                setLoadingState(false)
-            }
-        }
-    }
+                val url = URL("${BuildConfig.API_BASE_URL.trimEnd('/')}/login")
+                connection = url.openConnection() as HttpURLConnection
+                connection.requestMethod = "POST"
+                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                connection.setRequestProperty("Accept", "application/json")
+                connection.doOutput = true
+                connection.connectTimeout = 8_000
+                connection.readTimeout = 8_000
 
-    private fun openDashboard() {
-        startActivity(Intent(this, MainActivity::class.java))
-        finish()
+                val payload = JSONObject().apply {
+                    put("email", email)
+                    put("password", password)
+                }.toString()
+
+                connection.outputStream.use { output ->
+                    output.write(payload.toByteArray(Charsets.UTF_8))
+                }
+
+                val responseCode = connection.responseCode
+                if (responseCode in 200..299) {
+                    runOnUiThread {
+                        startActivity(Intent(this, MainActivity::class.java))
+                        finish()
+                    }
+                } else {
+                    val errorText = connection.errorStream
+                        ?.bufferedReader(Charsets.UTF_8)
+                        ?.use { it.readText() }
+                        ?: ""
+                    val serverMessage = try {
+                        JSONObject(errorText).optString("error", "Invalid credentials")
+                    } catch (e: Exception) {
+                        "Server returned HTTP $responseCode"
+                    }
+                    runOnUiThread {
+                        showLoginError("$serverMessage\n\n${getString(R.string.msg_auth_api_pending)}")
+                    }
+                }
+            } catch (e: IOException) {
+                Log.w(TAG, "Login endpoint connection failed", e)
+                runOnUiThread {
+                    showLoginError(
+                        "${getString(R.string.msg_auth_api_pending)}\n\n" +
+                                "Backend URL: ${BuildConfig.API_BASE_URL}/login (Endpoint not implemented)"
+                    )
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "Login error", e)
+                runOnUiThread {
+                    showLoginError(getString(R.string.msg_auth_api_pending))
+                }
+            } finally {
+                connection?.disconnect()
+                runOnUiThread { setLoadingState(false) }
+            }
+        }, "CyberSOS-login").start()
     }
 
     private fun showLoginError(message: String) {
@@ -153,4 +180,7 @@ class LoginActivity : AppCompatActivity() {
         tvRegisterLink.isEnabled = !isLoading
     }
 
+    private companion object {
+        const val TAG = "CyberSOS-Login"
+    }
 }
