@@ -103,7 +103,7 @@ internal class AuthRepository private constructor(context: Context) {
             .writeTimeout(10, TimeUnit.SECONDS)
             .build()
 
-        val baseUrl = BuildConfig.API_BASE_URL.trimEnd('/') + "/"
+        val baseUrl = BuildConfig.AUTH_API_BASE_URL.trimEnd('/') + "/"
         return Retrofit.Builder()
             .baseUrl(baseUrl)
             .client(client)

@@ -9,6 +9,12 @@ val apiBaseUrl = providers.gradleProperty("CYBERSOS_API_BASE_URL")
     .replace("\\", "\\\\")
     .replace("\"", "\\\"")
 
+val authApiBaseUrl = providers.gradleProperty("CYBERSOS_AUTH_API_BASE_URL")
+    .orElse("http://10.0.2.2:5000/")
+    .get()
+    .replace("\\", "\\\\")
+    .replace("\"", "\\\"")
+
 android {
     namespace = "com.example.cybersos"
     compileSdk {
@@ -27,6 +33,7 @@ android {
         versionName = "1.0"
 
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
+        buildConfigField("String", "AUTH_API_BASE_URL", "\"$authApiBaseUrl\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
