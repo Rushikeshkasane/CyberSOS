@@ -14,7 +14,11 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_MODEL_PATH = (
-    PROJECT_ROOT / "ml" / "models" / "url_detection" / "url_phishing_pipeline.joblib"
+    PROJECT_ROOT
+    / "ml"
+    / "models"
+    / "url_detection"
+    / "url_phishing_pipeline_candidate.joblib"
 )
 
 

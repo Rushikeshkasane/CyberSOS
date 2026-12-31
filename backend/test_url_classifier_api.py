@@ -45,6 +45,12 @@ class URLAnalysisApiTests(unittest.TestCase):
             "https://login.example.test/account",
         )
 
+    def test_checked_in_url_model_is_available_to_api(self):
+        response = self._post_valid_url()
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.get_json()["success"])
+
     def test_prediction_response_has_expected_fields_and_disclaimer(self):
         with patch(
             "backend.services.url_classifier.load_model",
