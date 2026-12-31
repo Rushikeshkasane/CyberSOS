@@ -2,8 +2,10 @@
 import ipaddress
 import os
 import re
+import secrets
 import sys
 import joblib
+from datetime import timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -12,12 +14,75 @@ if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
 from flask import Flask, jsonify, request
+from flask_jwt_extended import get_jwt
 from ml.url_detection.predict import DEFAULT_MODEL_PATH as URL_PHISHING_MODEL_PATH
 from backend.portable_predictor import PortablePredictor
 from backend.services.sms_classifier import SmsClassifierUnavailable, classify_sms
-
 from backend.services.url_classifier import URLClassifierUnavailable, classify_url
-app = Flask(__name__)
+from backend.extensions import db, jwt
+
+app = Flask(
+    __name__,
+    instance_path=str(Path(__file__).resolve().parent / "instance")
+)
+
+# =====================================================
+# AUTHENTICATION CONFIGURATION
+# =====================================================
+
+os.makedirs(app.instance_path, exist_ok=True)
+database_path = Path(app.instance_path, "cybersos.sqlite3").as_posix()
+jwt_secret = os.environ.get("JWT_SECRET_KEY")
+if not jwt_secret:
+    if os.environ.get("CYBERSOS_ENV", "").casefold() == "production":
+        raise RuntimeError("JWT_SECRET_KEY must be configured in production.")
+    jwt_secret = secrets.token_urlsafe(32)
+elif len(jwt_secret) < 32:
+    raise RuntimeError("JWT_SECRET_KEY must be at least 32 characters long.")
+
+app.config.update(
+    SQLALCHEMY_DATABASE_URI=f"sqlite:///{database_path}",
+    SQLALCHEMY_TRACK_MODIFICATIONS=False,
+    JWT_SECRET_KEY=jwt_secret,
+    JWT_ACCESS_TOKEN_EXPIRES=timedelta(minutes=30),
+)
+
+db.init_app(app)
+jwt.init_app(app)
+
+from backend.auth import auth_bp
+from backend.auth.models import TokenBlocklist
+
+app.register_blueprint(auth_bp)
+
+
+@jwt.token_in_blocklist_loader
+def is_token_revoked(_jwt_header, jwt_payload):
+    return db.session.get(TokenBlocklist, jwt_payload["jti"]) is not None
+
+
+@jwt.unauthorized_loader
+def handle_missing_jwt(_reason):
+    return jsonify({"success": False, "message": "Authorization token is required."}), 401
+
+
+@jwt.invalid_token_loader
+def handle_invalid_jwt(_reason):
+    return jsonify({"success": False, "message": "Authorization token is invalid."}), 401
+
+
+@jwt.expired_token_loader
+def handle_expired_jwt(_jwt_header, _jwt_payload):
+    return jsonify({"success": False, "message": "Authorization token has expired."}), 401
+
+
+@jwt.revoked_token_loader
+def handle_revoked_jwt(_jwt_header, _jwt_payload):
+    return jsonify({"success": False, "message": "Authorization token has been revoked."}), 401
+
+
+with app.app_context():
+    db.create_all()
 
 # =====================================================
 # 1. PATH CONFIGURATION

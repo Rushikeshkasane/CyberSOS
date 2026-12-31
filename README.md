@@ -1,5 +1,44 @@
 # CyberSOS 360
 
+## Authentication API
+
+The backend exposes JSON authentication endpoints under `/api/auth`. User
+passwords are stored only as Werkzeug hashes, and the SQLite database is
+created at `backend/instance/cybersos.sqlite3`. Access tokens expire after 30
+minutes; `POST /logout` revokes the presented token.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| POST | `/api/auth/register` | Register with `name`, `email`, and `password` |
+| POST | `/api/auth/login` | Authenticate with `email` and `password`; returns `access_token` and public user data |
+| GET | `/api/auth/me` | Return public user data for the bearer token |
+| POST | `/api/auth/logout` | Revoke the bearer token |
+
+Send the token on protected requests as
+`Authorization: Bearer <access_token>`. Registration returns HTTP 201, duplicate
+email returns 409, invalid input returns 400, invalid credentials return 401,
+and protected requests without a valid token return 401. User responses never
+include password hashes.
+
+Set a stable, random `JWT_SECRET_KEY` of at least 32 characters before starting
+the server. Development generates a temporary key if it is absent; tokens
+become invalid after a restart. Production mode (`CYBERSOS_ENV=production`)
+refuses to start without the key. Keep it outside source control and serve
+production traffic over HTTPS.
+
+```powershell
+$env:JWT_SECRET_KEY = "<random secret of at least 32 characters>"
+.\venv\Scripts\python.exe backend\app.py
+```
+
+This checkout contains no Android Gradle project, Kotlin screens, or existing
+Retrofit/network layer, so Android screens have not been modified. In the
+separate Android project, connect its existing login and registration actions
+to the endpoints above, use an OkHttp interceptor to attach the bearer token,
+and persist that token in Android Keystore-backed encrypted storage. The
+Android emulator can reach a host development server using `10.0.2.2` as the
+host address; use HTTPS in production.
+
 ## SMS classifier
 
 The Flask API accepts `POST /analyze` with a JSON object containing a
