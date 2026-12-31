@@ -53,7 +53,7 @@ class AnalysisApiTest {
 
         val result = api.analyze("  Hello  ")
 
-        assertEquals("/analyze", requestedPath)
+        assertEquals("/api/analyze-sms/", requestedPath)
         assertTrue(requestedBody!!.contains(""""message":"Hello""""))
         assertEquals("LOW", result.riskLevel)
         assertEquals("Few signals.", result.assessment)
@@ -262,5 +262,52 @@ class AnalysisApiTest {
             expected
         }
         assertEquals("offline", networkFailure.message)
+    }
+
+    @Test
+    fun analyzeUrlSendsRequestAndParsesServerResponse() {
+        var requestedPath: String? = null
+        var requestedBody: String? = null
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { path, body ->
+                requestedPath = path
+                requestedBody = body
+                ApiHttpResponse(
+                    200,
+                    """{"success":true,"url":"https://login.example.test","predicted_class":"phishing","model_score":0.92,"warning":"Potential phishing URL detected.","disclaimer":"Use caution."}"""
+                )
+            }
+        )
+
+        val result = api.analyzeUrl("https://login.example.test")
+
+        assertEquals("/api/analyze-url/", requestedPath)
+        assertTrue(requestedBody!!.contains("url"))
+        assertTrue(requestedBody!!.contains("https://login.example.test"))
+        assertEquals("phishing", result.predictedClass)
+        assertEquals(0.92, result.modelScore, 0.001)
+    }
+
+    @Test
+    fun analyzeSmsSendsDedicatedEndpoint() {
+        var requestedPath: String? = null
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { path, _ ->
+                requestedPath = path
+                ApiHttpResponse(
+                    200,
+                    """{"success":true,"prediction":"spam","status":"suspicious","risk_level":"high","user_message":"Suspicious.","recommendation":"Do not share OTP."}"""
+                )
+            }
+        )
+
+        val result = api.analyze("Suspicious KYC message")
+
+        assertEquals("/api/analyze-sms/", requestedPath)
+        assertEquals("HIGH", result.riskLevel)
+        assertEquals("Suspicious.", result.assessment)
+        assertEquals("Do not share OTP.", result.recommendedAction)
     }
 }

@@ -35,6 +35,15 @@ internal data class QrAnalysisApiResponse(
     val recommendation: String
 )
 
+internal data class UrlAnalysisApiResponse(
+    val success: Boolean,
+    val url: String,
+    val predictedClass: String,
+    val modelScore: Double,
+    val warning: String,
+    val disclaimer: String
+)
+
 internal class AnalysisApi(
     private val baseUrl: String,
     private val transport: AnalysisTransport = UrlConnectionAnalysisTransport(baseUrl)
@@ -47,7 +56,7 @@ internal class AnalysisApi(
         }
 
         val requestBody = JSONObject().put("message", normalizedMessage).toString()
-        val response = transport.post("/analyze", requestBody)
+        val response = transport.post("/api/analyze-sms/", requestBody)
         if (response.statusCode !in 200..299) {
             throw BackendApiException(
                 response.statusCode,
@@ -76,6 +85,57 @@ internal class AnalysisApi(
             )
         }
         return parseQrResponse(response.body)
+    }
+
+    fun analyzeUrl(url: String): UrlAnalysisApiResponse {
+        require(url.isNotBlank()) { "URL cannot be empty." }
+        val normalizedUrl = url.trim()
+        val requestJson = JSONObject().apply {
+            put("url", normalizedUrl)
+        }
+        val response = transport.post("/api/analyze-url/", requestJson.toString())
+        if (response.statusCode !in 200..299) {
+            throw BackendApiException(
+                response.statusCode,
+                AnalysisResponseParser.errorMessage(response.body)
+                    ?: "The URL analyzer returned HTTP ${response.statusCode}."
+            )
+        }
+        return parseUrlResponse(response.body)
+    }
+
+    private fun parseUrlResponse(body: String): UrlAnalysisApiResponse {
+        val json = try {
+            JSONObject(body)
+        } catch (e: JSONException) {
+            throw InvalidAnalysisResponseException("Response was not a JSON object.", e)
+        }
+
+        val successValue = json.opt("success")
+        if (successValue !is Boolean || !successValue) {
+            throw InvalidAnalysisResponseException("URL analysis was not successful.")
+        }
+
+        val responseUrl = requiredString(json, "url")
+        val predictedClass = requiredString(json, "predicted_class").lowercase(Locale.ROOT)
+        if (predictedClass !in setOf("legitimate", "phishing")) {
+            throw InvalidAnalysisResponseException("Unknown URL prediction.")
+        }
+
+        val scoreValue = json.opt("model_score")
+        val modelScore = (scoreValue as? Number)?.toDouble()
+        if (modelScore == null || modelScore !in 0.0..1.0) {
+            throw InvalidAnalysisResponseException("Model score must be between 0 and 1.")
+        }
+
+        return UrlAnalysisApiResponse(
+            success = true,
+            url = responseUrl,
+            predictedClass = predictedClass,
+            modelScore = modelScore,
+            warning = requiredString(json, "warning"),
+            disclaimer = requiredString(json, "disclaimer")
+        )
     }
 
     private fun parseQrResponse(body: String): QrAnalysisApiResponse {
@@ -203,6 +263,16 @@ internal object AnalysisResponseParser {
             }
             else -> throw InvalidAnalysisResponseException("Reasons were malformed.")
         }
+        val enhancedReasons = if (reasons.isNotEmpty()) {
+            reasons
+        } else {
+            val prediction = optionalString(json, "prediction")
+            val status = optionalString(json, "status")
+            listOfNotNull(
+                prediction?.let { "SMS model prediction: $it." },
+                status?.let { "Analysis status: $it." }
+            )
+        }
 
         val receivedText = optionalString(json, "received_text")
             ?.ifBlank { submittedMessage }
@@ -210,9 +280,11 @@ internal object AnalysisResponseParser {
         return AnalysisResult(
             riskLevel = riskLevel,
             assessment = optionalString(json, "message")
+                ?: optionalString(json, "user_message")
                 ?: "The analyzer completed without returning a summary.",
-            reasons = reasons,
+            reasons = enhancedReasons,
             recommendedAction = optionalString(json, "recommended_action")
+                ?: optionalString(json, "recommendation")
                 ?: "Use caution and verify unexpected requests through an official channel.",
             receivedText = receivedText,
             analysisStatus = optionalString(json, "analysis_status")
