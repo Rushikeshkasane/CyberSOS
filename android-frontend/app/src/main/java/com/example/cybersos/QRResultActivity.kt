@@ -122,10 +122,7 @@ class QRResultActivity : QrThemeActivity() {
                                     }
                                 } catch (error: IOException) {
                                     Log.e(TAG, "Could not reach QR analyzer", error)
-                                    apiError = networkFailureMessage(
-                                        "${BuildConfig.API_BASE_URL.trimEnd('/')}/api/qr/analyze",
-                                        error
-                                    )
+                                    apiError = getString(R.string.qr_api_offline_notice)
                                     null
                                 } catch (error: BackendApiException) {
                                     Log.w(TAG, "QR analyzer returned HTTP ${error.responseCode}")
@@ -336,7 +333,7 @@ class QRResultActivity : QrThemeActivity() {
                 if (reason.points > 0) {
                     getString(R.string.qr_risk_reason_format, reason.points, reason.description)
                 } else {
-                    "• ${reason.description}"
+                    "â€¢ ${reason.description}"
                 }
             }
             .orEmpty()
@@ -344,7 +341,7 @@ class QRResultActivity : QrThemeActivity() {
             isSample -> getString(R.string.qr_result_reason_unavailable)
             assessment?.isLimited == true -> getString(R.string.qr_risk_limited_notice)
             assessment != null -> getString(R.string.qr_no_risk_reasons)
-            else -> externalReasons.joinToString(separator = "\n") { "• $it" }
+            else -> externalReasons.joinToString(separator = "\n") { "â€¢ $it" }
                 .ifBlank { getString(R.string.qr_result_no_reasons) }
         }
         findViewById<TextView>(R.id.tvQrRiskReasons).text =

@@ -10,12 +10,10 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
-import org.json.JSONObject
-import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
+import kotlinx.coroutines.launch
 
 /**
  * Entry screen for CyberSOS 360 authentication flow.
@@ -103,65 +101,23 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun performLoginRequest(email: String, password: String) {
-        Thread({
-            var connection: HttpURLConnection? = null
+        lifecycleScope.launch {
             try {
-                val url = URL("${BuildConfig.API_BASE_URL.trimEnd('/')}/login")
-                connection = url.openConnection() as HttpURLConnection
-                connection.requestMethod = "POST"
-                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
-                connection.setRequestProperty("Accept", "application/json")
-                connection.doOutput = true
-                connection.connectTimeout = 8_000
-                connection.readTimeout = 8_000
+                AuthRepository.getInstance(applicationContext).login(email, password)
 
-                val payload = JSONObject().apply {
-                    put("email", email)
-                    put("password", password)
-                }.toString()
-
-                connection.outputStream.use { output ->
-                    output.write(payload.toByteArray(Charsets.UTF_8))
-                }
-
-                val responseCode = connection.responseCode
-                if (responseCode in 200..299) {
-                    runOnUiThread {
-                        startActivity(Intent(this, MainActivity::class.java))
-                        finish()
-                    }
-                } else {
-                    val errorText = connection.errorStream
-                        ?.bufferedReader(Charsets.UTF_8)
-                        ?.use { it.readText() }
-                        ?: ""
-                    val serverMessage = try {
-                        JSONObject(errorText).optString("error", "Invalid credentials")
-                    } catch (e: Exception) {
-                        "Server returned HTTP $responseCode"
-                    }
-                    runOnUiThread {
-                        showLoginError("$serverMessage\n\n${getString(R.string.msg_auth_api_pending)}")
-                    }
-                }
-            } catch (e: IOException) {
-                Log.w(TAG, "Login endpoint connection failed", e)
-                runOnUiThread {
-                    showLoginError(
-                        "${getString(R.string.msg_auth_api_pending)}\n\n" +
-                                "Backend URL: ${BuildConfig.API_BASE_URL}/login (Endpoint not implemented)"
-                    )
-                }
-            } catch (e: Exception) {
-                Log.e(TAG, "Login error", e)
-                runOnUiThread {
-                    showLoginError(getString(R.string.msg_auth_api_pending))
-                }
+                startActivity(Intent(this@LoginActivity, MainActivity::class.java))
+                finish()
+            } catch (error: AuthApiException) {
+                showLoginError(
+                    error.message ?: getString(R.string.msg_auth_request_failed)
+                )
+            } catch (error: Exception) {
+                Log.e(TAG, "Login request failed", error)
+                showLoginError(getString(R.string.msg_auth_network_error))
             } finally {
-                connection?.disconnect()
-                runOnUiThread { setLoadingState(false) }
+                setLoadingState(false)
             }
-        }, "CyberSOS-login").start()
+        }
     }
 
     private fun showLoginError(message: String) {
