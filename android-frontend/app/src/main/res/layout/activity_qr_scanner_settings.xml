@@ -256,6 +256,18 @@
                 android:textColor="@color/qr_primary"
                 android:textSize="12sp" />
         </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnQrSettingsLogout"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="18dp"
+            android:background="@drawable/qr_secondary_button_bg"
+            android:text="@string/auth_logout"
+            android:textAllCaps="false"
+            android:textColor="@color/qr_danger"
+            android:textSize="14sp"
+            android:textStyle="bold" />
     </LinearLayout>
     </ScrollView>
     <include

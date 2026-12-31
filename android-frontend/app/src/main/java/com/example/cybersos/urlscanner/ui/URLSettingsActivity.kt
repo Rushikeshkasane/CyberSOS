@@ -12,6 +12,7 @@ import com.example.cybersos.QrThemeActivity
 import com.example.cybersos.QrThemeController
 import com.example.cybersos.QrThemeMode
 import com.example.cybersos.R
+import com.example.cybersos.AuthSessionController
 import com.example.cybersos.urlscanner.repository.UrlScanHistoryRepository
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.flow.first
@@ -44,6 +45,9 @@ class URLSettingsActivity : QrThemeActivity() {
         btnClearHistory = findViewById(R.id.btnUrlSettingsClearHistory)
 
         btnBack.setOnClickListener { finish() }
+        findViewById<AppCompatButton>(R.id.btnUrlSettingsLogout).setOnClickListener {
+            AuthSessionController.confirmLogout(this)
+        }
 
         btnClearHistory.setOnClickListener {
             MaterialAlertDialogBuilder(this)

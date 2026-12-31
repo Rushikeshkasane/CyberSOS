@@ -300,7 +300,16 @@
 
     <string name="msg_forgot_password_pending">Password recovery feature is not yet available.</string>
     <string name="msg_policy_pending">Legal policy screens are pending implementation.</string>
-    <string name="msg_auth_api_pending">Authentication API is pending backend implementation.</string>
+    <string name="msg_auth_request_failed">Authentication request failed. Please try again.</string>
+    <string name="msg_auth_network_error">Could not reach the authentication server. Check your connection and try again.</string>
+    <string name="msg_session_verification_failed">Could not verify your saved session. Check your connection and try again.</string>
+    <string name="msg_registration_success">Account created. Please sign in.</string>
+    <string name="auth_logout">Log out</string>
+    <string name="auth_logout_title">Log out of CyberSOS?</string>
+    <string name="auth_logout_message">Your current session will be ended on this device.</string>
+    <string name="auth_logout_server_error">Your device session was cleared, but the server could not revoke the token. It will expire automatically.</string>
+    <string name="auth_logout_storage_error">Could not securely clear the saved session. Please try again.</string>
+    <string name="auth_logout_success">You have been logged out.</string>
 
     <!-- Password Strength Requirements -->
     <string name="pwd_req_title">Password Requirements</string>
@@ -314,7 +323,8 @@
     <string name="error_required_name">Please enter your full name</string>
     <string name="error_invalid_email">Please enter a valid email address</string>
     <string name="error_invalid_mobile">Please enter a valid 10-digit mobile number</string>
-    <string name="error_password_min_length">Password must be at least 12 characters</string>
+    <string name="error_password_min_length">Password must be 12 to 128 characters</string>
+    <string name="error_name_too_long">Name must be 100 characters or fewer</string>
     <string name="error_password_mismatch">Passwords do not match</string>
     <string name="error_terms_required">You must accept the Terms of Service and Privacy Policy</string>
 

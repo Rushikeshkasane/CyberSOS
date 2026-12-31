@@ -4,7 +4,7 @@ plugins {
 }
 
 val apiBaseUrl = providers.gradleProperty("CYBERSOS_API_BASE_URL")
-    .orElse("http://10.0.2.2:5000")
+    .orElse("http://10.153.253.105:5000/")
     .get()
     .replace("\\", "\\\\")
     .replace("\"", "\\\"")
@@ -56,6 +56,9 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
+    implementation(libs.okhttp)
     implementation(libs.material)
     implementation(libs.mlkit.barcode.scanning)
     implementation(libs.androidx.room.runtime)

@@ -23,18 +23,26 @@ responses contain `status`, `risk_level`, `message`, `reasons`,
 `recommended_action`, and `received_text`. Empty or malformed requests receive
 HTTP 400.
 
-The default Android emulator URL is `http://10.0.2.2:5000`. For a physical
-device, set `CYBERSOS_API_BASE_URL` to the development computer's LAN address
-when building, for example:
+The app's default API URL is `http://10.153.253.105:5000/`. Override it with
+`CYBERSOS_API_BASE_URL` when building. For the Android emulator or a different
+physical device, for example:
 
 ```powershell
-.\gradlew.bat assembleDebug -PCYBERSOS_API_BASE_URL=http://192.168.1.10:5000
+.\gradlew.bat assembleDebug -PCYBERSOS_API_BASE_URL=http://10.0.2.2:5000/
 ```
 
 The development computer's firewall must allow inbound port 5000. The Flask
-server must listen on `0.0.0.0` for LAN access; the command above does so.
+server must listen on `0.0.0.0` for LAN access.
 Cleartext HTTP is enabled only in debug builds. Configure an HTTPS URL for
 release builds.
+
+Login and registration use `POST /api/auth/login` and
+`POST /api/auth/register`. A successful login token is encrypted with an
+AES-GCM key held by Android Keystore and checked with `GET /api/auth/me` when
+the login activity starts. Logout is available from the QR Scanner Settings
+and URL Scanner Settings screens; it calls `POST /api/auth/logout` and clears
+the local token. The Retrofit authorization interceptor sends the bearer token
+for protected authentication requests.
 
 The app rejects blank messages and messages longer than 5,000 characters before
 sending them to `POST /analyze`.
