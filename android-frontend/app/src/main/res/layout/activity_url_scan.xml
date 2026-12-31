@@ -1,18 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/url_background"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="24dp"
+    android:padding="16dp"
     tools:context=".urlscanner.ui.URLScanActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_gravity="top|start"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btnUrlScanBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/url_action_back"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/url_primary" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="@string/url_scanner_title"
+            android:textColor="@color/url_text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_gravity="center"
         android:background="@drawable/url_card_bg"
         android:elevation="1dp"
         android:gravity="center"
@@ -83,5 +109,4 @@
             android:textColor="@color/white"
             android:visibility="gone" />
     </LinearLayout>
-
-</LinearLayout>
+</FrameLayout>

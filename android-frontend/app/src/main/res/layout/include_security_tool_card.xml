@@ -45,6 +45,16 @@
             android:text="@string/security_tool_qr_description"
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvSecurityToolAction"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/security_tool_message_action"
+            android:textColor="@color/btn_primary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <ImageView

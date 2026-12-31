@@ -5,12 +5,16 @@
     <!-- Message Analyzer Strings -->
     <string name="title_message_analyzer">Message Analyzer</string>
     <string name="security_tools_heading">Choose a Security Tool</string>
-    <string name="security_tool_qr_title">QR Security Scanner</string>
+    <string name="security_tool_qr_title">QR Code Security</string>
     <string name="security_tool_qr_description">Scan QR codes and check suspicious links.</string>
     <string name="security_tool_url_title">URL Scanner</string>
     <string name="security_tool_url_description">Check websites and suspicious URLs.</string>
     <string name="security_tool_message_title">Message Analyzer</string>
-    <string name="security_tool_message_description">Identify suspicious SMS, emails and chat messages.</string>
+    <string name="security_tool_message_description">Analyze suspicious messages and detect potential scams.</string>
+    <string name="security_tool_qr_action">Open QR Scanner</string>
+    <string name="security_tool_url_action">Open URL Scanner</string>
+    <string name="security_tool_message_action">Open Analyzer</string>
+    <string name="dashboard_subtitle">Choose a security tool to get started.</string>
     <string name="security_tool_accessibility">%1$s. %2$s</string>
     <string name="heading_analyze_message">Analyze a message</string>
     <string name="helper_analyze_message">Check suspicious SMS, emails, and chat messages for common scam warning signs.</string>

@@ -20,6 +20,7 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
@@ -126,12 +127,12 @@ class QRScannerActivity : QrThemeActivity() {
             btnAnalyze.setText(R.string.qr_scan_selected_image)
         }
 
-        findViewById<ImageButton>(R.id.btnQrBack).setOnClickListener {
-            if (isTaskRoot) {
-                startActivity(Intent(this, MainActivity::class.java))
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                navigateBack()
             }
-            finish()
-        }
+        })
+        findViewById<ImageButton>(R.id.btnQrBack).setOnClickListener { navigateBack() }
         flashlightButton.setOnClickListener { toggleFlashlight() }
         findViewById<View>(R.id.qrCameraContainer).setOnClickListener {
             if (!cameraScanningRequested) requestCameraAndStart()
@@ -418,6 +419,17 @@ class QRScannerActivity : QrThemeActivity() {
                 .setBarcodeFormats(Barcode.FORMAT_QR_CODE)
                 .build()
         ).also { barcodeScanner = it }
+    }
+
+    private fun navigateBack() {
+        if (isTaskRoot) {
+            startActivity(
+                Intent(this, MainActivity::class.java).addFlags(
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                )
+            )
+        }
+        finish()
     }
 
     private fun showDecodedQr(content: String, detectedCount: Int) {

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.ImageButton
 import android.widget.ProgressBar
 import android.widget.TextView
 import com.example.cybersos.QrThemeActivity
@@ -36,6 +37,9 @@ class URLScanActivity : QrThemeActivity() {
         tvUrlScanTarget = findViewById(R.id.tvUrlScanTarget)
         tvUrlScanStepMessage = findViewById(R.id.tvUrlScanStepMessage)
         btnRetry = findViewById(R.id.btnUrlScanRetry)
+        findViewById<ImageButton>(R.id.btnUrlScanBack).setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
 
         targetUrl = intent.getStringExtra(URLDashboardActivity.EXTRA_URL_INPUT).orEmpty()
         tvUrlScanTarget.text = targetUrl.ifBlank { getString(R.string.url_scan_target_missing) }
