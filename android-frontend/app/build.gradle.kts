@@ -10,7 +10,7 @@ val apiBaseUrl = providers.gradleProperty("CYBERSOS_API_BASE_URL")
     .replace("\"", "\\\"")
 
 val authApiBaseUrl = providers.gradleProperty("CYBERSOS_AUTH_API_BASE_URL")
-    .orElse("http://10.0.2.2:5000/")
+    .orElse(apiBaseUrl)
     .get()
     .replace("\\", "\\\\")
     .replace("\"", "\\\"")

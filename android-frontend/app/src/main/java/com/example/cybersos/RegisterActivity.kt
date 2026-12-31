@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.util.Patterns
 import android.view.View
 import android.widget.ArrayAdapter
@@ -335,6 +336,7 @@ class RegisterActivity : AppCompatActivity() {
                     error.message ?: getString(R.string.msg_auth_request_failed)
                 )
             } catch (error: Exception) {
+                Log.e(TAG, "Registration request failed before a valid API response.", error)
                 showRegisterError(getString(R.string.msg_auth_network_error))
             } finally {
                 setLoadingState(false)
@@ -359,6 +361,7 @@ class RegisterActivity : AppCompatActivity() {
     }
 
     private companion object {
+        const val TAG = "RegisterActivity"
         const val KEY_CURRENT_STEP = "key_current_step"
     }
 }
