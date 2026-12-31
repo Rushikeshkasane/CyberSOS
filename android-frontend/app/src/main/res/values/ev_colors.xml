@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Digital Evidence Vault - Light Security Palette -->
+    <color name="ev_primary_blue">#087FF5</color>
+    <color name="ev_primary_blue_dark">#0666C9</color>
+    <color name="ev_sky_blue">#65C7F7</color>
+    <color name="ev_light_blue">#EAF4FF</color>
+    <color name="ev_background">#F4F8FF</color>
+    <color name="ev_purple_accent">#7657EF</color>
+    <color name="ev_text_primary">#193B65</color>
+    <color name="ev_text_secondary">#71839B</color>
+    <color name="ev_success_green">#20A46B</color>
+    <color name="ev_warning_orange">#F0A43A</color>
+    <color name="ev_danger_red">#E65353</color>
+    <color name="ev_card_white">#FFFFFF</color>
+
+    <!-- Soft Surface & Border Accents -->
+    <color name="ev_border">#DCEBFF</color>
+    <color name="ev_border_strong">#BFD8F8</color>
+    <color name="ev_purple_soft">#F0ECFE</color>
+    <color name="ev_success_soft">#E6F6EF</color>
+    <color name="ev_warning_soft">#FEF4E5</color>
+    <color name="ev_danger_soft">#FDECEC</color>
+    <color name="ev_neutral_soft">#EFF3F8</color>
+    <color name="ev_ripple_blue">#22087FF5</color>
+    <color name="ev_ripple_neutral">#1A193B65</color>
+    <color name="ev_white">#FFFFFF</color>
+    <color name="ev_hash_bg">#F0F6FF</color>
+</resources>

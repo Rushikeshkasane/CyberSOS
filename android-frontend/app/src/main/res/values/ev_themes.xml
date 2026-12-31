@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CyberSOS.EvidenceVault" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/ev_background</item>
+        <item name="android:statusBarColor">@color/ev_background</item>
+        <item name="android:navigationBarColor">@color/ev_card_white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="colorPrimary">@color/ev_primary_blue</item>
+        <item name="colorOnPrimary">@color/ev_white</item>
+        <item name="colorSecondary">@color/ev_purple_accent</item>
+        <item name="colorOnSecondary">@color/ev_white</item>
+        <item name="colorSurface">@color/ev_card_white</item>
+        <item name="colorOnSurface">@color/ev_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/ev_text_secondary</item>
+        <item name="colorOutline">@color/ev_border</item>
+        <item name="colorControlActivated">@color/ev_primary_blue</item>
+    </style>
+
+    <style name="Widget.EvidenceVault.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/ev_card_white</item>
+        <item name="boxStrokeColor">@color/ev_border_strong</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="hintTextColor">@color/ev_primary_blue</item>
+    </style>
+</resources>
