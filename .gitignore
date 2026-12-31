@@ -21,3 +21,4 @@ venv*/
 *.pfx
 *.jks
 *.keystore
+backend/instance/jwt_secret.key

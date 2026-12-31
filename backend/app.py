@@ -41,7 +41,19 @@ jwt_secret = os.environ.get("JWT_SECRET_KEY")
 if not jwt_secret:
     if os.environ.get("CYBERSOS_ENV", "").casefold() == "production":
         raise RuntimeError("JWT_SECRET_KEY must be configured in production.")
-    jwt_secret = secrets.token_urlsafe(32)
+    jwt_secret_file = Path(app.instance_path) / "jwt_secret.key"
+    try:
+        jwt_secret = jwt_secret_file.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        jwt_secret = secrets.token_urlsafe(48)
+        jwt_secret_file.write_text(jwt_secret, encoding="utf-8")
+        try:
+            jwt_secret_file.chmod(0o600)
+        except OSError:
+            pass
+    if len(jwt_secret) < 32:
+        jwt_secret = secrets.token_urlsafe(48)
+        jwt_secret_file.write_text(jwt_secret, encoding="utf-8")
 elif len(jwt_secret) < 32:
     raise RuntimeError("JWT_SECRET_KEY must be at least 32 characters long.")
 
@@ -762,7 +774,7 @@ def predict_scam_batch():
 if __name__ == "__main__":
 
     app.run(
-        host="127.0.0.1",
+        host="0.0.0.0",
         port=5000,
         debug=False
     )
