@@ -8,7 +8,6 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import com.example.cybersos.QrThemeActivity
 import com.example.cybersos.R
-import com.example.cybersos.urlscanner.analyzer.UrlContentAnalyzer
 import com.example.cybersos.urlscanner.model.toBundle
 import com.example.cybersos.urlscanner.repository.UrlScanHistoryRepository
 import androidx.lifecycle.lifecycleScope
@@ -17,6 +16,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.UUID
+import java.net.URI
+import java.util.Locale
+import com.example.cybersos.AnalysisApi
+import com.example.cybersos.BuildConfig
+import com.example.cybersos.UrlAnalysisApiResponse
+import com.example.cybersos.urlscanner.model.UrlAnalysisResult
+import com.example.cybersos.urlscanner.model.UrlRiskAssessment
+import com.example.cybersos.urlscanner.model.UrlRiskLevel
+import com.example.cybersos.urlscanner.model.UrlRiskReason
 
 class URLScanActivity : QrThemeActivity() {
 
@@ -53,8 +61,9 @@ class URLScanActivity : QrThemeActivity() {
 
         lifecycleScope.launch {
             try {
-                val analysis = withContext(Dispatchers.Default) {
-                    UrlContentAnalyzer.analyze(url)
+                val analysis = withContext(Dispatchers.IO) {
+                    val response = AnalysisApi(BuildConfig.API_BASE_URL).analyzeUrl(url)
+                    buildApiAnalysis(url, response)
                 }
                 val scannedAt = System.currentTimeMillis()
                 val eventId = UUID.randomUUID().toString()
@@ -72,9 +81,11 @@ class URLScanActivity : QrThemeActivity() {
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                Log.e(TAG, "Local URL analysis failed", error)
+                Log.e(TAG, "URL backend analysis failed", error)
                 navigationGuard.reset()
-                tvUrlScanStepMessage.text = getString(R.string.url_scanning_error)
+                tvUrlScanStepMessage.text = error.message
+                    ?.takeIf { it.isNotBlank() }
+                    ?: getString(R.string.url_scanning_error)
                 btnRetry.visibility = View.VISIBLE
             } finally {
                 isAnalyzing = false
@@ -83,6 +94,51 @@ class URLScanActivity : QrThemeActivity() {
                 }
             }
         }
+    }
+
+    private fun buildApiAnalysis(
+        originalUrl: String,
+        response: UrlAnalysisApiResponse
+    ): UrlAnalysisResult {
+        val uri = try {
+            URI(response.submittedUrl)
+        } catch (_: Exception) {
+            null
+        }
+        val hostname = uri?.host
+            ?.trimEnd('.')
+            ?.lowercase(Locale.ROOT)
+            .orEmpty()
+        val isPhishing = response.predictedClass == "phishing"
+        val score = (response.modelScore * 100.0).toInt().coerceIn(0, 100)
+        val level = if (isPhishing) UrlRiskLevel.HIGH else UrlRiskLevel.LOW
+
+        return UrlAnalysisResult(
+            originalUrl = originalUrl,
+            normalizedUrl = response.submittedUrl,
+            domain = hostname,
+            hostname = hostname,
+            scheme = uri?.scheme?.lowercase(Locale.ROOT),
+            usesIpAddress = false,
+            isKnownShortener = false,
+            isPhishingPattern = isPhishing,
+            isFakeGovernmentOrBank = false,
+            indicators = listOf(response.warning),
+            riskAssessment = UrlRiskAssessment(
+                score = score,
+                level = level,
+                reasons = listOf(UrlRiskReason(response.warning, score)),
+                recommendations = listOf(
+                    if (isPhishing) {
+                        "Do not enter credentials or financial information."
+                    } else {
+                        "Verify the website independently before entering sensitive information."
+                    },
+                    response.disclaimer
+                ),
+                isLimited = false
+            )
+        )
     }
 
     private companion object {

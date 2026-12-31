@@ -1,4 +1,5 @@
 import ipaddress
+import logging
 import os
 import re
 import sys
@@ -9,6 +10,9 @@ from urllib.parse import urlsplit
 BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
+BACKEND_DIR = Path(__file__).resolve().parent
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
 
 from flask import Flask, jsonify, request
 from portable_predictor import PortablePredictor
@@ -23,7 +27,34 @@ from ml.url_detection.predict import DEFAULT_MODEL_PATH as URL_PHISHING_MODEL_PA
 from backend.services.url_classifier import URLClassifierUnavailable, classify_url
 
 app = Flask(__name__)
+app.logger.setLevel(logging.INFO)
 app.register_blueprint(qr_payload_blueprint)
+
+
+@app.before_request
+def log_request_received():
+    app.logger.info(
+        "Request received method=%s path=%s",
+        request.method,
+        request.path,
+    )
+
+
+@app.after_request
+def log_response_status(response):
+    log_method = (
+        app.logger.warning
+        if response.status_code >= 400
+        else app.logger.info
+    )
+    log_method(
+        "Request completed method=%s path=%s status=%s",
+        request.method,
+        request.path,
+        response.status_code,
+    )
+    return response
+
 
 # =====================================================
 # 1. PATH CONFIGURATION
@@ -293,6 +324,18 @@ def handle_method_not_allowed(error):
     return error
 
 
+@app.errorhandler(404)
+def handle_missing_auth_route(error):
+    if request.path.rstrip("/") in {"/login", "/register"}:
+        return jsonify({
+            "success": False,
+            "error": "endpoint_not_implemented",
+            "message": "Authentication endpoints are not implemented by this backend.",
+        }), 404
+
+    return error
+
+
 @app.route(
     "/api/analyze-url/",
     methods=["POST"],
@@ -517,7 +560,15 @@ def analyze_message():
     if error is not None:
         return error
 
-    result = sms_predictor.predict(message)
+    try:
+        result = sms_predictor.predict(message)
+    except Exception:
+        app.logger.exception("Android message analysis inference failed.")
+        return jsonify({
+            "status": "error",
+            "error": "service_unavailable",
+            "message": "Message analysis is temporarily unavailable.",
+        }), 503
 
     indicators = matched_indicators(message)
 

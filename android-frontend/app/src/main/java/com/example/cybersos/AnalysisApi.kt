@@ -38,6 +38,14 @@ internal data class QrAnalysisApiResponse(
     val recommendation: String
 )
 
+internal data class UrlAnalysisApiResponse(
+    val submittedUrl: String,
+    val predictedClass: String,
+    val modelScore: Double,
+    val warning: String,
+    val disclaimer: String
+)
+
 internal class AnalysisApi(
     private val baseUrl: String,
     private val transport: AnalysisTransport = UrlConnectionAnalysisTransport(baseUrl)
@@ -100,6 +108,55 @@ internal class AnalysisApi(
         return parseQrResponse(response.body)
     }
 
+    fun analyzeUrl(url: String): UrlAnalysisApiResponse {
+        val normalizedUrl = url.trim()
+        require(normalizedUrl.isNotEmpty()) { "URL cannot be empty." }
+        require(normalizedUrl.length <= MAX_URL_LENGTH) {
+            "URL cannot be longer than $MAX_URL_LENGTH characters."
+        }
+
+        val requestJson = JSONObject().put("url", normalizedUrl)
+        val response = transport.post("/api/analyze-url/", requestJson.toString())
+        if (response.statusCode !in 200..299) {
+            throw BackendApiException(
+                response.statusCode,
+                AnalysisResponseParser.errorMessage(response.body)
+                    ?: "The URL analyzer returned HTTP ${response.statusCode}."
+            )
+        }
+        return parseUrlResponse(response.body, normalizedUrl)
+    }
+
+    private fun parseUrlResponse(body: String, submittedUrl: String): UrlAnalysisApiResponse {
+        val json = try {
+            JSONObject(body)
+        } catch (e: JSONException) {
+            throw InvalidAnalysisResponseException("URL response was not valid JSON.", e)
+        }
+        if (json.opt("success") != true) {
+            throw InvalidAnalysisResponseException("URL analysis was not successful.")
+        }
+
+        val returnedUrl = requiredString(json, "url")
+        val predictedClass = requiredString(json, "predicted_class").lowercase(Locale.ROOT)
+        if (predictedClass !in setOf("legitimate", "phishing")) {
+            throw InvalidAnalysisResponseException("Unknown URL model prediction.")
+        }
+        val scoreValue = json.opt("model_score")
+        val modelScore = (scoreValue as? Number)?.toDouble()
+        if (modelScore == null || !modelScore.isFinite() || modelScore !in 0.0..1.0) {
+            throw InvalidAnalysisResponseException("Model score must be between 0 and 1.")
+        }
+
+        return UrlAnalysisApiResponse(
+            submittedUrl = if (returnedUrl.isNotBlank()) returnedUrl else submittedUrl,
+            predictedClass = predictedClass,
+            modelScore = modelScore,
+            warning = requiredString(json, "warning"),
+            disclaimer = requiredString(json, "disclaimer")
+        )
+    }
+
     private fun parseQrResponse(body: String): QrAnalysisApiResponse {
         val json = try {
             JSONObject(body)
@@ -155,6 +212,7 @@ internal class AnalysisApi(
 
     private companion object {
         const val MAX_MESSAGE_LENGTH = 5000
+        const val MAX_URL_LENGTH = 2048
         val QR_PAYLOAD_TYPES = setOf("URL", "UPI", "TEXT", "OTHER")
         val QR_RISK_LEVELS = setOf("HIGH", "MEDIUM", "LOW")
     }
