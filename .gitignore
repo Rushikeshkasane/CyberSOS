@@ -8,8 +8,8 @@ venv*/
 # Python cache
 __pycache__/
 *.py[cod]
-
-# Secrets
+venv/
+.venv/
 .env
 .env.*
 
@@ -33,3 +33,6 @@ Thumbs.db
 # Keep required dataset structure
 !datasets/raw/.gitkeep
 !datasets/processed/.gitkeep
+
+# Temporary Excel files
+~$*
