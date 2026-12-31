@@ -3,8 +3,11 @@ package com.example.cybersos
 import java.io.IOException
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.example.cybersos.security.manual.withBackendUnavailable
 
 class AnalysisApiTest {
     @Test
@@ -262,5 +265,83 @@ class AnalysisApiTest {
             expected
         }
         assertEquals("offline", networkFailure.message)
+    }
+
+    @Test
+    fun analyzeUrlSendsExpectedRequestAndParsesBackendPrediction() {
+        var requestedPath: String? = null
+        var requestedBody: String? = null
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { path, body ->
+                requestedPath = path
+                requestedBody = body
+                ApiHttpResponse(
+                    200,
+                    """
+                    {
+                      "success": true,
+                      "url": "https://example.test/login",
+                      "predicted_class": "phishing",
+                      "model_score": 0.92,
+                      "warning": "The URL may be unsafe.",
+                      "disclaimer": "Model output is not definitive."
+                    }
+                    """.trimIndent()
+                )
+            }
+        )
+
+        val result = api.analyzeUrl(" https://example.test/login ")
+
+        assertEquals("/api/analyze-url/", requestedPath)
+        assertEquals("https://example.test/login", JSONObject(requestedBody!!).getString("url"))
+        assertEquals("phishing", result.predictedClass)
+        assertEquals(0.92, result.modelScore, 0.0)
+    }
+
+    @Test
+    fun backendFailureReturnsExplicitLocalFallback() {
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { _, _ -> ApiHttpResponse(503, """{"error":"offline"}""") }
+        )
+
+        val outcome = runBackendWithLocalFallback(
+            backendCall = { api.analyzeUrl("https://example.test") },
+            localFallback = { failure -> "local:${failure.kind}:${failure.statusCode}" }
+        )
+
+        assertTrue(outcome is BackendAttempt.LocalFallback)
+        assertEquals(
+            "local:${BackendFailureKind.HTTP}:503",
+            (outcome as BackendAttempt.LocalFallback).value
+        )
+        assertEquals(503, outcome.failure.statusCode)
+    }
+
+    @Test
+    fun missingQrEndpointFallsBackAndLabelsUnavailableBackend() {
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { _, _ -> ApiHttpResponse(404, """{"error":"Not Found"}""") }
+        )
+        val payload = "Please share your OTP."
+        val outcome = runBackendWithLocalFallback(
+            backendCall = { api.analyzeQr(payload, "TEXT") },
+            localFallback = { failure ->
+                com.example.cybersos.QrContentAnalyzer.analyze(payload)
+                    .withBackendUnavailable(failure)
+            }
+        )
+
+        assertTrue(outcome is BackendAttempt.LocalFallback)
+        val fallback = outcome as BackendAttempt.LocalFallback
+        assertEquals(BackendFailureKind.HTTP, fallback.failure.kind)
+        assertEquals(404, fallback.failure.statusCode)
+        assertNotNull(fallback.value.suspiciousIndicators.firstOrNull {
+            it.contains("Backend QR analysis is unavailable (HTTP 404)")
+        })
+        assertFalse(fallback.value.suspiciousIndicators.isEmpty())
     }
 }

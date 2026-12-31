@@ -168,13 +168,21 @@ class URLResultActivity : QrThemeActivity() {
         }
 
         indicatorsContainer.removeAllViews()
+        val supplementalReasons = risk.reasons
+            .map { it.description }
+            .filter {
+                it.startsWith("CLSE local rule analysis:") ||
+                    it.startsWith("Backend URL")
+            }
         val indicatorsToDisplay = when (state) {
             UrlRiskLevel.HIGH, UrlRiskLevel.MEDIUM ->
                 risk.reasons.map { it.description }.ifEmpty {
                     listOf(getString(R.string.url_result_no_characteristics))
                 }
-            UrlRiskLevel.LOW -> listOf(getString(R.string.url_result_low_risk_message))
-            UrlRiskLevel.UNKNOWN -> listOf(getString(R.string.url_result_unknown_characteristics))
+            UrlRiskLevel.LOW ->
+                listOf(getString(R.string.url_result_low_risk_message)) + supplementalReasons
+            UrlRiskLevel.UNKNOWN ->
+                listOf(getString(R.string.url_result_unknown_characteristics)) + supplementalReasons
         }
 
         indicatorsToDisplay.forEach { text ->

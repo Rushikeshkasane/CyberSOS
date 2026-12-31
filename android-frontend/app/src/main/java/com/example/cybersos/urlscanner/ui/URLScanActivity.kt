@@ -7,8 +7,16 @@ import android.view.View
 import android.widget.ImageButton
 import android.widget.ProgressBar
 import android.widget.TextView
+import com.example.cybersos.AnalysisApi
+import com.example.cybersos.BackendAttempt
+import com.example.cybersos.BuildConfig
 import com.example.cybersos.QrThemeActivity
 import com.example.cybersos.R
+import com.example.cybersos.runBackendWithLocalFallback
+import com.example.cybersos.security.manual.ManualDetectionManager
+import com.example.cybersos.security.manual.withBackendUnavailable
+import com.example.cybersos.security.manual.withBackendUrlResult
+import com.example.cybersos.security.manual.withLocalThreatResult
 import com.example.cybersos.urlscanner.analyzer.UrlContentAnalyzer
 import com.example.cybersos.urlscanner.model.toBundle
 import com.example.cybersos.urlscanner.repository.UrlScanHistoryRepository
@@ -22,6 +30,7 @@ import java.util.UUID
 class URLScanActivity : QrThemeActivity() {
 
     private val navigationGuard = UrlNavigationGuard()
+    private val manualDetectionManager = ManualDetectionManager()
     private lateinit var progress: ProgressBar
     private lateinit var tvUrlScanTarget: TextView
     private lateinit var tvUrlScanStepMessage: TextView
@@ -57,8 +66,25 @@ class URLScanActivity : QrThemeActivity() {
 
         lifecycleScope.launch {
             try {
-                val analysis = withContext(Dispatchers.Default) {
-                    UrlContentAnalyzer.analyze(url)
+                val localAnalysis = withContext(Dispatchers.Default) {
+                    val featureAnalysis = UrlContentAnalyzer.analyze(url)
+                    val localResult = manualDetectionManager.analyzeUrl(url)
+                    featureAnalysis.withLocalThreatResult(localResult)
+                }
+                val backendAttempt = withContext(Dispatchers.IO) {
+                    runBackendWithLocalFallback(
+                        backendCall = {
+                            AnalysisApi(BuildConfig.API_BASE_URL).analyzeUrl(url)
+                        },
+                        localFallback = { failure ->
+                            localAnalysis.withBackendUnavailable(failure)
+                        }
+                    )
+                }
+                val analysis = when (backendAttempt) {
+                    is BackendAttempt.Remote ->
+                        localAnalysis.withBackendUrlResult(backendAttempt.value)
+                    is BackendAttempt.LocalFallback -> backendAttempt.value
                 }
                 val scannedAt = System.currentTimeMillis()
                 val eventId = UUID.randomUUID().toString()

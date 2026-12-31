@@ -1,5 +1,6 @@
 package com.example.cybersos
 
+import com.example.cybersos.security.engine.ThreatResult
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -15,7 +16,8 @@ internal data class AnalysisResult(
     val recommendedAction: String,
     val receivedText: String,
     val analysisStatus: String?,
-    val analysisSource: String?
+    val analysisSource: String?,
+    val localThreatResult: ThreatResult? = null
 )
 
 internal data class ApiHttpResponse(val statusCode: Int, val body: String)
@@ -34,6 +36,54 @@ internal data class QrAnalysisApiResponse(
     val reasons: List<String>,
     val recommendation: String
 )
+
+internal data class UrlAnalysisApiResponse(
+    val url: String,
+    val predictedClass: String,
+    val modelScore: Double,
+    val warning: String,
+    val disclaimer: String
+)
+
+internal enum class BackendFailureKind {
+    NETWORK,
+    HTTP,
+    INVALID_RESPONSE
+}
+
+internal data class BackendFailure(
+    val kind: BackendFailureKind,
+    val statusCode: Int? = null
+)
+
+internal sealed class BackendAttempt<out Remote, out Fallback> {
+    data class Remote<T>(val value: T) : BackendAttempt<T, Nothing>()
+    data class LocalFallback<T>(
+        val value: T,
+        val failure: BackendFailure
+    ) : BackendAttempt<Nothing, T>()
+}
+
+internal fun <Remote, Fallback> runBackendWithLocalFallback(
+    backendCall: () -> Remote,
+    localFallback: (BackendFailure) -> Fallback
+): BackendAttempt<Remote, Fallback> {
+    return try {
+        BackendAttempt.Remote(backendCall())
+    } catch (_: IOException) {
+        val failure = BackendFailure(BackendFailureKind.NETWORK)
+        BackendAttempt.LocalFallback(localFallback(failure), failure)
+    } catch (error: BackendApiException) {
+        val failure = BackendFailure(
+            kind = BackendFailureKind.HTTP,
+            statusCode = error.responseCode
+        )
+        BackendAttempt.LocalFallback(localFallback(failure), failure)
+    } catch (_: InvalidAnalysisResponseException) {
+        val failure = BackendFailure(BackendFailureKind.INVALID_RESPONSE)
+        BackendAttempt.LocalFallback(localFallback(failure), failure)
+    }
+}
 
 internal class AnalysisApi(
     private val baseUrl: String,
@@ -58,6 +108,25 @@ internal class AnalysisApi(
         return AnalysisResponseParser.parse(response.body, normalizedMessage)
     }
 
+    fun analyzeUrl(url: String): UrlAnalysisApiResponse {
+        val normalizedUrl = url.trim()
+        require(normalizedUrl.isNotEmpty()) { "URL cannot be empty." }
+        require(normalizedUrl.length <= MAX_URL_LENGTH) {
+            "URL cannot be longer than $MAX_URL_LENGTH characters."
+        }
+
+        val requestBody = JSONObject().put("url", normalizedUrl).toString()
+        val response = transport.post("/api/analyze-url/", requestBody)
+        if (response.statusCode !in 200..299) {
+            throw BackendApiException(
+                response.statusCode,
+                AnalysisResponseParser.errorMessage(response.body)
+                    ?: "The URL analyzer returned HTTP ${response.statusCode}."
+            )
+        }
+        return parseUrlResponse(response.body)
+    }
+
     fun analyzeQr(payload: String, payloadType: String): QrAnalysisApiResponse {
         require(payload.isNotBlank()) { "Payload cannot be empty." }
         val normalizedPayloadType = payloadType.trim().uppercase(Locale.ROOT)
@@ -76,6 +145,38 @@ internal class AnalysisApi(
             )
         }
         return parseQrResponse(response.body)
+    }
+
+    private fun parseUrlResponse(body: String): UrlAnalysisApiResponse {
+        val json = try {
+            JSONObject(body)
+        } catch (e: JSONException) {
+            throw InvalidAnalysisResponseException("Response was not a JSON object.", e)
+        }
+        if (json.opt("success") != true) {
+            throw InvalidAnalysisResponseException("URL analysis was not successful.")
+        }
+
+        val predictedClass = requiredString(json, "predicted_class")
+            .lowercase(Locale.ROOT)
+        if (predictedClass !in URL_PREDICTION_CLASSES) {
+            throw InvalidAnalysisResponseException("Unknown URL prediction class.")
+        }
+        val scoreValue = json.opt("model_score")
+        val modelScore = (scoreValue as? Number)?.toDouble()
+        if (modelScore == null || !modelScore.isFinite() || modelScore !in 0.0..1.0) {
+            throw InvalidAnalysisResponseException(
+                "URL model score must be between 0 and 1."
+            )
+        }
+
+        return UrlAnalysisApiResponse(
+            url = requiredString(json, "url"),
+            predictedClass = predictedClass,
+            modelScore = modelScore,
+            warning = requiredString(json, "warning"),
+            disclaimer = requiredString(json, "disclaimer")
+        )
     }
 
     private fun parseQrResponse(body: String): QrAnalysisApiResponse {
@@ -133,8 +234,10 @@ internal class AnalysisApi(
 
     private companion object {
         const val MAX_MESSAGE_LENGTH = 5000
+        const val MAX_URL_LENGTH = 2048
         val QR_PAYLOAD_TYPES = setOf("URL", "UPI", "TEXT", "OTHER")
         val QR_RISK_LEVELS = setOf("HIGH", "MEDIUM", "LOW")
+        val URL_PREDICTION_CLASSES = setOf("legitimate", "phishing")
     }
 
     private fun requiredString(json: JSONObject, field: String): String {

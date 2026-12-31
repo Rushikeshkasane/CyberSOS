@@ -25,6 +25,7 @@ internal data class QrScannerPreferences(
     val vibration: Boolean = true,
     val automaticScanning: Boolean = false,
     val riskWarningNotifications: Boolean = false,
+    val automaticNotificationDetection: Boolean = false,
     val showSecurityRecommendations: Boolean = true,
     val saveScanHistory: Boolean = true,
     val themeMode: QrThemeMode = QrThemeMode.SYSTEM
@@ -36,6 +37,7 @@ internal enum class QrScannerPreference {
     VIBRATION,
     AUTOMATIC_SCANNING,
     RISK_WARNING_NOTIFICATIONS,
+    AUTOMATIC_NOTIFICATION_DETECTION,
     SHOW_SECURITY_RECOMMENDATIONS,
     SAVE_SCAN_HISTORY
 }
@@ -52,6 +54,8 @@ internal class QrScannerSettingsRepository private constructor(context: Context)
             vibration = values[VIBRATION] ?: true,
             automaticScanning = values[AUTOMATIC_SCANNING] ?: false,
             riskWarningNotifications = values[RISK_WARNING_NOTIFICATIONS] ?: false,
+            automaticNotificationDetection =
+                values[AUTOMATIC_NOTIFICATION_DETECTION] ?: false,
             showSecurityRecommendations = values[SHOW_SECURITY_RECOMMENDATIONS] ?: true,
             saveScanHistory = values[SAVE_SCAN_HISTORY] ?: true,
             themeMode = QrThemeMode.fromStorageValue(values[THEME_MODE])
@@ -67,6 +71,8 @@ internal class QrScannerSettingsRepository private constructor(context: Context)
                 QrScannerPreference.AUTOMATIC_SCANNING -> values[AUTOMATIC_SCANNING] = enabled
                 QrScannerPreference.RISK_WARNING_NOTIFICATIONS ->
                     values[RISK_WARNING_NOTIFICATIONS] = enabled
+                QrScannerPreference.AUTOMATIC_NOTIFICATION_DETECTION ->
+                    values[AUTOMATIC_NOTIFICATION_DETECTION] = enabled
                 QrScannerPreference.SHOW_SECURITY_RECOMMENDATIONS ->
                     values[SHOW_SECURITY_RECOMMENDATIONS] = enabled
                 QrScannerPreference.SAVE_SCAN_HISTORY -> values[SAVE_SCAN_HISTORY] = enabled
@@ -85,6 +91,8 @@ internal class QrScannerSettingsRepository private constructor(context: Context)
         private val AUTOMATIC_SCANNING = booleanPreferencesKey("automatic_scanning")
         private val RISK_WARNING_NOTIFICATIONS =
             booleanPreferencesKey("risk_warning_notifications")
+        private val AUTOMATIC_NOTIFICATION_DETECTION =
+            booleanPreferencesKey("automatic_notification_detection")
         private val SHOW_SECURITY_RECOMMENDATIONS =
             booleanPreferencesKey("show_security_recommendations")
         private val SAVE_SCAN_HISTORY = booleanPreferencesKey("save_scan_history")

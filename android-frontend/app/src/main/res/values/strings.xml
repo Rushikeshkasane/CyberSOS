@@ -35,6 +35,7 @@
     <string name="risk_high_label">HIGH RISK</string>
     <string name="risk_medium_label">MEDIUM RISK</string>
     <string name="risk_low_label">LOW RISK</string>
+    <string name="risk_unknown_label">UNKNOWN</string>
     <string name="why_flagged">Why this was flagged</string>
     <string name="no_reasons_detected">No strong scam indicators were detected by this check.</string>
     <string name="recommended_action_title">Recommended action</string>
@@ -176,6 +177,19 @@
     <string name="qr_settings_automatic_summary">Start camera scanning when this screen opens.</string>
     <string name="qr_settings_risk_notifications">Risk warning notifications</string>
     <string name="qr_settings_risk_notifications_summary">Alert for medium- or high-risk scans.</string>
+    <string name="auto_detection_listener_label">CyberSOS notification threat detection</string>
+    <string name="auto_detection_toggle_title">Automatic notification detection</string>
+    <string name="auto_detection_toggle_summary">Analyze eligible message notifications locally. Detection is off until enabled.</string>
+    <string name="auto_detection_access_granted">Notification access: granted</string>
+    <string name="auto_detection_access_not_granted">Notification access: not granted</string>
+    <string name="auto_detection_warning_notifications_disabled">Allow CyberSOS notifications to receive automatic warnings.</string>
+    <string name="auto_detection_open_access_settings">Open notification access settings</string>
+    <string name="auto_detection_access_denied">Notification access was not granted. Detection remains off.</string>
+    <string name="auto_detection_warning_permission_denied">Allow CyberSOS notifications to enable automatic warnings.</string>
+    <string name="auto_detection_settings_unavailable">Could not open notification access settings.</string>
+    <string name="auto_detection_warning_title">CyberSOS security warning</string>
+    <string name="auto_detection_warning_message">An eligible notification matched local security rules. Verify requests independently.</string>
+    <string name="auto_detection_warning_channel">Automatic security warnings</string>
     <string name="qr_settings_recommendations">Display security recommendations</string>
     <string name="qr_settings_recommendations_summary">Show guidance on result and detail screens.</string>
     <string name="qr_settings_save_history">Save QR scan history</string>

@@ -13,6 +13,10 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.widget.AppCompatButton
 import androidx.lifecycle.lifecycleScope
+import com.example.cybersos.security.manual.withBackendUnavailable
+import com.example.cybersos.security.manual.ManualDetectionManager
+import com.example.cybersos.security.manual.withLocalThreatResult
+import com.example.cybersos.runBackendWithLocalFallback
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
@@ -38,6 +42,7 @@ internal const val EXTRA_QR_RECOMMENDED_ACTION =
 class QRResultActivity : QrThemeActivity() {
 
     private val navigationGuard = QrNavigationGuard()
+    private val manualDetectionManager = ManualDetectionManager()
     private var scannedAtMillis: Long = 0L
     private var currentAnalysis: QrContentAnalysis? = null
     private var currentApiClassification: String? = null
@@ -54,7 +59,6 @@ class QRResultActivity : QrThemeActivity() {
             ?.toQrContentAnalysis()
             ?: content.takeIf { it.isNotBlank() }?.let(QrContentAnalyzer::analyze)
 
-        currentAnalysis = initialAnalysis
         currentApiClassification = savedInstanceState?.getString(KEY_QR_API_CLASSIFICATION)
 
         val savedScanTime = savedInstanceState?.getLong(EXTRA_QR_SCANNED_AT, 0L) ?: 0L
@@ -68,6 +72,16 @@ class QRResultActivity : QrThemeActivity() {
         val shouldHandleCompletedScan = !isSample && !isFromHistory &&
             savedInstanceState == null && content.isNotBlank() &&
             initialAnalysis?.originalPayload?.isNotBlank() == true
+        val analysisForCompletedScan = initialAnalysis?.takeIf { shouldHandleCompletedScan }
+        val localThreatResult = if (shouldHandleCompletedScan) {
+            manualDetectionManager.analyzeQrContent(content, scannedAtMillis)
+        } else {
+            null
+        }
+        val initialAnalysisWithLocalResult = localThreatResult?.let { result ->
+            initialAnalysis?.withLocalThreatResult(result)
+        } ?: initialAnalysis
+        currentAnalysis = initialAnalysisWithLocalResult
         val scanEventId = intent.getStringExtra(EXTRA_QR_SCAN_EVENT_ID)
             ?: UUID.randomUUID().toString()
 
@@ -88,7 +102,7 @@ class QRResultActivity : QrThemeActivity() {
             multipleNotice.visibility = View.VISIBLE
         }
 
-        bindAnalysisUi(initialAnalysis, isSample, content)
+        bindAnalysisUi(initialAnalysisWithLocalResult, isSample, content)
 
         val apiLoading = findViewById<View>(R.id.qrApiLoadingContainer)
 
@@ -110,43 +124,58 @@ class QRResultActivity : QrThemeActivity() {
 
                         if (firstPreferences) {
                             firstPreferences = false
-                            if (shouldHandleCompletedScan) {
+                            if (analysisForCompletedScan != null) {
                                 apiLoading.visibility = View.VISIBLE
-                                val serverResult = try {
+                                val backendAttempt = try {
                                     withContext(Dispatchers.IO) {
-                                        val apiResponse = AnalysisApi(BuildConfig.API_BASE_URL)
-                                            .analyzeQr(content, initialAnalysis.payloadType.name)
-                                        initialAnalysis.mergeWithApiResponse(apiResponse) to
-                                            apiResponse.classification
+                                    runBackendWithLocalFallback(
+                                        backendCall = {
+                                            AnalysisApi(BuildConfig.API_BASE_URL)
+                                                .analyzeQr(
+                                                    content,
+                                                    analysisForCompletedScan.payloadType.name
+                                                )
+                                        },
+                                        localFallback = { failure ->
+                                            (initialAnalysisWithLocalResult
+                                                ?: analysisForCompletedScan)
+                                                .withBackendUnavailable(failure)
+                                        }
+                                    )
                                     }
-                                } catch (_: IOException) {
-                                    null
-                                } catch (_: BackendApiException) {
-                                    null
-                                } catch (_: InvalidAnalysisResponseException) {
-                                    null
                                 } finally {
                                     apiLoading.visibility = View.GONE
                                 }
 
-                                val finalAnalysis = if (serverResult != null) {
-                                    val (effectiveAnalysis, classification) = serverResult
+                                val finalAnalysis = when (backendAttempt) {
+                                    is BackendAttempt.Remote -> {
+                                    val apiResponse = backendAttempt.value
+                                    val mergedAnalysis =
+                                        analysisForCompletedScan.mergeWithApiResponse(apiResponse)
+                                    val effectiveAnalysis = localThreatResult?.let {
+                                        mergedAnalysis.withLocalThreatResult(it)
+                                    } ?: mergedAnalysis
                                     currentAnalysis = effectiveAnalysis
-                                    currentApiClassification = classification
+                                    currentApiClassification = apiResponse.classification
                                     bindAnalysisUi(
                                         effectiveAnalysis,
                                         isSample,
                                         content,
-                                        classification
+                                        apiResponse.classification
                                     )
                                     effectiveAnalysis
-                                } else {
+                                    }
+                                    is BackendAttempt.LocalFallback -> {
                                     Toast.makeText(
                                         this@QRResultActivity,
                                         R.string.qr_api_offline_notice,
                                         Toast.LENGTH_LONG
                                     ).show()
-                                    initialAnalysis
+                                    backendAttempt.value.also {
+                                        currentAnalysis = it
+                                        bindAnalysisUi(it, isSample, content)
+                                    }
+                                    }
                                 }
 
                                 if (preferences.saveScanHistory) {

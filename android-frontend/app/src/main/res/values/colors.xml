@@ -20,9 +20,11 @@
     <color name="risk_high">#B42318</color>
     <color name="risk_medium">#8A5A00</color>
     <color name="risk_low">#137A52</color>
+    <color name="risk_unknown">#61738F</color>
     <color name="risk_high_bg">#FFE8E8</color>
     <color name="risk_medium_bg">#FFF0CC</color>
     <color name="risk_low_bg">#E5F7EF</color>
+    <color name="risk_unknown_bg">#EAF4FF</color>
 
     <!-- Chip & Border Styling -->
     <color name="chip_bg">#EAF4FF</color>

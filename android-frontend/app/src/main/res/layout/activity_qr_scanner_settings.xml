@@ -161,6 +161,30 @@
             android:paddingHorizontal="16dp">
 
             <include
+                android:id="@+id/settingAutomaticNotificationDetection"
+                layout="@layout/item_qr_setting" />
+
+            <TextView
+                android:id="@+id/tvNotificationAccessStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="8dp"
+                android:textColor="@color/qr_text_secondary"
+                android:textSize="12sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnNotificationAccessSettings"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/qr_secondary_button_bg"
+                android:text="@string/auto_detection_open_access_settings"
+                android:textAllCaps="false"
+                android:textColor="@color/qr_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <include
                 android:id="@+id/settingRiskNotifications"
                 layout="@layout/item_qr_setting" />
 

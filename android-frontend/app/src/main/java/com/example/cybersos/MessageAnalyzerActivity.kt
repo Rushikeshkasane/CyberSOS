@@ -16,11 +16,18 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.cybersos.BackendAttempt
+import com.example.cybersos.runBackendWithLocalFallback
+import com.example.cybersos.security.manual.ManualDetectionManager
+import com.example.cybersos.security.manual.toLocalDisplayReason
+import com.example.cybersos.security.manual.toMessageFallback
+import com.example.cybersos.security.manual.withLocalThreatResult
 import java.io.IOException
 import java.util.Locale
 
 class MessageAnalyzerActivity : AppCompatActivity() {
 
+    private val manualDetectionManager = ManualDetectionManager()
     private lateinit var etMessage: EditText
     private lateinit var btnAnalyze: Button
     private lateinit var tvError: TextView
@@ -157,7 +164,21 @@ class MessageAnalyzerActivity : AppCompatActivity() {
 
             Thread({
                 try {
-                    val analysis = AnalysisApi(BuildConfig.API_BASE_URL).analyze(userMessage)
+                    val localResult = manualDetectionManager.analyzeMessage(userMessage)
+                    val analysisAttempt = runBackendWithLocalFallback(
+                        backendCall = {
+                            AnalysisApi(BuildConfig.API_BASE_URL)
+                                .analyze(userMessage)
+                                .withLocalThreatResult(localResult)
+                        },
+                        localFallback = { failure ->
+                            localResult.toMessageFallback(userMessage, failure)
+                        }
+                    )
+                    val analysis = when (analysisAttempt) {
+                        is BackendAttempt.Remote -> analysisAttempt.value
+                        is BackendAttempt.LocalFallback -> analysisAttempt.value
+                    }
 
                     runOnUiThread {
                         showAnalysis(
@@ -211,12 +232,14 @@ class MessageAnalyzerActivity : AppCompatActivity() {
         val riskColorResource = when (analysis.riskLevel) {
             "HIGH" -> R.color.risk_high
             "MEDIUM" -> R.color.risk_medium
+            "UNKNOWN" -> R.color.risk_unknown
             else -> R.color.risk_low
         }
         val riskColor = getColor(riskColorResource)
         val badgeColor = when (analysis.riskLevel) {
             "HIGH" -> getColor(R.color.risk_high_bg)
             "MEDIUM" -> getColor(R.color.risk_medium_bg)
+            "UNKNOWN" -> getColor(R.color.risk_unknown_bg)
             else -> getColor(R.color.risk_low_bg)
         }
 
@@ -224,6 +247,7 @@ class MessageAnalyzerActivity : AppCompatActivity() {
             when (analysis.riskLevel) {
                 "HIGH" -> R.string.risk_high_label
                 "MEDIUM" -> R.string.risk_medium_label
+                "UNKNOWN" -> R.string.risk_unknown_label
                 else -> R.string.risk_low_label
             }
         )
@@ -248,7 +272,11 @@ class MessageAnalyzerActivity : AppCompatActivity() {
         tvToggleOriginal.setText(R.string.show_original_message)
 
         reasonsContainer.removeAllViews()
-        val displayedReasons = analysis.reasons.ifEmpty {
+        val displayedReasons = (
+            analysis.reasons + listOfNotNull(
+                analysis.localThreatResult?.toLocalDisplayReason()
+            )
+        ).ifEmpty {
             listOf(getString(R.string.no_reasons_detected))
         }
         displayedReasons.forEach { reason ->

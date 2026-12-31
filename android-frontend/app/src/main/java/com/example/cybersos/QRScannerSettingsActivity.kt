@@ -1,10 +1,14 @@
 package com.example.cybersos
 
 import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.util.Log
 import android.view.View
 import android.widget.ImageButton
@@ -15,7 +19,9 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.AppCompatButton
 import androidx.core.content.ContextCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.lifecycleScope
+import com.example.cybersos.security.automatic.NotificationListenerAccess
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.switchmaterial.SwitchMaterial
@@ -32,6 +38,8 @@ class QRScannerSettingsActivity : QrThemeActivity() {
     private val switches = mutableMapOf<QrScannerPreference, SwitchMaterial>()
     private var currentPreferences = QrScannerPreferences()
     private var applyingPreferences = false
+    private var pendingListenerAccessEnable = false
+    private var pendingWarningSettingsEnable = false
 
     private val requestNotificationsPermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -45,6 +53,35 @@ class QRScannerSettingsActivity : QrThemeActivity() {
             Toast.makeText(
                 this,
                 R.string.qr_settings_notifications_denied,
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+
+    private val requestAutomaticWarningPermission = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            if (NotificationListenerAccess.isGranted(this) &&
+                NotificationListenerAccess.canPostWarnings(this)
+            ) {
+                persistPreference(QrScannerPreference.AUTOMATIC_NOTIFICATION_DETECTION, true)
+            } else if (!NotificationManagerCompat.from(this).areNotificationsEnabled()) {
+                pendingWarningSettingsEnable = true
+                openAppNotificationSettings()
+            } else {
+                Toast.makeText(
+                    this,
+                    R.string.auto_detection_access_denied,
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        } else {
+            currentPreferences = currentPreferences.copy(automaticNotificationDetection = false)
+            setSwitchSilently(QrScannerPreference.AUTOMATIC_NOTIFICATION_DETECTION, false)
+            Toast.makeText(
+                this,
+                R.string.auto_detection_warning_permission_denied,
                 Toast.LENGTH_LONG
             ).show()
         }
@@ -110,6 +147,15 @@ class QRScannerSettingsActivity : QrThemeActivity() {
             R.string.qr_settings_risk_notifications_summary
         )
         bindPreferenceRow(
+            R.id.settingAutomaticNotificationDetection,
+            QrScannerPreference.AUTOMATIC_NOTIFICATION_DETECTION,
+            R.string.auto_detection_toggle_title,
+            R.string.auto_detection_toggle_summary
+        )
+        findViewById<AppCompatButton>(R.id.btnNotificationAccessSettings)
+            .setOnClickListener { openNotificationAccessSettings() }
+        updateNotificationAccessStatus()
+        bindPreferenceRow(
             R.id.settingRecommendations,
             QrScannerPreference.SHOW_SECURITY_RECOMMENDATIONS,
             R.string.qr_settings_recommendations,
@@ -152,7 +198,11 @@ class QRScannerSettingsActivity : QrThemeActivity() {
         preferenceSwitch.contentDescription = getString(titleId)
         preferenceSwitch.setOnCheckedChangeListener { _, checked ->
             if (applyingPreferences) return@setOnCheckedChangeListener
-            if (preference == QrScannerPreference.RISK_WARNING_NOTIFICATIONS &&
+            if (preference == QrScannerPreference.AUTOMATIC_NOTIFICATION_DETECTION &&
+                checked
+            ) {
+                requestAutomaticDetectionEnable()
+            } else if (preference == QrScannerPreference.RISK_WARNING_NOTIFICATIONS &&
                 checked && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                 ContextCompat.checkSelfPermission(
                     this,
@@ -167,30 +217,46 @@ class QRScannerSettingsActivity : QrThemeActivity() {
     }
 
     private fun applyPreferences(preferences: QrScannerPreferences) {
-        currentPreferences = preferences
+        val notificationDetectionUnavailable =
+            preferences.automaticNotificationDetection &&
+                (!NotificationListenerAccess.isGranted(this) ||
+                    !NotificationListenerAccess.canPostWarnings(this))
+        currentPreferences = if (notificationDetectionUnavailable) {
+            preferences.copy(automaticNotificationDetection = false)
+        } else {
+            preferences
+        }
+        val effectivePreferences = currentPreferences
         applyingPreferences = true
-        setChecked(QrScannerPreference.FLASHLIGHT_DEFAULT, preferences.flashlightDefault)
-        setChecked(QrScannerPreference.SCAN_SOUND, preferences.scanSound)
-        setChecked(QrScannerPreference.VIBRATION, preferences.vibration)
-        setChecked(QrScannerPreference.AUTOMATIC_SCANNING, preferences.automaticScanning)
+        setChecked(QrScannerPreference.FLASHLIGHT_DEFAULT, effectivePreferences.flashlightDefault)
+        setChecked(QrScannerPreference.SCAN_SOUND, effectivePreferences.scanSound)
+        setChecked(QrScannerPreference.VIBRATION, effectivePreferences.vibration)
+        setChecked(QrScannerPreference.AUTOMATIC_SCANNING, effectivePreferences.automaticScanning)
         setChecked(
             QrScannerPreference.RISK_WARNING_NOTIFICATIONS,
-            preferences.riskWarningNotifications
+            effectivePreferences.riskWarningNotifications
+        )
+        setChecked(
+            QrScannerPreference.AUTOMATIC_NOTIFICATION_DETECTION,
+            effectivePreferences.automaticNotificationDetection
         )
         setChecked(
             QrScannerPreference.SHOW_SECURITY_RECOMMENDATIONS,
-            preferences.showSecurityRecommendations
+            effectivePreferences.showSecurityRecommendations
         )
-        setChecked(QrScannerPreference.SAVE_SCAN_HISTORY, preferences.saveScanHistory)
-        QrThemeController.rememberMode(preferences.themeMode)
+        setChecked(QrScannerPreference.SAVE_SCAN_HISTORY, effectivePreferences.saveScanHistory)
+        QrThemeController.rememberMode(effectivePreferences.themeMode)
         themeModeGroup.check(
-            when (preferences.themeMode) {
+            when (effectivePreferences.themeMode) {
                 QrThemeMode.LIGHT -> R.id.qrThemeLight
                 QrThemeMode.DARK -> R.id.qrThemeDark
                 QrThemeMode.SYSTEM -> R.id.qrThemeSystem
             }
         )
         applyingPreferences = false
+        if (notificationDetectionUnavailable) {
+            persistPreference(QrScannerPreference.AUTOMATIC_NOTIFICATION_DETECTION, false)
+        }
     }
 
     private fun selectThemeMode(mode: QrThemeMode) {
@@ -260,9 +326,88 @@ class QRScannerSettingsActivity : QrThemeActivity() {
         QrScannerPreference.VIBRATION -> values.vibration
         QrScannerPreference.AUTOMATIC_SCANNING -> values.automaticScanning
         QrScannerPreference.RISK_WARNING_NOTIFICATIONS -> values.riskWarningNotifications
+        QrScannerPreference.AUTOMATIC_NOTIFICATION_DETECTION ->
+            values.automaticNotificationDetection
         QrScannerPreference.SHOW_SECURITY_RECOMMENDATIONS ->
             values.showSecurityRecommendations
         QrScannerPreference.SAVE_SCAN_HISTORY -> values.saveScanHistory
+    }
+
+    private fun requestAutomaticDetectionEnable() {
+        if (!NotificationListenerAccess.isGranted(this)) {
+            pendingListenerAccessEnable = true
+            setSwitchSilently(QrScannerPreference.AUTOMATIC_NOTIFICATION_DETECTION, false)
+            openNotificationAccessSettings()
+            return
+        }
+        requestWarningPermissionOrEnable()
+    }
+
+    private fun requestWarningPermissionOrEnable() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestAutomaticWarningPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else if (!NotificationManagerCompat.from(this).areNotificationsEnabled()) {
+            pendingWarningSettingsEnable = true
+            openAppNotificationSettings()
+        } else {
+            persistPreference(QrScannerPreference.AUTOMATIC_NOTIFICATION_DETECTION, true)
+        }
+    }
+
+    private fun openAppNotificationSettings() {
+        val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+        } else {
+            Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.parse("package:$packageName")
+            )
+        }
+        try {
+            startActivity(intent)
+        } catch (error: ActivityNotFoundException) {
+            pendingWarningSettingsEnable = false
+            Log.w(TAG, "App notification settings are unavailable.", error)
+            Toast.makeText(
+                this,
+                R.string.auto_detection_warning_permission_denied,
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+
+    private fun openNotificationAccessSettings() {
+        try {
+            startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+        } catch (error: ActivityNotFoundException) {
+            pendingListenerAccessEnable = false
+            setSwitchSilently(QrScannerPreference.AUTOMATIC_NOTIFICATION_DETECTION, false)
+            Log.w(TAG, "Notification access settings are unavailable.", error)
+            Toast.makeText(
+                this,
+                R.string.auto_detection_settings_unavailable,
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+
+    private fun updateNotificationAccessStatus(
+        granted: Boolean = NotificationListenerAccess.isGranted(this)
+    ) {
+        findViewById<TextView>(R.id.tvNotificationAccessStatus).setText(
+            when {
+                !granted -> R.string.auto_detection_access_not_granted
+                !NotificationListenerAccess.canPostWarnings(this) ->
+                    R.string.auto_detection_warning_notifications_disabled
+                else -> R.string.auto_detection_access_granted
+            }
+        )
     }
 
     private fun confirmClearHistory() {
@@ -311,6 +456,49 @@ class QRScannerSettingsActivity : QrThemeActivity() {
     override fun onResume() {
         super.onResume()
         navigationGuard.reset()
+        if (!::settingsRepository.isInitialized) return
+
+        val accessGranted = NotificationListenerAccess.isGranted(this)
+        updateNotificationAccessStatus(accessGranted)
+        if (pendingListenerAccessEnable) {
+            pendingListenerAccessEnable = false
+            if (accessGranted) {
+                requestWarningPermissionOrEnable()
+            } else {
+                setSwitchSilently(QrScannerPreference.AUTOMATIC_NOTIFICATION_DETECTION, false)
+                Toast.makeText(
+                    this,
+                    R.string.auto_detection_access_denied,
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        } else if (pendingWarningSettingsEnable) {
+            pendingWarningSettingsEnable = false
+            if (accessGranted && NotificationListenerAccess.canPostWarnings(this)) {
+                persistPreference(QrScannerPreference.AUTOMATIC_NOTIFICATION_DETECTION, true)
+            } else {
+                Toast.makeText(
+                    this,
+                    if (accessGranted) R.string.auto_detection_warning_permission_denied
+                    else R.string.auto_detection_access_denied,
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        } else if (
+            currentPreferences.automaticNotificationDetection &&
+            (!accessGranted || !NotificationListenerAccess.canPostWarnings(this))
+        ) {
+            currentPreferences = currentPreferences.copy(automaticNotificationDetection = false)
+            setSwitchSilently(QrScannerPreference.AUTOMATIC_NOTIFICATION_DETECTION, false)
+            persistPreference(QrScannerPreference.AUTOMATIC_NOTIFICATION_DETECTION, false)
+            if (accessGranted) {
+                Toast.makeText(
+                    this,
+                    R.string.auto_detection_warning_permission_denied,
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
     }
 
     private companion object {
