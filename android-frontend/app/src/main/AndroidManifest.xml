@@ -120,6 +120,55 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- INDEPENDENT DIGITAL EVIDENCE VAULT MODULE -->
+        <activity
+            android:name=".evidencevault.ui.EvidenceVaultDashboardActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.EvidenceVault"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".evidencevault.ui.AddEvidenceActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.EvidenceVault"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".evidencevault.ui.EvidenceLibraryActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.EvidenceVault"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".evidencevault.ui.EvidenceDetailsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.EvidenceVault"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".evidencevault.ui.EvidenceVerificationActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.EvidenceVault"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".evidencevault.ui.IncidentManagementActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.EvidenceVault"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".evidencevault.ui.ChainOfCustodyActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.EvidenceVault"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".evidencevault.ui.EvidenceExportActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.EvidenceVault"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>

@@ -1,0 +1,58 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Soft outer glow circle -->
+    <path
+        android:fillColor="#33FFFFFF"
+        android:pathData="M48,6 A42,42 0 1,1 47.99,6 Z" />
+    <!-- Secure folder back tab -->
+    <path
+        android:fillColor="#E1F0FF"
+        android:pathData="M18,32 C18,28.7 20.7,26 24,26 L38,26 L44,32 L72,32 C75.3,32 78,34.7 78,38 L78,66 C78,69.3 75.3,72 72,72 L24,72 C20.7,72 18,69.3 18,66 Z" />
+    <!-- Document peeking inside folder -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,22 L62,22 C63.7,22 65,23.3 65,25 L65,50 L25,50 L25,25 C25,23.3 26.3,22 28,22 Z" />
+    <path
+        android:fillColor="#BFD8F8"
+        android:pathData="M31,29 L55,29 L55,32 L31,32 Z" />
+    <path
+        android:fillColor="#DCEBFF"
+        android:pathData="M31,35 L49,35 L49,38 L31,38 Z" />
+    <!-- Folder front body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16,40 C16,36.7 18.7,34 22,34 L74,34 C77.3,34 80,36.7 80,40 L80,68 C80,71.3 77.3,74 74,74 L22,74 C18.7,74 16,71.3 16,68 Z" />
+    <!-- Subtle folder accent stripe -->
+    <path
+        android:fillColor="#EAF4FF"
+        android:pathData="M16,40 C16,36.7 18.7,34 22,34 L74,34 C77.3,34 80,36.7 80,40 L80,44 L16,44 Z" />
+    <!-- Shield badge on bottom right -->
+    <path
+        android:fillColor="#7657EF"
+        android:pathData="M62,46 L77,51.5 L77,62.5 C77,70.5 70.6,76.8 62,80 C53.4,76.8 47,70.5 47,62.5 L47,51.5 Z" />
+    <!-- Inner white shield rim -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M62,49.5 L73.5,53.8 L73.5,62.2 C73.5,68.4 68.5,73.3 62,76 C55.5,73.3 50.5,68.4 50.5,62.2 L50.5,53.8 Z" />
+    <!-- Shield blue core -->
+    <path
+        android:fillColor="#087FF5"
+        android:pathData="M62,51.5 L71.5,55 L71.5,62 C71.5,67.2 67.4,71.3 62,73.6 C56.6,71.3 52.5,67.2 52.5,62 L52.5,55 Z" />
+    <!-- White checkmark inside shield -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M59.8,66.2 L55.8,62.2 L57.5,60.5 L59.8,62.8 L66.3,56.3 L68,58 Z" />
+    <!-- Lock dot on left side of folder -->
+    <path
+        android:fillColor="#65C7F7"
+        android:pathData="M26,56 A4,4 0 1,1 25.99,56 Z" />
+    <path
+        android:fillColor="#BFD8F8"
+        android:pathData="M34,54 L43,54 L43,57 L34,57 Z" />
+    <path
+        android:fillColor="#DCEBFF"
+        android:pathData="M26,63 L42,63 L42,66 L26,66 Z" />
+</vector>
