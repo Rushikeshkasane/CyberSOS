@@ -4,6 +4,8 @@ __pycache__/
 venv/
 .venv/
 .venv-ml/
+venv312/
+ml/models/url_detection/*.joblib
 .env
 
 # IDE
@@ -25,3 +27,5 @@ Thumbs.db
 ~$*
 
 .venv-ml/
+
+!ml/models/url_detection/url_phishing_pipeline_candidate.joblib

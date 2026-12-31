@@ -1,20 +1,28 @@
 
+import ipaddress
 import os
 import re
+import sys
 import joblib
 from pathlib import Path
+from urllib.parse import urlsplit
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 
 from flask import Flask, jsonify, request
-from portable_predictor import PortablePredictor
-from services.sms_classifier import SmsClassifierUnavailable, classify_sms
+from ml.url_detection.predict import DEFAULT_MODEL_PATH as URL_PHISHING_MODEL_PATH
+from backend.portable_predictor import PortablePredictor
+from backend.services.sms_classifier import SmsClassifierUnavailable, classify_sms
 
+from backend.services.url_classifier import URLClassifierUnavailable, classify_url
 app = Flask(__name__)
 
 # =====================================================
 # 1. PATH CONFIGURATION
 # =====================================================
 
-BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_DIR = BASE_DIR / "ml" / "models"
 
 # Portable SMS model
@@ -43,6 +51,14 @@ app.config.setdefault(
             / "saved_models"
             / "sms_advanced_pipeline_v2.joblib"
         ),
+    ),
+)
+
+app.config.setdefault(
+    "CYBERSOS_URL_MODEL_PATH",
+    os.environ.get(
+        "CYBERSOS_URL_MODEL_PATH",
+        str(URL_PHISHING_MODEL_PATH),
     ),
 )
 
@@ -187,16 +203,145 @@ def read_message():
     return message.strip(), None
 
 
+def is_valid_http_url(url):
+    if (
+        not url
+        or len(url) > 2048
+        or "\\" in url
+        or any(
+            character.isspace() or ord(character) < 32 or ord(character) == 127
+            for character in url
+        )
+        or re.search(r"%(?![0-9a-fA-F]{2})", url)
+    ):
+        return False
+
+    try:
+        parsed = urlsplit(url)
+        hostname = parsed.hostname
+        parsed.port
+    except ValueError:
+        return False
+
+    if (
+        parsed.scheme.casefold() not in {"http", "https"}
+        or not parsed.netloc
+        or not hostname
+    ):
+        return False
+
+    try:
+        ipaddress.ip_address(hostname)
+        return True
+    except ValueError:
+        pass
+
+    try:
+        ascii_hostname = hostname.encode("idna").decode("ascii")
+    except UnicodeError:
+        return False
+
+    if len(ascii_hostname) > 253:
+        return False
+    labels = ascii_hostname.rstrip(".").split(".")
+    return all(
+        label
+        and len(label) <= 63
+        and re.fullmatch(r"[A-Za-z0-9-]+", label)
+        and not label.startswith("-")
+        and not label.endswith("-")
+        for label in labels
+    )
+
+
 @app.errorhandler(405)
 def handle_method_not_allowed(error):
-    if request.path.rstrip("/") == "/api/analyze-sms":
+    path = request.path.rstrip("/")
+    if path == "/api/analyze-sms":
         return jsonify({
             "success": False,
             "error": "method_not_allowed",
             "message": "Only POST is supported for SMS analysis."
         }), 405
 
+    if path == "/api/analyze-url":
+        return jsonify({
+            "success": False,
+            "error": "method_not_allowed",
+            "message": "Only POST is supported for URL analysis."
+        }), 405
+
     return error
+
+
+@app.route(
+    "/api/analyze-url/",
+    methods=["POST"],
+    strict_slashes=False,
+    provide_automatic_options=False,
+)
+def analyze_url():
+    if request.mimetype != "application/json":
+        return jsonify({
+            "success": False,
+            "error": "invalid_content_type",
+            "message": "Content-Type must be application/json.",
+        }), 400
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({
+            "success": False,
+            "error": "invalid_json",
+            "message": "Expected a JSON object.",
+        }), 400
+
+    url = data.get("url")
+    if not isinstance(url, str):
+        return jsonify({
+            "success": False,
+            "error": "invalid_url",
+            "message": "The url field must be a string.",
+        }), 400
+    if not url.strip():
+        return jsonify({
+            "success": False,
+            "error": "empty_url",
+            "message": "The URL must not be empty.",
+        }), 400
+    if len(url) > 2048:
+        return jsonify({
+            "success": False,
+            "error": "url_too_long",
+            "message": "The URL must be 2048 characters or fewer.",
+        }), 400
+    if not is_valid_http_url(url):
+        return jsonify({
+            "success": False,
+            "error": "malformed_url",
+            "message": "Enter a valid absolute HTTP or HTTPS URL.",
+        }), 400
+
+    try:
+        result = classify_url(url)
+    except URLClassifierUnavailable:
+        return jsonify({
+            "success": False,
+            "error": "service_unavailable",
+            "message": "URL analysis is temporarily unavailable.",
+        }), 503
+
+    return jsonify({
+        "success": True,
+        "url": url,
+        "predicted_class": result.label,
+        "model_score": result.confidence,
+        "warning": result.warning,
+        "disclaimer": (
+            "This model detects phishing patterns, not every malicious URL. "
+            "A legitimate prediction does not guarantee safety."
+        ),
+    }), 200
 
 
 @app.route(

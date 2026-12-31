@@ -99,6 +99,80 @@ decided and tested. Keep the existing model/vectorizer paths unchanged during
 review; rollback for a future gated integration is to restore the current
 three-class model and vectorizer paths in `backend/app.py`.
 
+## URL phishing detection
+
+The URL phishing workflow is separate from the SMS and multilingual models.
+The Flask backend exposes `POST /api/analyze-url/`; this endpoint reads URL
+text only and never opens or visits a submitted URL. It requires a JSON object
+with a `url` string containing an absolute HTTP or HTTPS URL (up to 2,048
+characters). The input training CSV requires `url` and `type` columns with
+`legitimate` and `phishing` labels.
+
+Using the existing `.venv-ml` environment from the repository root:
+
+```powershell
+.\.venv-ml\Scripts\python.exe -m ml.url_detection.train
+.\.venv-ml\Scripts\python.exe -m unittest ml.url_detection.test_url_detection
+.\.venv-ml\Scripts\python.exe -m ml.url_detection.predict "https://example.com/login"
+```
+
+Training validates labels, removes unusable/conflicting rows and duplicate
+URLs, then uses stratified hostname-grouped splits so one hostname cannot
+appear across training, model-selection, and held-out test partitions. URL
+feature extraction and character TF-IDF are fitted only inside each training
+pipeline. Candidate selection uses validation macro F1 (then phishing recall
+and phishing F1 as tie-breakers); the held-out test partition is evaluated
+only after selection. Metrics and the per-class report are written to
+`reports/url_detection/evaluation.json`; the complete fitted pipeline is saved
+to `ml/models/url_detection/url_phishing_pipeline.joblib`.
+
+The URL endpoint returns the submitted `url`, `predicted_class`,
+`model_score`, and `warning`, plus a disclaimer that the model detects phishing
+patterns and may miss other malicious URLs. Model scores are uncalibrated, and
+a legitimate prediction is not a safety guarantee. The URL pipeline is cached
+after its first valid request and reused for later requests; a model-load or
+inference failure returns HTTP 503 without exposing internal details.
+
+Request body:
+
+```json
+{"url": "https://example.com/login"}
+```
+
+Example response (the label and score depend on the model):
+
+```json
+{
+  "success": true,
+  "url": "https://example.com/login",
+  "predicted_class": "phishing",
+  "model_score": 0.92,
+  "warning": "Potential phishing URL detected. Do not open it or enter credentials.",
+  "disclaimer": "This model detects phishing patterns, not every malicious URL. A legitimate prediction does not guarantee safety."
+}
+```
+
+Start the Flask backend from the repository root with the existing ML
+environment:
+
+```powershell
+.\.venv-ml\Scripts\python.exe backend\app.py
+```
+
+Submit a URL from PowerShell:
+
+```powershell
+Invoke-RestMethod -Uri http://127.0.0.1:5000/api/analyze-url/ -Method Post -ContentType 'application/json' -Body '{"url":"https://example.com/login"}'
+```
+
+Run the URL model, URL API, and existing SMS API tests:
+
+```powershell
+.\.venv-ml\Scripts\python.exe -m unittest ml.url_detection.test_url_detection
+.\.venv-ml\Scripts\python.exe -m unittest discover -s backend -p "test_url_classifier_api.py"
+.\.venv-ml\Scripts\python.exe -m unittest discover -s backend -p "test_sms_classifier_api.py"
+```
+
 ### Read-only independent evaluation
 
 After placing `datasets/evaluation/independent_messages.csv`, run this from the
