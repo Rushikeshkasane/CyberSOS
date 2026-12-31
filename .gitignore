@@ -1,0 +1,23 @@
+# Python runtime files
+__pycache__/
+*.py[cod]
+venv/
+venv*/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Private keys and keystores
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
