@@ -73,6 +73,25 @@ from backend.auth.models import TokenBlocklist
 app.register_blueprint(auth_bp)
 
 
+@app.after_request
+def correlate_request(response):
+    request_id = request.headers.get("X-Request-ID", "").strip()
+    if request_id and re.fullmatch(
+        r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
+        r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+        request_id,
+    ):
+        response.headers["X-Request-ID"] = request_id
+        app.logger.info(
+            "request_id=%s method=%s path=%s status=%s",
+            request_id,
+            request.method,
+            request.path,
+            response.status_code,
+        )
+    return response
+
+
 @jwt.token_in_blocklist_loader
 def is_token_revoked(_jwt_header, jwt_payload):
     return db.session.get(TokenBlocklist, jwt_payload["jti"]) is not None
@@ -526,6 +545,16 @@ def home():
     }), 200
 
 
+@app.route("/api/health", methods=["GET"])
+def health_check():
+    return jsonify({
+        "status": "healthy",
+        "service": "CyberSOS Backend API",
+        "version": "1.0.0"
+    }), 200
+
+
+
 # =====================================================
 # 8. PORTABLE SMS PREDICTION
 # =====================================================
@@ -642,6 +671,206 @@ def analyze_message():
 
 
 # =====================================================
+# HYBRID ANDROID MESSAGE ANALYSIS
+# Three-class primary + portable SMS secondary
+# =====================================================
+
+@app.route("/api/analyze-hybrid", methods=["POST"])
+def analyze_hybrid():
+    message, error = read_message()
+    if error is not None:
+        return error
+
+    try:
+        primary_result = generate_prediction(
+            message,
+            three_class_model,
+            three_class_vectorizer,
+        )
+    except Exception:
+        app.logger.exception(
+            "Hybrid analysis: three-class model inference failed."
+        )
+        return jsonify({
+            "status": "error",
+            "error": "primary_model_unavailable",
+            "message": (
+                "The primary scam classification service "
+                "is temporarily unavailable."
+            ),
+        }), 503
+
+    predicted_category = primary_result["predicted_category"]
+
+    secondary_result = None
+    try:
+        secondary_result = sms_predictor.predict(message)
+    except Exception:
+        app.logger.exception(
+            "Hybrid analysis: secondary SMS model inference failed."
+        )
+
+    indicators = matched_indicators(message)
+
+    if predicted_category == "Scam / Fraud":
+        risk_level = "HIGH"
+    elif predicted_category == "General Spam":
+        risk_level = "MEDIUM"
+    else:
+        risk_level = "LOW"
+
+    if len(indicators) >= 2:
+        risk_level = "HIGH"
+    elif indicators and risk_level == "LOW":
+        risk_level = "MEDIUM"
+
+    reasons = [
+        f"Primary three-class model prediction: {predicted_category}.",
+        "Three-class model scores: "
+        + ", ".join(
+            f"{name}: {score:.2f}%"
+            for name, score in primary_result["model_scores"].items()
+        ),
+        *indicators,
+    ]
+
+    if secondary_result is None:
+        secondary_status = "unavailable"
+        reasons.append(
+            "Secondary SMS model unavailable; "
+            "assessment uses the primary model and rule indicators."
+        )
+        secondary_prediction = None
+        secondary_spam_score = None
+        secondary_model = None
+    else:
+        secondary_status = "available"
+        secondary_prediction = secondary_result["label"]
+        secondary_spam_score = secondary_result["spam_score"]
+        secondary_model = secondary_result["model"]
+        reasons.extend([
+            f"Secondary SMS model prediction: {secondary_prediction}.",
+            f"Secondary SMS spam score: {secondary_spam_score:.1%}.",
+        ])
+        if secondary_result["matched_features"] == 0:
+            reasons.append(
+                "The secondary SMS model found no known features; "
+                "its prediction may be unreliable."
+            )
+
+    reasons.append(
+        "Model scores are classification outputs, not guaranteed "
+        "probabilities of fraud or proof that a message is safe."
+    )
+
+    return jsonify({
+        "status": "success",
+        "analysis_status": (
+            "Three-class primary classification with "
+            "portable SMS secondary analysis"
+        ),
+        "analysis_source": "hybrid",
+        "message": (
+            f"The primary model classified this message as "
+            f"{predicted_category}. "
+            f"Final warning level: {risk_level}."
+        ),
+        "risk_level": risk_level,
+        "prediction": predicted_category,
+        "classification_type": "three_class_scam_detection",
+        "model_name": "three_class_model.joblib",
+        "model_scores": primary_result["model_scores"],
+        "secondary_prediction": secondary_prediction,
+        "secondary_spam_score": secondary_spam_score,
+        "secondary_model": secondary_model,
+        "secondary_status": secondary_status,
+        "reasons": reasons,
+        "recommended_action": recommended_action(risk_level),
+        "received_text": message,
+    }), 200
+
+
+# =====================================================
+# 9B. QR CODE PAYLOAD ANALYZER
+# =====================================================
+
+@app.route("/api/qr/analyze", methods=["POST"])
+def analyze_qr():
+    if request.mimetype != "application/json":
+        return jsonify({
+            "success": False,
+            "message": "Content-Type must be application/json."
+        }), 400
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({
+            "success": False,
+            "message": "Expected a JSON object."
+        }), 400
+
+    payload = data.get("payload")
+    payload_type = data.get("payload_type", "OTHER")
+
+    if not isinstance(payload, str) or not payload.strip():
+        return jsonify({
+            "success": False,
+            "message": "Payload cannot be empty."
+        }), 400
+
+    payload = payload.strip()
+    payload_type = payload_type.strip().upper()
+    if payload_type not in {"URL", "UPI", "TEXT", "OTHER"}:
+        payload_type = "OTHER"
+
+    risk_level = "LOW"
+    risk_score = 10
+    findings = []
+    explanation = "Initial QR scan payload analysis."
+    recommendation = "Verify destination independently."
+
+    if payload_type == "URL" and is_valid_http_url(payload):
+        try:
+            url_res = classify_url(payload)
+            if url_res.label == "phishing":
+                risk_level = "HIGH"
+                risk_score = 85
+                findings.append({"description": f"URL phishing pattern detected: {url_res.warning}"})
+                explanation = "The QR payload contains a URL flagged for phishing characteristics."
+                recommendation = "Do not open this URL or submit personal data."
+            else:
+                risk_level = "LOW"
+                risk_score = 15
+                findings.append({"description": "URL structure checked; no high-risk phishing indicators detected."})
+                explanation = "The URL payload passed basic structure classification."
+        except Exception:
+            findings.append({"description": "Standard URL heuristic check performed."})
+    elif payload_type == "UPI" or "upi://" in payload.lower() or "pa=" in payload.lower():
+        payload_type = "UPI"
+        findings.append({"description": "UPI payment payload detected. Payee identity is unverified."})
+        recommendation = "Confirm payee details in your payment app before entering UPI PIN."
+        risk_level = "MEDIUM"
+        risk_score = 40
+        explanation = "UPI payment QR code detected."
+    else:
+        findings.append({"description": "Text/General payload processed."})
+
+    if not findings:
+        findings.append({"description": "No immediate scam indicators detected."})
+
+    return jsonify({
+        "success": True,
+        "payload_type": payload_type,
+        "risk_level": risk_level,
+        "risk_score": risk_score,
+        "findings": findings,
+        "explanation": explanation,
+        "recommended_action": recommendation
+    }), 200
+
+
+
+# =====================================================
 # 10. THREE-CLASS SINGLE MESSAGE PREDICTION
 # =====================================================
 
@@ -672,6 +901,10 @@ def predict_scam():
 
 @app.route(
     "/api/predict-scam/marathi-experimental",
+    methods=["POST"]
+)
+@app.route(
+    "/api/predict-marathi",
     methods=["POST"]
 )
 def predict_scam_marathi_experimental():

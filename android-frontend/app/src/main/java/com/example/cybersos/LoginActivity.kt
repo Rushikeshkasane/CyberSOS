@@ -14,10 +14,12 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.gson.JsonParseException
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.google.gson.Gson
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 /**
  * Entry screen for CyberSOS 360 authentication flow.
@@ -151,8 +153,24 @@ class LoginActivity : AppCompatActivity() {
                 if (error.errorCode == "contact_verification_required") {
                     requestLegacyContactVerification(email, password)
                 } else {
-                    showLoginError(error.message ?: getString(R.string.msg_auth_request_failed))
+                    showLoginError(
+                        authFailureMessage(
+                            BackendApi.endpoint("api/auth/login"),
+                            error
+                        )
+                    )
                 }
+            } catch (error: JsonParseException) {
+                Log.e(TAG, "Login returned an invalid response", error)
+                showLoginError("The backend returned an invalid response.")
+            } catch (error: IOException) {
+                Log.e(TAG, "Login request could not reach the backend", error)
+                showLoginError(
+                    backendFailureMessage(
+                        BackendApi.endpoint("api/auth/login"),
+                        error
+                    )
+                )
             } catch (error: Exception) {
                 Log.e(TAG, "Login request failed", error)
                 showLoginError(getString(R.string.msg_auth_network_error))
