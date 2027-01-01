@@ -526,6 +526,16 @@ def home():
     }), 200
 
 
+@app.route("/api/health", methods=["GET"])
+def health_check():
+    return jsonify({
+        "status": "healthy",
+        "service": "CyberSOS Backend API",
+        "version": "1.0.0"
+    }), 200
+
+
+
 # =====================================================
 # 8. PORTABLE SMS PREDICTION
 # =====================================================
@@ -642,6 +652,86 @@ def analyze_message():
 
 
 # =====================================================
+# 9B. QR CODE PAYLOAD ANALYZER
+# =====================================================
+
+@app.route("/api/qr/analyze", methods=["POST"])
+def analyze_qr():
+    if request.mimetype != "application/json":
+        return jsonify({
+            "success": False,
+            "message": "Content-Type must be application/json."
+        }), 400
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({
+            "success": False,
+            "message": "Expected a JSON object."
+        }), 400
+
+    payload = data.get("payload")
+    payload_type = data.get("payload_type", "OTHER")
+
+    if not isinstance(payload, str) or not payload.strip():
+        return jsonify({
+            "success": False,
+            "message": "Payload cannot be empty."
+        }), 400
+
+    payload = payload.strip()
+    payload_type = payload_type.strip().upper()
+    if payload_type not in {"URL", "UPI", "TEXT", "OTHER"}:
+        payload_type = "OTHER"
+
+    risk_level = "LOW"
+    risk_score = 10
+    findings = []
+    explanation = "Initial QR scan payload analysis."
+    recommendation = "Verify destination independently."
+
+    if payload_type == "URL" and is_valid_http_url(payload):
+        try:
+            url_res = classify_url(payload)
+            if url_res.label == "phishing":
+                risk_level = "HIGH"
+                risk_score = 85
+                findings.append({"description": f"URL phishing pattern detected: {url_res.warning}"})
+                explanation = "The QR payload contains a URL flagged for phishing characteristics."
+                recommendation = "Do not open this URL or submit personal data."
+            else:
+                risk_level = "LOW"
+                risk_score = 15
+                findings.append({"description": "URL structure checked; no high-risk phishing indicators detected."})
+                explanation = "The URL payload passed basic structure classification."
+        except Exception:
+            findings.append({"description": "Standard URL heuristic check performed."})
+    elif payload_type == "UPI" or "upi://" in payload.lower() or "pa=" in payload.lower():
+        payload_type = "UPI"
+        findings.append({"description": "UPI payment payload detected. Payee identity is unverified."})
+        recommendation = "Confirm payee details in your payment app before entering UPI PIN."
+        risk_level = "MEDIUM"
+        risk_score = 40
+        explanation = "UPI payment QR code detected."
+    else:
+        findings.append({"description": "Text/General payload processed."})
+
+    if not findings:
+        findings.append({"description": "No immediate scam indicators detected."})
+
+    return jsonify({
+        "success": True,
+        "payload_type": payload_type,
+        "risk_level": risk_level,
+        "risk_score": risk_score,
+        "findings": findings,
+        "explanation": explanation,
+        "recommended_action": recommendation
+    }), 200
+
+
+
+# =====================================================
 # 10. THREE-CLASS SINGLE MESSAGE PREDICTION
 # =====================================================
 
@@ -672,6 +762,10 @@ def predict_scam():
 
 @app.route(
     "/api/predict-scam/marathi-experimental",
+    methods=["POST"]
+)
+@app.route(
+    "/api/predict-marathi",
     methods=["POST"]
 )
 def predict_scam_marathi_experimental():

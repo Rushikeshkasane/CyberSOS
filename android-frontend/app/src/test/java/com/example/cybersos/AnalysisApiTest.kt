@@ -116,13 +116,13 @@ class AnalysisApiTest {
 
     @Test
     fun networkFailureMessagesIdentifyConnectionAndTimeoutProblems() {
-        val endpoint = "http://127.0.0.1:5000/analyze"
+        val endpoint = "http://localhost:5000/api/analyze-sms/"
 
         val connectionFailure = networkFailureMessage(
             endpoint,
             java.net.ConnectException("Connection refused")
         )
-        assertTrue(connectionFailure.contains("ADB reverse"))
+        assertTrue(connectionFailure.contains("Backend is unreachable"))
         assertTrue(connectionFailure.contains(endpoint))
 
         val timeoutFailure = networkFailureMessage(
@@ -131,6 +131,68 @@ class AnalysisApiTest {
         )
         assertTrue(timeoutFailure.contains("timed out"))
         assertTrue(timeoutFailure.contains(endpoint))
+    }
+
+    @Test
+    fun healthCheckUsesGetAndRejectsUnhealthyResponses() {
+        var requestedPath: String? = null
+        val transport = object : AnalysisTransport {
+            override fun post(path: String, body: String): ApiHttpResponse {
+                throw AssertionError("Health checks must use GET.")
+            }
+
+            override fun get(path: String): ApiHttpResponse {
+                requestedPath = path
+                return ApiHttpResponse(200, """{"status":"healthy"}""")
+            }
+        }
+
+        AnalysisApi("http://localhost:5000", transport).checkHealth()
+
+        assertEquals("/api/health", requestedPath)
+
+        val runningBackendTransport = object : AnalysisTransport {
+            override fun post(path: String, body: String): ApiHttpResponse =
+                throw AssertionError("Health checks must use GET.")
+
+            override fun get(path: String): ApiHttpResponse =
+                ApiHttpResponse(200, """{"status":"ok"}""")
+        }
+        AnalysisApi("http://localhost:5000", runningBackendTransport).checkHealth()
+
+        val invalidTransport = object : AnalysisTransport {
+            override fun post(path: String, body: String): ApiHttpResponse =
+                throw AssertionError("Health checks must use GET.")
+
+            override fun get(path: String): ApiHttpResponse =
+                ApiHttpResponse(200, """{"status":"degraded"}""")
+        }
+        val error = try {
+            AnalysisApi("http://localhost:5000", invalidTransport).checkHealth()
+            throw AssertionError("Expected an unhealthy response to be rejected.")
+        } catch (expected: InvalidAnalysisResponseException) {
+            expected
+        }
+        assertTrue(error.message!!.contains("healthy"))
+    }
+
+    @Test
+    fun healthCheckSurfacesHttpErrors() {
+        val transport = object : AnalysisTransport {
+            override fun post(path: String, body: String): ApiHttpResponse =
+                throw AssertionError("Health checks must use GET.")
+
+            override fun get(path: String): ApiHttpResponse =
+                ApiHttpResponse(503, """{"message":"Maintenance"}""")
+        }
+
+        val error = try {
+            AnalysisApi("http://localhost:5000", transport).checkHealth()
+            throw AssertionError("Expected the HTTP error to be surfaced.")
+        } catch (expected: BackendApiException) {
+            expected
+        }
+        assertEquals(503, error.responseCode)
     }
 
     @Test

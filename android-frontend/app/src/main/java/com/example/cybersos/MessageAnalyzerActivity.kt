@@ -157,7 +157,7 @@ class MessageAnalyzerActivity : AppCompatActivity() {
 
             Thread({
                 try {
-                    val analysis = AnalysisApi(BuildConfig.API_BASE_URL).analyze(userMessage)
+                    val analysis = BackendApi.analysis.analyze(userMessage)
 
                     runOnUiThread {
                         showAnalysis(
@@ -177,14 +177,33 @@ class MessageAnalyzerActivity : AppCompatActivity() {
                 } catch (e: BackendApiException) {
                     Log.w(TAG, "Analyzer returned HTTP ${e.responseCode}")
                     runOnUiThread {
-                        showError(e.message ?: getString(R.string.error_request_failed))
+                        showError(
+                            networkFailureMessage(
+                                BackendApi.endpoint("/api/analyze-sms/"),
+                                e
+                            )
+                        )
                     }
                 } catch (e: InvalidAnalysisResponseException) {
                     Log.e(TAG, "Analyzer returned an invalid response", e)
-                    runOnUiThread { showError(R.string.error_invalid_response) }
+                    runOnUiThread {
+                        showError(
+                            networkFailureMessage(
+                                BackendApi.endpoint("/api/analyze-sms/"),
+                                e
+                            )
+                        )
+                    }
                 } catch (e: IOException) {
                     Log.e(TAG, "Could not reach the analyzer", e)
-                    runOnUiThread { showError(R.string.error_connection_failed) }
+                    runOnUiThread {
+                        showError(
+                            backendFailureMessage(
+                                BackendApi.endpoint("/api/analyze-sms/"),
+                                e
+                            )
+                        )
+                    }
                 } catch (e: Exception) {
                     Log.e(TAG, "Unexpected analysis request failure", e)
                     runOnUiThread { showError(R.string.error_request_failed) }

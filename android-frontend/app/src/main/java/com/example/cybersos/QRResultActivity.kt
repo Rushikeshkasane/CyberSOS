@@ -115,24 +115,31 @@ class QRResultActivity : QrThemeActivity() {
                                 var apiError: String? = null
                                 val serverResult = try {
                                     withContext(Dispatchers.IO) {
-                                        val apiResponse = AnalysisApi(BuildConfig.API_BASE_URL)
+                                        val apiResponse = BackendApi.analysis
                                             .analyzeQr(content, initialAnalysis.payloadType.name)
                                         initialAnalysis.mergeWithApiResponse(apiResponse) to
                                             apiResponse.classification
                                     }
                                 } catch (error: IOException) {
                                     Log.e(TAG, "Could not reach QR analyzer", error)
-                                    apiError = getString(R.string.qr_api_offline_notice)
+                                    apiError = backendFailureMessage(
+                                        BackendApi.endpoint("/api/qr/analyze"),
+                                        error
+                                    )
                                     null
                                 } catch (error: BackendApiException) {
                                     Log.w(TAG, "QR analyzer returned HTTP ${error.responseCode}")
-                                    apiError =
-                                        "QR analyzer returned HTTP ${error.responseCode}: ${error.message}"
+                                    apiError = networkFailureMessage(
+                                        BackendApi.endpoint("/api/qr/analyze"),
+                                        error
+                                    )
                                     null
                                 } catch (error: InvalidAnalysisResponseException) {
                                     Log.e(TAG, "QR analyzer returned an invalid response", error)
-                                    apiError = error.message
-                                        ?: "QR analyzer returned an invalid response."
+                                    apiError = networkFailureMessage(
+                                        BackendApi.endpoint("/api/qr/analyze"),
+                                        error
+                                    )
                                     null
                                 } finally {
                                     apiLoading.visibility = View.GONE

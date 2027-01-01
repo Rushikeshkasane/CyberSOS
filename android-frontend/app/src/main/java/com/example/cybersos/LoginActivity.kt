@@ -11,9 +11,11 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.google.gson.JsonParseException
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 /**
  * Entry screen for CyberSOS 360 authentication flow.
@@ -98,6 +100,29 @@ class LoginActivity : AppCompatActivity() {
 
             performLoginRequest(email, password)
         }
+
+        checkExistingSession()
+    }
+
+    private fun checkExistingSession() {
+        val authRepository = AuthRepository.getInstance(applicationContext)
+        if (authRepository.hasStoredToken()) {
+            setLoadingState(true)
+            lifecycleScope.launch {
+                try {
+                    val user = authRepository.currentUser()
+                    if (user != null) {
+                        startActivity(Intent(this@LoginActivity, MainActivity::class.java))
+                        finish()
+                        return@launch
+                    }
+                } catch (e: Exception) {
+                    Log.w(TAG, "Session verification skipped or failed", e)
+                } finally {
+                    setLoadingState(false)
+                }
+            }
+        }
     }
 
     private fun performLoginRequest(email: String, password: String) {
@@ -109,7 +134,21 @@ class LoginActivity : AppCompatActivity() {
                 finish()
             } catch (error: AuthApiException) {
                 showLoginError(
-                    error.message ?: getString(R.string.msg_auth_request_failed)
+                    authFailureMessage(
+                        BackendApi.endpoint("api/auth/login"),
+                        error
+                    )
+                )
+            } catch (error: JsonParseException) {
+                Log.e(TAG, "Login returned an invalid response", error)
+                showLoginError("The backend returned an invalid response.")
+            } catch (error: IOException) {
+                Log.e(TAG, "Login request could not reach the backend", error)
+                showLoginError(
+                    backendFailureMessage(
+                        BackendApi.endpoint("api/auth/login"),
+                        error
+                    )
                 )
             } catch (error: Exception) {
                 Log.e(TAG, "Login request failed", error)

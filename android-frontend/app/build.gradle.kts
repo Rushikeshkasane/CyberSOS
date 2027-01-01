@@ -3,14 +3,8 @@
     alias(libs.plugins.ksp)
 }
 
-val apiBaseUrl = providers.gradleProperty("CYBERSOS_API_BASE_URL")
+val apiBaseUrl = providers.gradleProperty("http://10.124.114.183:5000/")
     .orElse("http://10.0.2.2:5000/")
-    .get()
-    .replace("\\", "\\\\")
-    .replace("\"", "\\\"")
-
-val authApiBaseUrl = providers.gradleProperty("CYBERSOS_AUTH_API_BASE_URL")
-    .orElse(apiBaseUrl)
     .get()
     .replace("\\", "\\\\")
     .replace("\"", "\\\"")
@@ -33,7 +27,6 @@ android {
         versionName = "1.0"
 
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
-        buildConfigField("String", "AUTH_API_BASE_URL", "\"$authApiBaseUrl\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -71,10 +64,6 @@ dependencies {
     implementation(libs.mlkit.barcode.scanning)
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)
-    implementation(libs.retrofit)
-    implementation(libs.retrofit.converter.gson)
-    implementation(libs.okhttp)
-    implementation(libs.gson)
     testImplementation(libs.junit)
     testImplementation(libs.json)
     androidTestImplementation(libs.androidx.espresso.core)

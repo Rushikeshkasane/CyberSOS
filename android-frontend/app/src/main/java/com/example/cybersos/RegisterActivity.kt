@@ -16,10 +16,12 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.google.gson.JsonParseException
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 /**
  * Two-Step Registration screen for CyberSOS 360.
@@ -330,7 +332,21 @@ class RegisterActivity : AppCompatActivity() {
                 finish()
             } catch (error: AuthApiException) {
                 showRegisterError(
-                    error.message ?: getString(R.string.msg_auth_request_failed)
+                    authFailureMessage(
+                        BackendApi.endpoint("api/auth/register"),
+                        error
+                    )
+                )
+            } catch (error: JsonParseException) {
+                Log.e(TAG, "Registration returned an invalid response", error)
+                showRegisterError("The backend returned an invalid response.")
+            } catch (error: IOException) {
+                Log.e(TAG, "Registration request could not reach the backend", error)
+                showRegisterError(
+                    backendFailureMessage(
+                        BackendApi.endpoint("api/auth/register"),
+                        error
+                    )
                 )
             } catch (error: Exception) {
                 Log.e(TAG, "Registration request failed.", error)

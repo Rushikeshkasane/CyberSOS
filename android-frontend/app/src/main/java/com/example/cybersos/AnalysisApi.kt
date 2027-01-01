@@ -23,6 +23,9 @@ internal data class ApiHttpResponse(val statusCode: Int, val body: String)
 internal fun interface AnalysisTransport {
     @Throws(IOException::class)
     fun post(path: String, body: String): ApiHttpResponse
+
+    @Throws(IOException::class)
+    fun get(path: String): ApiHttpResponse = post(path, "")
 }
 
 internal data class QrAnalysisApiResponse(
@@ -46,6 +49,30 @@ internal class AnalysisApi(
     private val baseUrl: String,
     private val transport: AnalysisTransport = UrlConnectionAnalysisTransport(baseUrl)
 ) {
+    fun checkHealth() {
+        val response = transport.get("/api/health")
+        if (response.statusCode !in 200..299) {
+            throw BackendApiException(
+                response.statusCode,
+                AnalysisResponseParser.errorMessage(response.body)
+                    ?: "Health check returned HTTP ${response.statusCode}."
+            )
+        }
+        val json = try {
+            JSONObject(response.body)
+        } catch (error: JSONException) {
+            throw InvalidAnalysisResponseException(
+                "Health check response was not a JSON object.",
+                error
+            )
+        }
+        if (json.optString("status") !in setOf("healthy", "ok")) {
+            throw InvalidAnalysisResponseException(
+                "Health check response did not report a healthy backend."
+            )
+        }
+    }
+
     fun analyze(message: String): AnalysisResult {
         val normalizedMessage = message.trim()
         require(normalizedMessage.isNotEmpty()) { "Message cannot be empty." }
@@ -250,19 +277,27 @@ internal class AnalysisApi(
 internal class UrlConnectionAnalysisTransport(
     private val baseUrl: String
 ) : AnalysisTransport {
-    override fun post(path: String, body: String): ApiHttpResponse {
+    override fun post(path: String, body: String): ApiHttpResponse =
+        request("POST", path, body)
+
+    override fun get(path: String): ApiHttpResponse =
+        request("GET", path, null)
+
+    private fun request(method: String, path: String, body: String?): ApiHttpResponse {
         val connection = URL("${baseUrl.trimEnd('/')}/${
             path.trimStart('/')
         }").openConnection() as HttpURLConnection
         try {
-            connection.requestMethod = "POST"
+            connection.requestMethod = method
             connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
             connection.setRequestProperty("Accept", "application/json")
-            connection.doOutput = true
-            connection.connectTimeout = 10_000
-            connection.readTimeout = 10_000
-            connection.outputStream.use { output ->
-                output.write(body.toByteArray(Charsets.UTF_8))
+            connection.connectTimeout = BackendApi.CONNECT_TIMEOUT_MILLIS
+            connection.readTimeout = BackendApi.READ_TIMEOUT_MILLIS
+            if (body != null) {
+                connection.doOutput = true
+                connection.outputStream.use { output ->
+                    output.write(body.toByteArray(Charsets.UTF_8))
+                }
             }
 
             val statusCode = connection.responseCode
@@ -358,21 +393,33 @@ internal class BackendApiException(
 
 internal fun networkFailureMessage(
     endpoint: String,
-    error: IOException
+    error: Exception
 ): String {
     return when (error) {
-        is java.net.ConnectException ->
-            "Cannot connect to the backend at $endpoint. Check that Flask is running and, for a physical Android device, verify ADB reverse is configured."
-
         is java.net.SocketTimeoutException ->
-            "The backend request timed out while connecting to $endpoint. Check the backend and your connection."
+            "Connection timed out while contacting the backend at $endpoint. Check that Flask is running and reachable."
+
+        is java.net.ConnectException, is java.net.NoRouteToHostException ->
+            "Backend is unreachable at $endpoint. Check that Flask listens on 0.0.0.0 and that Wi-Fi and the firewall allow port 5000."
+
+        is java.net.UnknownHostException ->
+            "The backend host in $endpoint could not be resolved. Check CYBERSOS_API_BASE_URL."
+
+        is BackendApiException ->
+            "Backend returned HTTP ${error.responseCode} at $endpoint: ${error.message}"
+
+        is InvalidAnalysisResponseException ->
+            "Invalid response from the backend at $endpoint: ${error.message}"
+
+        is IOException ->
+            "Network error contacting the backend at $endpoint: ${
+                error.message ?: "Unknown network failure."
+            }"
 
         else ->
-            "Network error while contacting $endpoint: ${
-                error.message ?: "Unknown network failure."
+            "Unexpected failure contacting $endpoint: ${
+                error.message ?: "Unknown failure."
             }"
     }
 }
-
-
 
