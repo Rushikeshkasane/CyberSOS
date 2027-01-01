@@ -54,7 +54,6 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var tvReqSpecial: TextView
     private lateinit var cbTerms: CheckBox
     private lateinit var tvRegisterError: TextView
-    private lateinit var btnRegisterBypass: Button
     private lateinit var btnStep2Back: Button
     private lateinit var btnPerformRegister: Button
     private lateinit var progressRegister: ProgressBar
@@ -113,7 +112,6 @@ class RegisterActivity : AppCompatActivity() {
         tvReqSpecial = findViewById(R.id.tvReqSpecial)
         cbTerms = findViewById(R.id.cbTerms)
         tvRegisterError = findViewById(R.id.tvRegisterError)
-        btnRegisterBypass = findViewById(R.id.btnRegisterBypass)
         btnStep2Back = findViewById(R.id.btnStep2Back)
         btnPerformRegister = findViewById(R.id.btnPerformRegister)
         progressRegister = findViewById(R.id.progressRegister)
@@ -133,19 +131,6 @@ class RegisterActivity : AppCompatActivity() {
 
         btnStep2Back.setOnClickListener {
             navigateToStep(1)
-        }
-
-        cbTerms.setOnClickListener {
-            Toast.makeText(
-                this,
-                getString(R.string.msg_policy_pending),
-                Toast.LENGTH_SHORT
-            ).show()
-        }
-
-        btnRegisterBypass.setOnClickListener {
-            startActivity(Intent(this, MainActivity::class.java))
-            finish()
         }
 
         btnPerformRegister.setOnClickListener {
@@ -238,7 +223,7 @@ class RegisterActivity : AppCompatActivity() {
             tilEmail.error = null
         }
 
-        if (mobile.isNotEmpty() && mobile.length != 10) {
+        if (mobile.length != 10 || mobile.any { !it.isDigit() }) {
             tilMobile.error = getString(R.string.error_invalid_mobile)
             isValid = false
         } else {
@@ -282,7 +267,12 @@ class RegisterActivity : AppCompatActivity() {
 
         var isValid = true
 
-        if (password.length < 12) {
+        val meetsPasswordContract = password.length in 12..128 &&
+            password.contains(Regex("[A-Z]")) &&
+            password.contains(Regex("[a-z]")) &&
+            password.contains(Regex("[0-9]")) &&
+            password.contains(Regex("[^A-Za-z0-9]"))
+        if (!meetsPasswordContract) {
             tilPassword.error = getString(R.string.error_password_min_length)
             isValid = false
         } else {
@@ -311,27 +301,64 @@ class RegisterActivity : AppCompatActivity() {
     private fun submitRegistration() {
         setLoadingState(true)
         tvRegisterError.visibility = View.GONE
-        btnRegisterBypass.visibility = View.GONE
 
         val fullName = etFullName.text.toString().trim()
         val email = etEmail.text.toString().trim()
+        val phoneNumber = "+91" + etMobile.text.toString().trim()
         val password = etPassword.text.toString()
 
         lifecycleScope.launch {
             try {
-                AuthRepository.getInstance(applicationContext)
-                    .register(fullName, email, password)
-
-                Toast.makeText(
-                    this@RegisterActivity,
-                    R.string.msg_registration_success,
-                    Toast.LENGTH_SHORT
-                ).show()
+                val response = AuthRepository.getInstance(applicationContext)
+                    .register(fullName, email, phoneNumber, password)
+                val registrationId = response.registration_id
+                    ?.takeIf(String::isNotBlank)
+                    ?: throw AuthApiException(
+                        "The registration response did not include a verification request."
+                    )
+                startActivity(Intent(this@RegisterActivity, AuthChallengeActivity::class.java).apply {
+                    putExtra(AuthChallengeActivity.EXTRA_MODE, AuthChallengeActivity.MODE_REGISTRATION)
+                    putExtra(AuthChallengeActivity.EXTRA_CHANNEL, AuthChallengeActivity.CHANNEL_EMAIL)
+                    putExtra(AuthChallengeActivity.EXTRA_REGISTRATION_ID, registrationId)
+                    putExtra(
+                        AuthChallengeActivity.EXTRA_EXPIRES_IN,
+                        response.expires_in ?: AuthChallengeActivity.DEFAULT_EXPIRES_IN
+                    )
+                    putExtra(
+                        AuthChallengeActivity.EXTRA_RESEND_AFTER,
+                        response.resend_after ?: AuthChallengeActivity.DEFAULT_RESEND_AFTER
+                    )
+                })
                 finish()
             } catch (error: AuthApiException) {
-                showRegisterError(
-                    error.message ?: getString(R.string.msg_auth_request_failed)
-                )
+                val registrationId = error.registrationId
+                if (registrationId != null) {
+                    startActivity(
+                        Intent(this@RegisterActivity, AuthChallengeActivity::class.java).apply {
+                            putExtra(
+                                AuthChallengeActivity.EXTRA_MODE,
+                                AuthChallengeActivity.MODE_REGISTRATION
+                            )
+                            putExtra(
+                                AuthChallengeActivity.EXTRA_CHANNEL,
+                                AuthChallengeActivity.CHANNEL_EMAIL
+                            )
+                            putExtra(
+                                AuthChallengeActivity.EXTRA_REGISTRATION_ID,
+                                registrationId
+                            )
+                            putExtra(
+                                AuthChallengeActivity.EXTRA_INITIAL_MESSAGE,
+                                error.message ?: getString(R.string.msg_auth_request_failed)
+                            )
+                        }
+                    )
+                    finish()
+                } else {
+                    showRegisterError(
+                        error.message ?: getString(R.string.msg_auth_request_failed)
+                    )
+                }
             } catch (error: Exception) {
                 Log.e(TAG, "Registration request failed.", error)
                 showRegisterError(getString(R.string.msg_auth_network_error))
@@ -344,7 +371,6 @@ class RegisterActivity : AppCompatActivity() {
     private fun showRegisterError(message: String) {
         tvRegisterError.text = message
         tvRegisterError.visibility = View.VISIBLE
-        btnRegisterBypass.visibility = View.VISIBLE
     }
 
     private fun setLoadingState(isLoading: Boolean) {

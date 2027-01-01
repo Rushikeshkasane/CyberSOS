@@ -127,6 +127,21 @@
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
+            <TextView
+                android:id="@+id/tvMfaMethod"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="44dp"
+                android:padding="4dp"
+                android:text="@string/auth_mfa_method_default"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
             <!-- ERROR BANNER -->
             <TextView
                 android:id="@+id/tvLoginError"
@@ -177,6 +192,18 @@
                 android:text="@string/demo_account_description"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnPasskeyLogin"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/chip_bg_selector"
+                android:text="@string/auth_passkey_sign_in"
+                android:textAllCaps="false"
+                android:textColor="@color/accent_cyan"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnBypassToAnalyzer"
