@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.venv-ml/
+venv312/
+ml/models/url_detection/*.joblib
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Private keys and keystores
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# IDE
+.vscode/
+.idea/
+
+# Keep required datasets and model artifacts in Git
+# Exclude temporary files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Keep dataset folder structure
+!datasets/raw/.gitkeep
+!datasets/processed/.gitkeep
+
+# Temporary Excel files
+~$*
+
+.venv-ml/
+
+!ml/models/url_detection/url_phishing_pipeline_candidate.joblib
