@@ -140,7 +140,6 @@
                 android:textColor="@color/error_red"
                 android:textSize="13sp"
                 android:visibility="gone"
-                tools:text="Authentication API is pending backend implementation."
                 tools:visibility="visible" />
 
             <!-- LOGIN SUBMIT BUTTON & PROGRESS -->

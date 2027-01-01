@@ -20,6 +20,30 @@ class AuthApiModelsTest {
     }
 
     @Test
+    fun registrationResponseParsesBackendEnvelope() {
+        val response = gson.fromJson(
+            """
+                {
+                  "success": true,
+                  "message": "Registration successful.",
+                  "user": {
+                    "id": 7,
+                    "name": "A User",
+                    "email": "user@example.test",
+                    "created_at": "2026-12-31T12:00:00+00:00"
+                  }
+                }
+            """.trimIndent(),
+            AuthResponse::class.java
+        )
+
+        assertTrue(response.success)
+        assertEquals("Registration successful.", response.message)
+        assertEquals(7, response.user?.id)
+        assertEquals("user@example.test", response.user?.email)
+    }
+
+    @Test
     fun loginResponseParsesBackendEnvelopeWithoutSecretFields() {
         val response = gson.fromJson(
             """

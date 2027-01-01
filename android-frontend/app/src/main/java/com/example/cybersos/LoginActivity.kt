@@ -31,10 +31,12 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var btnGoToRegister: Button
     private lateinit var progressLogin: ProgressBar
     private lateinit var tvRegisterLink: TextView
+    private lateinit var authRepository: AuthRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
+        authRepository = AuthRepository.getInstance(applicationContext)
 
         tilEmail = findViewById(R.id.tilLoginEmail)
         etEmail = findViewById(R.id.etLoginEmail)
@@ -98,15 +100,15 @@ class LoginActivity : AppCompatActivity() {
 
             performLoginRequest(email, password)
         }
+
+        restoreStoredSession()
     }
 
     private fun performLoginRequest(email: String, password: String) {
         lifecycleScope.launch {
             try {
-                AuthRepository.getInstance(applicationContext).login(email, password)
-
-                startActivity(Intent(this@LoginActivity, MainActivity::class.java))
-                finish()
+                authRepository.login(email, password)
+                openDashboard()
             } catch (error: AuthApiException) {
                 showLoginError(
                     error.message ?: getString(R.string.msg_auth_request_failed)
@@ -118,6 +120,34 @@ class LoginActivity : AppCompatActivity() {
                 setLoadingState(false)
             }
         }
+    }
+
+    private fun restoreStoredSession() {
+        if (!authRepository.hasStoredToken()) return
+
+        setLoadingState(true)
+        tvLoginError.visibility = View.GONE
+        lifecycleScope.launch {
+            try {
+                if (authRepository.currentUser() != null) {
+                    openDashboard()
+                }
+            } catch (error: AuthApiException) {
+                showLoginError(
+                    error.message ?: getString(R.string.msg_session_verification_failed)
+                )
+            } catch (error: Exception) {
+                Log.e(TAG, "Saved session verification failed", error)
+                showLoginError(getString(R.string.msg_session_verification_failed))
+            } finally {
+                setLoadingState(false)
+            }
+        }
+    }
+
+    private fun openDashboard() {
+        startActivity(Intent(this, MainActivity::class.java))
+        finish()
     }
 
     private fun showLoginError(message: String) {
