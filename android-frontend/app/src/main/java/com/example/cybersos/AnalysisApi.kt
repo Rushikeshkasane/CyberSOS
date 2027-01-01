@@ -1,3 +1,4 @@
+﻿
 package com.example.cybersos
 
 import com.example.cybersos.security.engine.ThreatResult
@@ -6,6 +7,8 @@ import org.json.JSONException
 import org.json.JSONObject
 import java.io.IOException
 import java.net.HttpURLConnection
+import java.net.URI
+import java.net.URISyntaxException
 import java.net.URL
 import java.util.Locale
 
@@ -20,7 +23,10 @@ internal data class AnalysisResult(
     val localThreatResult: ThreatResult? = null
 )
 
-internal data class ApiHttpResponse(val statusCode: Int, val body: String)
+internal data class ApiHttpResponse(
+    val statusCode: Int,
+    val body: String
+)
 
 internal fun interface AnalysisTransport {
     @Throws(IOException::class)
@@ -57,7 +63,10 @@ internal data class BackendFailure(
 )
 
 internal sealed class BackendAttempt<out Remote, out Fallback> {
-    data class Remote<T>(val value: T) : BackendAttempt<T, Nothing>()
+    data class Remote<T>(
+        val value: T
+    ) : BackendAttempt<T, Nothing>()
+
     data class LocalFallback<T>(
         val value: T,
         val failure: BackendFailure
@@ -87,17 +96,30 @@ internal fun <Remote, Fallback> runBackendWithLocalFallback(
 
 internal class AnalysisApi(
     private val baseUrl: String,
-    private val transport: AnalysisTransport = UrlConnectionAnalysisTransport(baseUrl)
+    private val transport: AnalysisTransport =
+        UrlConnectionAnalysisTransport(baseUrl)
 ) {
+
     fun analyze(message: String): AnalysisResult {
         val normalizedMessage = message.trim()
-        require(normalizedMessage.isNotEmpty()) { "Message cannot be empty." }
+
+        require(normalizedMessage.isNotEmpty()) {
+            "Message cannot be empty."
+        }
+
         require(normalizedMessage.length <= MAX_MESSAGE_LENGTH) {
             "Message cannot be longer than $MAX_MESSAGE_LENGTH characters."
         }
 
-        val requestBody = JSONObject().put("message", normalizedMessage).toString()
-        val response = transport.post("/analyze", requestBody)
+        val requestBody = JSONObject()
+            .put("message", normalizedMessage)
+            .toString()
+
+        val response = transport.post(
+            "/api/analyze-sms/",
+            requestBody
+        )
+
         if (response.statusCode !in 200..299) {
             throw BackendApiException(
                 response.statusCode,
@@ -105,18 +127,60 @@ internal class AnalysisApi(
                     ?: "The analyzer returned HTTP ${response.statusCode}."
             )
         }
-        return AnalysisResponseParser.parse(response.body, normalizedMessage)
+
+        return AnalysisResponseParser.parse(
+            response.body,
+            normalizedMessage
+        )
     }
 
     fun analyzeUrl(url: String): UrlAnalysisApiResponse {
         val normalizedUrl = url.trim()
-        require(normalizedUrl.isNotEmpty()) { "URL cannot be empty." }
+
+        require(normalizedUrl.isNotEmpty()) {
+            "URL cannot be empty."
+        }
+
         require(normalizedUrl.length <= MAX_URL_LENGTH) {
             "URL cannot be longer than $MAX_URL_LENGTH characters."
         }
 
-        val requestBody = JSONObject().put("url", normalizedUrl).toString()
-        val response = transport.post("/api/analyze-url/", requestBody)
+        val uri = try {
+            URI(normalizedUrl)
+        } catch (error: URISyntaxException) {
+            throw IllegalArgumentException(
+                "Enter a valid HTTP or HTTPS URL.",
+                error
+            )
+        }
+
+        val scheme = uri.scheme?.lowercase(Locale.ROOT)
+
+        require(scheme == "http" || scheme == "https") {
+            "Only HTTP and HTTPS URLs are supported."
+        }
+
+        require(
+            uri.isAbsolute &&
+                !uri.isOpaque &&
+                !uri.host.isNullOrBlank()
+        ) {
+            "Enter a valid absolute HTTP or HTTPS URL."
+        }
+
+        require(uri.port == -1 || uri.port in 1..65535) {
+            "URL contains an invalid port."
+        }
+
+        val requestBody = JSONObject()
+            .put("url", normalizedUrl)
+            .toString()
+
+        val response = transport.post(
+            "/api/analyze-url/",
+            requestBody
+        )
+
         if (response.statusCode !in 200..299) {
             throw BackendApiException(
                 response.statusCode,
@@ -124,19 +188,38 @@ internal class AnalysisApi(
                     ?: "The URL analyzer returned HTTP ${response.statusCode}."
             )
         }
-        return parseUrlResponse(response.body)
+
+        return parseUrlResponse(
+            response.body,
+            normalizedUrl
+        )
     }
 
-    fun analyzeQr(payload: String, payloadType: String): QrAnalysisApiResponse {
-        require(payload.isNotBlank()) { "Payload cannot be empty." }
-        val normalizedPayloadType = payloadType.trim().uppercase(Locale.ROOT)
-        require(normalizedPayloadType in QR_PAYLOAD_TYPES) { "Payload type is invalid." }
+    fun analyzeQr(
+        payload: String,
+        payloadType: String
+    ): QrAnalysisApiResponse {
+        require(payload.isNotBlank()) {
+            "Payload cannot be empty."
+        }
+
+        val normalizedPayloadType =
+            payloadType.trim().uppercase(Locale.ROOT)
+
+        require(normalizedPayloadType in QR_PAYLOAD_TYPES) {
+            "Payload type is invalid."
+        }
 
         val requestJson = JSONObject().apply {
             put("payload", payload)
             put("payload_type", normalizedPayloadType)
         }
-        val response = transport.post("/api/qr/analyze", requestJson.toString())
+
+        val response = transport.post(
+            "/api/qr/analyze",
+            requestJson.toString()
+        )
+
         if (response.statusCode !in 200..299) {
             throw BackendApiException(
                 response.statusCode,
@@ -144,34 +227,63 @@ internal class AnalysisApi(
                     ?: "The QR analyzer returned HTTP ${response.statusCode}."
             )
         }
+
         return parseQrResponse(response.body)
     }
 
-    private fun parseUrlResponse(body: String): UrlAnalysisApiResponse {
+    private fun parseUrlResponse(
+        body: String,
+        submittedUrl: String
+    ): UrlAnalysisApiResponse {
         val json = try {
             JSONObject(body)
-        } catch (e: JSONException) {
-            throw InvalidAnalysisResponseException("Response was not a JSON object.", e)
-        }
-        if (json.opt("success") != true) {
-            throw InvalidAnalysisResponseException("URL analysis was not successful.")
+        } catch (error: JSONException) {
+            throw InvalidAnalysisResponseException(
+                "Response was not a JSON object.",
+                error
+            )
         }
 
-        val predictedClass = requiredString(json, "predicted_class")
-            .lowercase(Locale.ROOT)
-        if (predictedClass !in URL_PREDICTION_CLASSES) {
-            throw InvalidAnalysisResponseException("Unknown URL prediction class.")
+        if (json.opt("success") != true) {
+            throw InvalidAnalysisResponseException(
+                "URL analysis was not successful."
+            )
         }
+
+        val returnedUrl = requiredString(json, "url")
+
+        if (returnedUrl != submittedUrl) {
+            throw InvalidAnalysisResponseException(
+                "URL analysis response did not match the submitted URL."
+            )
+        }
+
+        val predictedClass = requiredString(
+            json,
+            "predicted_class"
+        ).lowercase(Locale.ROOT)
+
+        if (predictedClass !in URL_PREDICTION_CLASSES) {
+            throw InvalidAnalysisResponseException(
+                "Unknown URL prediction class."
+            )
+        }
+
         val scoreValue = json.opt("model_score")
         val modelScore = (scoreValue as? Number)?.toDouble()
-        if (modelScore == null || !modelScore.isFinite() || modelScore !in 0.0..1.0) {
+
+        if (
+            modelScore == null ||
+            !modelScore.isFinite() ||
+            modelScore !in 0.0..1.0
+        ) {
             throw InvalidAnalysisResponseException(
                 "URL model score must be between 0 and 1."
             )
         }
 
         return UrlAnalysisApiResponse(
-            url = requiredString(json, "url"),
+            url = returnedUrl,
             predictedClass = predictedClass,
             modelScore = modelScore,
             warning = requiredString(json, "warning"),
@@ -179,45 +291,82 @@ internal class AnalysisApi(
         )
     }
 
-    private fun parseQrResponse(body: String): QrAnalysisApiResponse {
+    private fun parseQrResponse(
+        body: String
+    ): QrAnalysisApiResponse {
         val json = try {
             JSONObject(body)
-        } catch (e: JSONException) {
-            throw InvalidAnalysisResponseException("Response was not a JSON object.", e)
+        } catch (error: JSONException) {
+            throw InvalidAnalysisResponseException(
+                "Response was not a JSON object.",
+                error
+            )
         }
 
         val successValue = json.opt("success")
+
         if (successValue !is Boolean || !successValue) {
-            throw InvalidAnalysisResponseException("QR analysis was not successful.")
+            throw InvalidAnalysisResponseException(
+                "QR analysis was not successful."
+            )
         }
 
-        val payloadType = requiredString(json, "payload_type").uppercase(Locale.ROOT)
+        val payloadType = requiredString(
+            json,
+            "payload_type"
+        ).uppercase(Locale.ROOT)
+
         if (payloadType !in QR_PAYLOAD_TYPES) {
-            throw InvalidAnalysisResponseException("Unknown QR payload type.")
+            throw InvalidAnalysisResponseException(
+                "Unknown QR payload type."
+            )
         }
-        val riskLevel = requiredString(json, "risk_level").uppercase(Locale.ROOT)
+
+        val riskLevel = requiredString(
+            json,
+            "risk_level"
+        ).uppercase(Locale.ROOT)
+
         if (riskLevel !in QR_RISK_LEVELS) {
-            throw InvalidAnalysisResponseException("Unknown risk level.")
+            throw InvalidAnalysisResponseException(
+                "Unknown risk level."
+            )
         }
+
         val riskScoreValue = json.opt("risk_score")
         val riskScore = (riskScoreValue as? Number)?.toInt()
-        if (riskScore == null || riskScore !in 0..100 ||
-            riskScore.toDouble() != (riskScoreValue as Number).toDouble()
+
+        if (
+            riskScore == null ||
+            riskScore !in 0..100 ||
+            riskScore.toDouble() !=
+                (riskScoreValue as Number).toDouble()
         ) {
-            throw InvalidAnalysisResponseException("Risk score must be an integer from 0 to 100.")
+            throw InvalidAnalysisResponseException(
+                "Risk score must be an integer from 0 to 100."
+            )
         }
 
         val findingsValue = json.opt("findings")
+
         if (findingsValue !is JSONArray) {
-            throw InvalidAnalysisResponseException("Findings were malformed.")
+            throw InvalidAnalysisResponseException(
+                "Findings were malformed."
+            )
         }
+
         val reasons = (0 until findingsValue.length()).map { index ->
             val finding = findingsValue.opt(index)
+
             if (finding !is JSONObject) {
-                throw InvalidAnalysisResponseException("A finding was malformed.")
+                throw InvalidAnalysisResponseException(
+                    "A finding was malformed."
+                )
             }
+
             requiredString(finding, "description")
         }
+
         val classification = requiredString(json, "explanation")
         val recommendation = requiredString(json, "recommended_action")
 
@@ -235,46 +384,91 @@ internal class AnalysisApi(
     private companion object {
         const val MAX_MESSAGE_LENGTH = 5000
         const val MAX_URL_LENGTH = 2048
-        val QR_PAYLOAD_TYPES = setOf("URL", "UPI", "TEXT", "OTHER")
-        val QR_RISK_LEVELS = setOf("HIGH", "MEDIUM", "LOW")
-        val URL_PREDICTION_CLASSES = setOf("legitimate", "phishing")
+
+        val QR_PAYLOAD_TYPES = setOf(
+            "URL",
+            "UPI",
+            "TEXT",
+            "OTHER"
+        )
+
+        val QR_RISK_LEVELS = setOf(
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+        )
+
+        val URL_PREDICTION_CLASSES = setOf(
+            "legitimate",
+            "phishing"
+        )
     }
 
-    private fun requiredString(json: JSONObject, field: String): String {
+    private fun requiredString(
+        json: JSONObject,
+        field: String
+    ): String {
         val value = json.opt(field)
-        return (value as? String)?.takeIf { it.isNotBlank() }?.trim()
-            ?: throw InvalidAnalysisResponseException("Required field '$field' is missing.")
+
+        return (value as? String)
+            ?.takeIf { it.isNotBlank() }
+            ?.trim()
+            ?: throw InvalidAnalysisResponseException(
+                "Required field '$field' is missing."
+            )
     }
 }
 
 internal class UrlConnectionAnalysisTransport(
     private val baseUrl: String
 ) : AnalysisTransport {
-    override fun post(path: String, body: String): ApiHttpResponse {
-        val connection = URL("${baseUrl.trimEnd('/')}/${
-            path.trimStart('/')
-        }").openConnection() as HttpURLConnection
+
+    override fun post(
+        path: String,
+        body: String
+    ): ApiHttpResponse {
+        val connection = URL(
+            "${baseUrl.trimEnd('/')}/${path.trimStart('/')}"
+        ).openConnection() as HttpURLConnection
+
         try {
             connection.requestMethod = "POST"
-            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
-            connection.setRequestProperty("Accept", "application/json")
+
+            connection.setRequestProperty(
+                "Content-Type",
+                "application/json; charset=utf-8"
+            )
+
+            connection.setRequestProperty(
+                "Accept",
+                "application/json"
+            )
+
             connection.doOutput = true
             connection.connectTimeout = 10_000
             connection.readTimeout = 10_000
+
             connection.outputStream.use { output ->
                 output.write(body.toByteArray(Charsets.UTF_8))
             }
 
             val statusCode = connection.responseCode
+
             val responseStream = if (statusCode in 200..299) {
                 connection.inputStream
             } else {
                 connection.errorStream
             }
-            val responseBody = responseStream?.bufferedReader(Charsets.UTF_8)?.use {
-                it.readText()
-            } ?: ""
-            return ApiHttpResponse(statusCode, responseBody)
+
+            val responseBody =
+                responseStream?.bufferedReader(Charsets.UTF_8)?.use {
+                    it.readText()
+                } ?: ""
+
+            return ApiHttpResponse(
+                statusCode,
+                responseBody
+            )
         } finally {
             connection.disconnect()
         }
@@ -282,44 +476,77 @@ internal class UrlConnectionAnalysisTransport(
 }
 
 internal object AnalysisResponseParser {
-    fun parse(body: String, submittedMessage: String): AnalysisResult {
+
+    fun parse(
+        body: String,
+        submittedMessage: String
+    ): AnalysisResult {
         val json = try {
             JSONObject(body)
-        } catch (e: JSONException) {
-            throw InvalidAnalysisResponseException("Response was not a JSON object.", e)
+        } catch (error: JSONException) {
+            throw InvalidAnalysisResponseException(
+                "Response was not a JSON object.",
+                error
+            )
         }
 
-        val riskLevel = requiredString(json, "risk_level").uppercase(Locale.ROOT)
+        val riskLevel = requiredString(
+            json,
+            "risk_level"
+        ).uppercase(Locale.ROOT)
+
         if (riskLevel !in setOf("HIGH", "MEDIUM", "LOW")) {
-            throw InvalidAnalysisResponseException("Unknown risk level.")
+            throw InvalidAnalysisResponseException(
+                "Unknown risk level."
+            )
         }
 
         val reasonsValue = json.opt("reasons")
+
         val reasons = when (reasonsValue) {
             null, JSONObject.NULL -> emptyList()
+
             is JSONArray -> (0 until reasonsValue.length()).map { index ->
                 val reason = reasonsValue.opt(index)
+
                 if (reason !is String || reason.isBlank()) {
-                    throw InvalidAnalysisResponseException("A reason was malformed.")
+                    throw InvalidAnalysisResponseException(
+                        "A reason was malformed."
+                    )
                 }
+
                 reason.trim()
             }
-            else -> throw InvalidAnalysisResponseException("Reasons were malformed.")
+
+            else -> throw InvalidAnalysisResponseException(
+                "Reasons were malformed."
+            )
         }
 
-        val receivedText = optionalString(json, "received_text")
-            ?.ifBlank { submittedMessage }
-            ?: submittedMessage
+        val receivedText = optionalString(
+            json,
+            "received_text"
+        )?.ifBlank { submittedMessage } ?: submittedMessage
+
         return AnalysisResult(
             riskLevel = riskLevel,
             assessment = optionalString(json, "message")
+                ?: optionalString(json, "user_message")
                 ?: "The analyzer completed without returning a summary.",
+
             reasons = reasons,
-            recommendedAction = optionalString(json, "recommended_action")
+
+            recommendedAction = optionalString(
+                json,
+                "recommended_action"
+            ) ?: optionalString(json, "recommendation")
                 ?: "Use caution and verify unexpected requests through an official channel.",
+
             receivedText = receivedText,
+
             analysisStatus = optionalString(json, "analysis_status")
                 ?: optionalString(json, "status"),
+
             analysisSource = optionalString(json, "analysis_source")
         )
     }
@@ -330,17 +557,30 @@ internal object AnalysisResponseParser {
         } catch (_: JSONException) {
             return null
         }
-        return optionalString(json, "message") ?: optionalString(json, "error")
+
+        return optionalString(json, "message")
+            ?: optionalString(json, "error")
     }
 
-    private fun requiredString(json: JSONObject, field: String): String {
+    private fun requiredString(
+        json: JSONObject,
+        field: String
+    ): String {
         return optionalString(json, field)
-            ?: throw InvalidAnalysisResponseException("Required field '$field' is missing.")
+            ?: throw InvalidAnalysisResponseException(
+                "Required field '$field' is missing."
+            )
     }
 
-    private fun optionalString(json: JSONObject, field: String): String? {
+    private fun optionalString(
+        json: JSONObject,
+        field: String
+    ): String? {
         val value = json.opt(field)
-        return (value as? String)?.takeIf { it.isNotBlank() }?.trim()
+
+        return (value as? String)
+            ?.takeIf { it.isNotBlank() }
+            ?.trim()
     }
 }
 
@@ -353,3 +593,21 @@ internal class BackendApiException(
     val responseCode: Int,
     message: String
 ) : Exception(message)
+
+internal fun networkFailureMessage(
+    endpoint: String,
+    error: IOException
+): String {
+    return when (error) {
+        is java.net.ConnectException ->
+            "Cannot connect to the backend at $endpoint. Check that Flask is running and, for a physical Android device, verify ADB reverse is configured."
+
+        is java.net.SocketTimeoutException ->
+            "The backend request timed out while connecting to $endpoint. Check the backend and your connection."
+
+        else ->
+            "Network error while contacting $endpoint: ${
+                error.message ?: "Unknown network failure."
+            }"
+    }
+}

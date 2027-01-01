@@ -162,6 +162,18 @@
                     android:textSize="13sp" />
             </LinearLayout>
 
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnUrlSettingsLogout"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/qr_secondary_button_bg"
+                android:text="@string/auth_logout"
+                android:textAllCaps="false"
+                android:textColor="@color/url_danger"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

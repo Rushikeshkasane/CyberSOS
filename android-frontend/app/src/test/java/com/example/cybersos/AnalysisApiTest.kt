@@ -1,3 +1,4 @@
+
 package com.example.cybersos
 
 import java.io.IOException
@@ -10,6 +11,7 @@ import org.junit.Test
 import com.example.cybersos.security.manual.withBackendUnavailable
 
 class AnalysisApiTest {
+
     @Test
     fun parsesAnalysisFieldsAndIgnoresUnknownFields() {
         val result = AnalysisResponseParser.parse(
@@ -42,6 +44,7 @@ class AnalysisApiTest {
     fun analyzeMapsResponseAndSendsExpectedJsonRequest() {
         var requestedPath: String? = null
         var requestedBody: String? = null
+
         val api = AnalysisApi(
             baseUrl = "http://localhost:5000",
             transport = AnalysisTransport { path, body ->
@@ -56,7 +59,7 @@ class AnalysisApiTest {
 
         val result = api.analyze("  Hello  ")
 
-        assertEquals("/analyze", requestedPath)
+        assertEquals("/api/analyze-sms/", requestedPath)
         assertTrue(requestedBody!!.contains(""""message":"Hello""""))
         assertEquals("LOW", result.riskLevel)
         assertEquals("Few signals.", result.assessment)
@@ -73,7 +76,9 @@ class AnalysisApiTest {
         ).forEach { body ->
             val api = AnalysisApi(
                 baseUrl = "http://localhost:5000",
-                transport = AnalysisTransport { _, _ -> ApiHttpResponse(400, body) }
+                transport = AnalysisTransport { _, _ ->
+                    ApiHttpResponse(400, body)
+                }
             )
 
             val exception = try {
@@ -104,7 +109,9 @@ class AnalysisApiTest {
     fun networkFailureIsPropagatedForUserFacingHandling() {
         val api = AnalysisApi(
             baseUrl = "http://localhost:5000",
-            transport = AnalysisTransport { _, _ -> throw IOException("offline") }
+            transport = AnalysisTransport { _, _ ->
+                throw IOException("offline")
+            }
         )
 
         val exception = try {
@@ -118,14 +125,37 @@ class AnalysisApiTest {
     }
 
     @Test
+    fun networkFailureMessagesIdentifyConnectionAndTimeoutProblems() {
+        val endpoint = "http://127.0.0.1:5000/analyze"
+
+        val connectionFailure = networkFailureMessage(
+            endpoint,
+            java.net.ConnectException("Connection refused")
+        )
+
+        assertTrue(connectionFailure.contains("ADB reverse"))
+        assertTrue(connectionFailure.contains(endpoint))
+
+        val timeoutFailure = networkFailureMessage(
+            endpoint,
+            java.net.SocketTimeoutException("Read timed out")
+        )
+
+        assertTrue(timeoutFailure.contains("timed out"))
+        assertTrue(timeoutFailure.contains(endpoint))
+    }
+
+    @Test
     fun analyzeQrSendsPayloadAndTypeAndMapsTheCompleteResponse() {
         var requestedPath: String? = null
         var requestedBody: String? = null
+
         val api = AnalysisApi(
             baseUrl = "http://localhost:5000",
             transport = AnalysisTransport { path, body ->
                 requestedPath = path
                 requestedBody = body
+
                 ApiHttpResponse(
                     200,
                     """
@@ -151,19 +181,33 @@ class AnalysisApiTest {
             }
         )
 
-        val result = api.analyzeQr("  upi://pay?pa=merchant@upi  ", "upi")
+        val result = api.analyzeQr(
+            "  upi://pay?pa=merchant@upi  ",
+            "upi"
+        )
 
         assertEquals("/api/qr/analyze", requestedPath)
+
         val request = JSONObject(requestedBody!!)
-        assertEquals("  upi://pay?pa=merchant@upi  ", request.getString("payload"))
+
+        assertEquals(
+            "  upi://pay?pa=merchant@upi  ",
+            request.getString("payload")
+        )
         assertEquals("UPI", request.getString("payload_type"))
         assertTrue(result.success)
         assertEquals("UPI", result.payloadType)
         assertEquals("MEDIUM", result.riskLevel)
         assertEquals(58, result.riskScore)
         assertEquals("REVIEW", result.classification)
-        assertEquals(listOf("Recipient cannot be independently verified"), result.reasons)
-        assertEquals("Check the payment details before proceeding.", result.recommendation)
+        assertEquals(
+            listOf("Recipient cannot be independently verified"),
+            result.reasons
+        )
+        assertEquals(
+            "Check the payment details before proceeding.",
+            result.recommendation
+        )
     }
 
     @Test
@@ -172,11 +216,16 @@ class AnalysisApiTest {
             "URL" to "https://example.test/path",
             "TEXT" to "Meeting at 10:30"
         ).forEach { (type, payload) ->
+
             val api = AnalysisApi(
                 baseUrl = "http://localhost:5000",
                 transport = AnalysisTransport { path, body ->
                     assertEquals("/api/qr/analyze", path)
-                    assertEquals(type, JSONObject(body).getString("payload_type"))
+                    assertEquals(
+                        type,
+                        JSONObject(body).getString("payload_type")
+                    )
+
                     ApiHttpResponse(
                         200,
                         """
@@ -194,7 +243,10 @@ class AnalysisApiTest {
                 }
             )
 
-            assertEquals(type, api.analyzeQr(payload, type).payloadType)
+            assertEquals(
+                type,
+                api.analyzeQr(payload, type).payloadType
+            )
         }
     }
 
@@ -204,9 +256,12 @@ class AnalysisApiTest {
             """{"success":false}""",
             """{"success":true,"payload_type":"URL","risk_level":"LOW","risk_score":0,"reasons":[],"recommendation":"Check independently."}"""
         ).forEach { responseBody ->
+
             val api = AnalysisApi(
                 baseUrl = "http://localhost:5000",
-                transport = AnalysisTransport { _, _ -> ApiHttpResponse(200, responseBody) }
+                transport = AnalysisTransport { _, _ ->
+                    ApiHttpResponse(200, responseBody)
+                }
             )
 
             val exception = try {
@@ -227,9 +282,12 @@ class AnalysisApiTest {
             """{"success":true,"payload_type":"TEXT","risk_level":"LOW","risk_score":101,"classification":"REVIEW","reasons":[],"recommendation":"Check independently."}""",
             """{"success":true,"payload_type":"TEXT","risk_level":"LOW","risk_score":10,"classification":"REVIEW","reasons":["",7],"recommendation":"Check independently."}"""
         ).forEach { responseBody ->
+
             val api = AnalysisApi(
                 baseUrl = "http://localhost:5000",
-                transport = AnalysisTransport { _, _ -> ApiHttpResponse(200, responseBody) }
+                transport = AnalysisTransport { _, _ ->
+                    ApiHttpResponse(200, responseBody)
+                }
             )
 
             val exception = try {
@@ -247,7 +305,9 @@ class AnalysisApiTest {
     fun analyzeQrRejectsInvalidRequestAndPropagatesNetworkFailure() {
         val api = AnalysisApi(
             baseUrl = "http://localhost:5000",
-            transport = AnalysisTransport { _, _ -> throw IOException("offline") }
+            transport = AnalysisTransport { _, _ ->
+                throw IOException("offline")
+            }
         )
 
         val invalidRequest = try {
@@ -256,6 +316,7 @@ class AnalysisApiTest {
         } catch (expected: IllegalArgumentException) {
             expected
         }
+
         assertTrue(invalidRequest.message!!.contains("Payload type"))
 
         val networkFailure = try {
@@ -264,6 +325,7 @@ class AnalysisApiTest {
         } catch (expected: IOException) {
             expected
         }
+
         assertEquals("offline", networkFailure.message)
     }
 
@@ -271,11 +333,13 @@ class AnalysisApiTest {
     fun analyzeUrlSendsExpectedRequestAndParsesBackendPrediction() {
         var requestedPath: String? = null
         var requestedBody: String? = null
+
         val api = AnalysisApi(
             baseUrl = "http://localhost:5000",
             transport = AnalysisTransport { path, body ->
                 requestedPath = path
                 requestedBody = body
+
                 ApiHttpResponse(
                     200,
                     """
@@ -295,40 +359,58 @@ class AnalysisApiTest {
         val result = api.analyzeUrl(" https://example.test/login ")
 
         assertEquals("/api/analyze-url/", requestedPath)
-        assertEquals("https://example.test/login", JSONObject(requestedBody!!).getString("url"))
+        assertEquals(
+            "https://example.test/login",
+            JSONObject(requestedBody!!).getString("url")
+        )
         assertEquals("phishing", result.predictedClass)
-        assertEquals(0.92, result.modelScore, 0.0)
+        assertEquals(0.92, result.modelScore, 0.001)
     }
 
     @Test
     fun backendFailureReturnsExplicitLocalFallback() {
         val api = AnalysisApi(
             baseUrl = "http://localhost:5000",
-            transport = AnalysisTransport { _, _ -> ApiHttpResponse(503, """{"error":"offline"}""") }
+            transport = AnalysisTransport { _, _ ->
+                ApiHttpResponse(503, """{"error":"offline"}""")
+            }
         )
 
         val outcome = runBackendWithLocalFallback(
-            backendCall = { api.analyzeUrl("https://example.test") },
-            localFallback = { failure -> "local:${failure.kind}:${failure.statusCode}" }
+            backendCall = {
+                api.analyzeUrl("https://example.test")
+            },
+            localFallback = { failure ->
+                "local:${failure.kind}:${failure.statusCode}"
+            }
         )
 
         assertTrue(outcome is BackendAttempt.LocalFallback)
+
+        val fallback = outcome as BackendAttempt.LocalFallback
+
         assertEquals(
             "local:${BackendFailureKind.HTTP}:503",
-            (outcome as BackendAttempt.LocalFallback).value
+            fallback.value
         )
-        assertEquals(503, outcome.failure.statusCode)
+        assertEquals(503, fallback.failure.statusCode)
     }
 
     @Test
     fun missingQrEndpointFallsBackAndLabelsUnavailableBackend() {
         val api = AnalysisApi(
             baseUrl = "http://localhost:5000",
-            transport = AnalysisTransport { _, _ -> ApiHttpResponse(404, """{"error":"Not Found"}""") }
+            transport = AnalysisTransport { _, _ ->
+                ApiHttpResponse(404, """{"error":"Not Found"}""")
+            }
         )
+
         val payload = "Please share your OTP."
+
         val outcome = runBackendWithLocalFallback(
-            backendCall = { api.analyzeQr(payload, "TEXT") },
+            backendCall = {
+                api.analyzeQr(payload, "TEXT")
+            },
             localFallback = { failure ->
                 com.example.cybersos.QrContentAnalyzer.analyze(payload)
                     .withBackendUnavailable(failure)
@@ -336,12 +418,53 @@ class AnalysisApiTest {
         )
 
         assertTrue(outcome is BackendAttempt.LocalFallback)
+
         val fallback = outcome as BackendAttempt.LocalFallback
+
         assertEquals(BackendFailureKind.HTTP, fallback.failure.kind)
         assertEquals(404, fallback.failure.statusCode)
-        assertNotNull(fallback.value.suspiciousIndicators.firstOrNull {
-            it.contains("Backend QR analysis is unavailable (HTTP 404)")
-        })
+
+        assertNotNull(
+            fallback.value.suspiciousIndicators.firstOrNull {
+                it.contains(
+                    "Backend QR analysis is unavailable (HTTP 404)"
+                )
+            }
+        )
+
         assertFalse(fallback.value.suspiciousIndicators.isEmpty())
+    }
+
+    @Test
+    fun analyzeSmsSendsDedicatedEndpoint() {
+        var requestedPath: String? = null
+
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { path, _ ->
+                requestedPath = path
+
+                ApiHttpResponse(
+                    200,
+                    """
+                    {
+                      "success": true,
+                      "prediction": "spam",
+                      "status": "suspicious",
+                      "risk_level": "high",
+                      "user_message": "Suspicious.",
+                      "recommendation": "Do not share OTP."
+                    }
+                    """.trimIndent()
+                )
+            }
+        )
+
+        val result = api.analyze("Suspicious KYC message")
+
+        assertEquals("/api/analyze-sms/", requestedPath)
+        assertEquals("HIGH", result.riskLevel)
+        assertEquals("Suspicious.", result.assessment)
+        assertEquals("Do not share OTP.", result.recommendedAction)
     }
 }

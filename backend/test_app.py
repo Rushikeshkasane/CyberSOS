@@ -1,3 +1,4 @@
+
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -31,6 +32,7 @@ class PortablePredictorTests(unittest.TestCase):
     def test_missing_model_file_is_reported(self):
         with TemporaryDirectory() as directory:
             missing_path = Path(directory) / "missing-model.json"
+
             with self.assertRaises(FileNotFoundError):
                 PortablePredictor(missing_path)
 
@@ -41,9 +43,13 @@ class MessageAnalysisApiTests(unittest.TestCase):
 
     def test_android_message_route_returns_portable_prediction(self):
         message = "Urgent, claim your prize now"
-        response = self.client.post("/analyze", json={"message": message})
+        response = self.client.post(
+            "/analyze",
+            json={"message": message},
+        )
 
         self.assertEqual(response.status_code, 200)
+
         result = response.get_json()
         self.assertEqual(
             result["analysis_status"],
@@ -55,6 +61,24 @@ class MessageAnalysisApiTests(unittest.TestCase):
         self.assertTrue(result["recommended_action"])
         self.assertEqual(result["model"], "sms-char-tfidf-v1")
 
+    def test_sms_prediction_returns_structured_response(self):
+        message = "Urgent, claim your prize now"
+        response = self.client.post(
+            "/analyze",
+            json={"message": message},
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        result = response.get_json()
+        self.assertIn(result["risk_level"], {"HIGH", "MEDIUM", "LOW"})
+        self.assertIn(
+            result["analysis_source"],
+            {"hybrid", "ml", "rules"},
+        )
+        self.assertIn("recommended_action", result)
+        self.assertEqual(result["received_text"], message)
+
     def test_portable_sms_route_returns_model_result(self):
         response = self.client.post(
             "/api/predict-sms",
@@ -62,11 +86,35 @@ class MessageAnalysisApiTests(unittest.TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
+
         result = response.get_json()
         self.assertEqual(result["status"], "success")
         self.assertIn(result["label"], {"ham", "spam"})
         self.assertEqual(result["model"], "sms-char-tfidf-v1")
         self.assertTrue(result["warning"])
+
+    def test_ham_prediction_does_not_claim_guaranteed_safety(self):
+        response = self.client.post(
+            "/api/predict-sms",
+            json={"message": "I will call you tomorrow"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        result = response.get_json()
+        self.assertTrue(result["warning"])
+
+    def test_rule_indicators_are_returned(self):
+        response = self.client.post(
+            "/analyze",
+            json={"message": "Send your OTP now and claim your prize"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        result = response.get_json()
+        self.assertIn("SMS model prediction:", result["reasons"][0])
+        self.assertGreaterEqual(len(result["reasons"]), 2)
 
     def test_invalid_json_and_empty_message_are_rejected(self):
         invalid_json = self.client.post(
@@ -74,15 +122,26 @@ class MessageAnalysisApiTests(unittest.TestCase):
             data="not json",
             content_type="application/json",
         )
-        empty_message = self.client.post("/analyze", json={"message": "  "})
+        empty_message = self.client.post(
+            "/analyze",
+            json={"message": "  "},
+        )
 
         self.assertEqual(invalid_json.status_code, 400)
         self.assertEqual(empty_message.status_code, 400)
 
     def test_non_string_message_is_rejected(self):
-        response = self.client.post("/analyze", json={"message": 42})
+        response = self.client.post(
+            "/analyze",
+            json={"message": 42},
+        )
 
         self.assertEqual(response.status_code, 400)
+
+    def test_home_route_still_works(self):
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
 
 
 if __name__ == "__main__":

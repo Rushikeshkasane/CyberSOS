@@ -33,7 +33,11 @@ data class UrlAnalysisResult(
     val isPhishingPattern: Boolean,
     val isFakeGovernmentOrBank: Boolean,
     val indicators: List<String>,
-    val riskAssessment: UrlRiskAssessment
+    val riskAssessment: UrlRiskAssessment,
+    val backendPrediction: String? = null,
+    val modelScore: Double? = null,
+    val backendWarning: String? = null,
+    val backendDisclaimer: String? = null
 )
 
 data class UrlHistoryEntry(
@@ -74,6 +78,10 @@ fun UrlAnalysisResult.toBundle(): Bundle = Bundle().apply {
             }
         })
     )
+    putString("backend_prediction", backendPrediction)
+    if (modelScore != null) putDouble("model_score", modelScore)
+    putString("backend_warning", backendWarning)
+    putString("backend_disclaimer", backendDisclaimer)
 }
 
 @Suppress("DEPRECATION")
@@ -111,6 +119,10 @@ fun Bundle.toUrlAnalysisResult(): UrlAnalysisResult {
             reasons = reasons,
             recommendations = getStringArrayList("recommendations").orEmpty(),
             isLimited = getBoolean("risk_limited")
-        )
+        ),
+        backendPrediction = getString("backend_prediction"),
+        modelScore = if (containsKey("model_score")) getDouble("model_score") else null,
+        backendWarning = getString("backend_warning"),
+        backendDisclaimer = getString("backend_disclaimer")
     )
 }

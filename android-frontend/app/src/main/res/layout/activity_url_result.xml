@@ -120,6 +120,16 @@
                     android:textSize="14sp" />
 
                 <TextView
+                    android:id="@+id/tvUrlResultBackendMetrics"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/url_text_secondary"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvUrlResultRecommendationTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -176,6 +186,7 @@
                     android:padding="12dp">
 
                     <TextView
+                        android:id="@+id/tvUrlResultLimitationsTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/recommended_action_title"

@@ -43,4 +43,11 @@
             android:layout_marginStart="6dp"
             android:layout_weight="1" />
     </LinearLayout>
+
+    <include
+        android:id="@+id/cardSecurityToolEvidenceVault"
+        layout="@layout/include_security_tool_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" />
 </LinearLayout>

@@ -1,11 +1,13 @@
-# Python
+
+# Python runtime files
 __pycache__/
 *.py[cod]
 venv/
+venv*/
 .venv/
 .venv-ml/
 venv312/
-ml/models/url_detection/*.joblib
+
 # Environment and secrets
 .env
 .env.*
@@ -23,25 +25,29 @@ ml/models/url_detection/*.joblib
 *.pfx
 *.jks
 *.keystore
+backend/instance/jwt_secret.key
 
-# IDE
+# IDE and editor files
 .vscode/
 .idea/
 
-# Keep required datasets and model artifacts in Git
-# Exclude temporary files
+# Android build outputs
+.gradle/
+build/
+**/build/
+
+# Temporary and system files
 *.tmp
 *.log
 .DS_Store
 Thumbs.db
+~$*
 
+# Keep required datasets and model artifacts in Git
 # Keep dataset folder structure
 !datasets/raw/.gitkeep
 !datasets/processed/.gitkeep
 
-# Temporary Excel files
-~$*
-
-.venv-ml/
-
+# URL detection model
+ml/models/url_detection/*.joblib
 !ml/models/url_detection/url_phishing_pipeline_candidate.joblib

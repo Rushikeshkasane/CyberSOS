@@ -17,7 +17,12 @@ from flask import Flask, jsonify, request
 from flask_jwt_extended import get_jwt
 from ml.url_detection.predict import DEFAULT_MODEL_PATH as URL_PHISHING_MODEL_PATH
 from backend.portable_predictor import PortablePredictor
-from backend.services.sms_classifier import SmsClassifierUnavailable, classify_sms
+from backend.services.sms_classifier import (
+    HAM_RESULT,
+    SPAM_RESULT,
+    SmsClassifierUnavailable,
+    classify_sms,
+)
 from backend.services.url_classifier import URLClassifierUnavailable, classify_url
 from backend.extensions import db, jwt
 
@@ -36,7 +41,19 @@ jwt_secret = os.environ.get("JWT_SECRET_KEY")
 if not jwt_secret:
     if os.environ.get("CYBERSOS_ENV", "").casefold() == "production":
         raise RuntimeError("JWT_SECRET_KEY must be configured in production.")
-    jwt_secret = secrets.token_urlsafe(32)
+    jwt_secret_file = Path(app.instance_path) / "jwt_secret.key"
+    try:
+        jwt_secret = jwt_secret_file.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        jwt_secret = secrets.token_urlsafe(48)
+        jwt_secret_file.write_text(jwt_secret, encoding="utf-8")
+        try:
+            jwt_secret_file.chmod(0o600)
+        except OSError:
+            pass
+    if len(jwt_secret) < 32:
+        jwt_secret = secrets.token_urlsafe(48)
+        jwt_secret_file.write_text(jwt_secret, encoding="utf-8")
 elif len(jwt_secret) < 32:
     raise RuntimeError("JWT_SECRET_KEY must be at least 32 characters long.")
 
@@ -456,11 +473,10 @@ def analyze_sms_advanced():
     try:
         result = classify_sms(message)
     except SmsClassifierUnavailable:
-        return jsonify({
-            "success": False,
-            "error": "service_unavailable",
-            "message": "SMS analysis is temporarily unavailable."
-        }), 503
+        portable_result = sms_predictor.predict(message)
+        label = str(portable_result.get("label", "ham")).lower()
+        result = dict(SPAM_RESULT if label == "spam" else HAM_RESULT)
+        result["model_version"] = "portable_fallback"
 
     return jsonify({"success": True, **result}), 200
 
@@ -612,7 +628,8 @@ def analyze_message():
         "analysis_source": "hybrid" if indicators else "ml",
         "message": (
             f"The SMS model predicted {label}. "
-            "Risk level also considers limited English rules."
+            "Risk level also considers limited English rules. "
+            "This prediction is not a guarantee of safety."
         ),
         "risk_level": risk_level,
         "reasons": reasons,
@@ -757,7 +774,7 @@ def predict_scam_batch():
 if __name__ == "__main__":
 
     app.run(
-        host="127.0.0.1",
+        host="0.0.0.0",
         port=5000,
         debug=False
     )
