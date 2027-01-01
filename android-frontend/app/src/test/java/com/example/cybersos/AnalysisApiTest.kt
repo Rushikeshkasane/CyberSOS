@@ -115,6 +115,25 @@ class AnalysisApiTest {
     }
 
     @Test
+    fun networkFailureMessagesIdentifyConnectionAndTimeoutProblems() {
+        val endpoint = "http://127.0.0.1:5000/analyze"
+
+        val connectionFailure = networkFailureMessage(
+            endpoint,
+            java.net.ConnectException("Connection refused")
+        )
+        assertTrue(connectionFailure.contains("ADB reverse"))
+        assertTrue(connectionFailure.contains(endpoint))
+
+        val timeoutFailure = networkFailureMessage(
+            endpoint,
+            java.net.SocketTimeoutException("Read timed out")
+        )
+        assertTrue(timeoutFailure.contains("timed out"))
+        assertTrue(timeoutFailure.contains(endpoint))
+    }
+
+    @Test
     fun analyzeQrSendsPayloadAndTypeAndMapsTheCompleteResponse() {
         var requestedPath: String? = null
         var requestedBody: String? = null

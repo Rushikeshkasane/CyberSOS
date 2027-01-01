@@ -112,6 +112,7 @@ class QRResultActivity : QrThemeActivity() {
                             firstPreferences = false
                             if (shouldHandleCompletedScan) {
                                 apiLoading.visibility = View.VISIBLE
+                                var apiError: String? = null
                                 val serverResult = try {
                                     withContext(Dispatchers.IO) {
                                         val apiResponse = AnalysisApi(BuildConfig.API_BASE_URL)
@@ -119,11 +120,19 @@ class QRResultActivity : QrThemeActivity() {
                                         initialAnalysis.mergeWithApiResponse(apiResponse) to
                                             apiResponse.classification
                                     }
-                                } catch (_: IOException) {
+                                } catch (error: IOException) {
+                                    Log.e(TAG, "Could not reach QR analyzer", error)
+                                    apiError = getString(R.string.qr_api_offline_notice)
                                     null
-                                } catch (_: BackendApiException) {
+                                } catch (error: BackendApiException) {
+                                    Log.w(TAG, "QR analyzer returned HTTP ${error.responseCode}")
+                                    apiError =
+                                        "QR analyzer returned HTTP ${error.responseCode}: ${error.message}"
                                     null
-                                } catch (_: InvalidAnalysisResponseException) {
+                                } catch (error: InvalidAnalysisResponseException) {
+                                    Log.e(TAG, "QR analyzer returned an invalid response", error)
+                                    apiError = error.message
+                                        ?: "QR analyzer returned an invalid response."
                                     null
                                 } finally {
                                     apiLoading.visibility = View.GONE
@@ -143,7 +152,8 @@ class QRResultActivity : QrThemeActivity() {
                                 } else {
                                     Toast.makeText(
                                         this@QRResultActivity,
-                                        R.string.qr_api_offline_notice,
+                                        getString(R.string.qr_api_offline_notice) +
+                                            (apiError?.let { "\n$it" } ?: ""),
                                         Toast.LENGTH_LONG
                                     ).show()
                                     initialAnalysis
@@ -323,7 +333,7 @@ class QRResultActivity : QrThemeActivity() {
                 if (reason.points > 0) {
                     getString(R.string.qr_risk_reason_format, reason.points, reason.description)
                 } else {
-                    "• ${reason.description}"
+                    "â€¢ ${reason.description}"
                 }
             }
             .orEmpty()
@@ -331,7 +341,7 @@ class QRResultActivity : QrThemeActivity() {
             isSample -> getString(R.string.qr_result_reason_unavailable)
             assessment?.isLimited == true -> getString(R.string.qr_risk_limited_notice)
             assessment != null -> getString(R.string.qr_no_risk_reasons)
-            else -> externalReasons.joinToString(separator = "\n") { "• $it" }
+            else -> externalReasons.joinToString(separator = "\n") { "â€¢ $it" }
                 .ifBlank { getString(R.string.qr_result_no_reasons) }
         }
         findViewById<TextView>(R.id.tvQrRiskReasons).text =

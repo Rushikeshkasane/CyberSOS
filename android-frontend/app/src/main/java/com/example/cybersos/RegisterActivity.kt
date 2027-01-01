@@ -65,7 +65,6 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var viewStep2Progress: View
 
     private var currentStep = 1
-    private lateinit var authRepository: AuthRepository
 
     private val languageOptions = arrayOf(
         "English",
@@ -82,7 +81,6 @@ class RegisterActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
-        authRepository = AuthRepository.getInstance(applicationContext)
 
         // Header Views
         tvStepHeader = findViewById(R.id.tvStepHeader)
@@ -226,9 +224,6 @@ class RegisterActivity : AppCompatActivity() {
         if (fullName.isEmpty()) {
             tilFullName.error = getString(R.string.error_required_name)
             isValid = false
-        } else if (fullName.length > 100) {
-            tilFullName.error = getString(R.string.error_name_too_long)
-            isValid = false
         } else {
             tilFullName.error = null
         }
@@ -287,7 +282,7 @@ class RegisterActivity : AppCompatActivity() {
 
         var isValid = true
 
-        if (password.length < 12 || password.length > 128) {
+        if (password.length < 12) {
             tilPassword.error = getString(R.string.error_password_min_length)
             isValid = false
         } else {
@@ -324,7 +319,9 @@ class RegisterActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             try {
-                authRepository.register(fullName, email, password)
+                AuthRepository.getInstance(applicationContext)
+                    .register(fullName, email, password)
+
                 Toast.makeText(
                     this@RegisterActivity,
                     R.string.msg_registration_success,
@@ -336,7 +333,7 @@ class RegisterActivity : AppCompatActivity() {
                     error.message ?: getString(R.string.msg_auth_request_failed)
                 )
             } catch (error: Exception) {
-                Log.e(TAG, "Registration request failed before a valid API response.", error)
+                Log.e(TAG, "Registration request failed.", error)
                 showRegisterError(getString(R.string.msg_auth_network_error))
             } finally {
                 setLoadingState(false)

@@ -162,6 +162,7 @@ fun filterUrlHistory(
             analysis.originalUrl.lowercase(Locale.ROOT).contains(normalizedQuery) ||
             analysis.domain.lowercase(Locale.ROOT).contains(normalizedQuery) ||
             analysis.hostname.lowercase(Locale.ROOT).contains(normalizedQuery) ||
+            analysis.backendPrediction.orEmpty().lowercase(Locale.ROOT).contains(normalizedQuery) ||
             analysis.riskAssessment.level.name.lowercase(Locale.ROOT).contains(normalizedQuery)
         val matchesRisk = when (filter) {
             UrlHistoryFilter.ALL -> true

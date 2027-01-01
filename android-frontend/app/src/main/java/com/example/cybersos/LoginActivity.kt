@@ -2,6 +2,7 @@ package com.example.cybersos
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.util.Patterns
 import android.view.View
 import android.widget.Button
@@ -30,7 +31,6 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var btnGoToRegister: Button
     private lateinit var progressLogin: ProgressBar
     private lateinit var tvRegisterLink: TextView
-    private lateinit var authRepository: AuthRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,7 +47,6 @@ class LoginActivity : AppCompatActivity() {
         btnGoToRegister = findViewById(R.id.btnGoToRegister)
         progressLogin = findViewById(R.id.progressLogin)
         tvRegisterLink = findViewById(R.id.tvRegisterLink)
-        authRepository = AuthRepository.getInstance(applicationContext)
 
         tvForgotPassword.setOnClickListener {
             Toast.makeText(
@@ -97,44 +96,28 @@ class LoginActivity : AppCompatActivity() {
             setLoadingState(true)
             tvLoginError.visibility = View.GONE
 
-            lifecycleScope.launch {
-                setLoadingState(true)
-                try {
-                    authRepository.login(email, password)
-                    openDashboard()
-                } catch (error: AuthApiException) {
-                    showLoginError(error.message ?: getString(R.string.msg_auth_request_failed))
-                } catch (error: Exception) {
-                    showLoginError(getString(R.string.msg_auth_network_error))
-                } finally {
-                    setLoadingState(false)
-                }
-            }
+            performLoginRequest(email, password)
         }
-
-        validateStoredSession()
     }
 
-    private fun validateStoredSession() {
+    private fun performLoginRequest(email: String, password: String) {
         lifecycleScope.launch {
             try {
-                if (!authRepository.hasStoredToken()) return@launch
-                setLoadingState(true)
-                val user = authRepository.currentUser()
-                if (user != null) {
-                    openDashboard()
-                }
+                AuthRepository.getInstance(applicationContext).login(email, password)
+
+                startActivity(Intent(this@LoginActivity, MainActivity::class.java))
+                finish()
+            } catch (error: AuthApiException) {
+                showLoginError(
+                    error.message ?: getString(R.string.msg_auth_request_failed)
+                )
             } catch (error: Exception) {
-                showLoginError(getString(R.string.msg_session_verification_failed))
+                Log.e(TAG, "Login request failed", error)
+                showLoginError(getString(R.string.msg_auth_network_error))
             } finally {
                 setLoadingState(false)
             }
         }
-    }
-
-    private fun openDashboard() {
-        startActivity(Intent(this, MainActivity::class.java))
-        finish()
     }
 
     private fun showLoginError(message: String) {
@@ -153,4 +136,7 @@ class LoginActivity : AppCompatActivity() {
         tvRegisterLink.isEnabled = !isLoading
     }
 
+    private companion object {
+        const val TAG = "CyberSOS-Login"
+    }
 }

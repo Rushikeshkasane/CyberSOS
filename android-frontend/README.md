@@ -23,16 +23,16 @@ responses contain `status`, `risk_level`, `message`, `reasons`,
 `recommended_action`, and `received_text`. Empty or malformed requests receive
 HTTP 400.
 
-The app's default API URL is `http://10.153.253.105:5000/`. Override it with
-`CYBERSOS_API_BASE_URL` when building. For the Android emulator or a different
-physical device, for example:
+The default Android emulator URL is `http://10.0.2.2:5000`. For a physical
+device, set `CYBERSOS_API_BASE_URL` to the development computer's LAN address
+when building, for example:
 
 ```powershell
-.\gradlew.bat assembleDebug -PCYBERSOS_API_BASE_URL=http://10.0.2.2:5000/
+.\gradlew.bat assembleDebug -PCYBERSOS_API_BASE_URL=http://192.168.1.10:5000
 ```
 
 The development computer's firewall must allow inbound port 5000. The Flask
-server must listen on `0.0.0.0` for LAN access.
+server must listen on `0.0.0.0` for LAN access; the command above does so.
 Cleartext HTTP is enabled only in debug builds. Configure an HTTPS URL for
 release builds.
 

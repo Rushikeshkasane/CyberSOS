@@ -195,32 +195,55 @@ class URLHistoryActivity : QrThemeActivity() {
         val icon = item.findViewById<ImageView>(R.id.ivRecentStatusIcon)
         val badge = item.findViewById<TextView>(R.id.tvRecentBadge)
 
-        when (risk.level) {
-            UrlRiskLevel.HIGH -> {
+        when (analysis.backendPrediction) {
+            "phishing" -> {
                 icon.setImageResource(R.drawable.ic_shield_warning)
                 icon.imageTintList = ColorStateList.valueOf(getColor(R.color.url_danger))
-                badge.text = getString(R.string.url_result_high_risk_label)
+                badge.text = getString(R.string.url_result_phishing_label)
                 badge.setTextColor(getColor(R.color.url_danger))
                 badge.backgroundTintList = ColorStateList.valueOf(getColor(R.color.url_danger_bg))
             }
-            UrlRiskLevel.LOW -> {
+            "legitimate" -> {
                 icon.setImageResource(R.drawable.ic_shield_check)
                 icon.imageTintList = ColorStateList.valueOf(getColor(R.color.url_safe))
-                badge.text = getString(R.string.url_result_low_risk_label)
+                badge.text = getString(R.string.url_result_legitimate_label)
                 badge.setTextColor(getColor(R.color.url_safe))
                 badge.backgroundTintList = ColorStateList.valueOf(getColor(R.color.url_safe_bg))
             }
-            UrlRiskLevel.MEDIUM -> {
-                icon.setImageResource(R.drawable.ic_shield_warning)
-                icon.imageTintList = ColorStateList.valueOf(getColor(R.color.url_warning))
-                badge.text = getString(R.string.url_result_medium_risk_label)
-                badge.setTextColor(getColor(R.color.url_warning))
-                badge.backgroundTintList = ColorStateList.valueOf(getColor(R.color.url_warning_bg))
+            null -> when (risk.level) {
+                UrlRiskLevel.HIGH -> {
+                    icon.setImageResource(R.drawable.ic_shield_warning)
+                    icon.imageTintList = ColorStateList.valueOf(getColor(R.color.url_danger))
+                    badge.text = getString(R.string.url_result_high_risk_label)
+                    badge.setTextColor(getColor(R.color.url_danger))
+                    badge.backgroundTintList = ColorStateList.valueOf(getColor(R.color.url_danger_bg))
+                }
+                UrlRiskLevel.LOW -> {
+                    icon.setImageResource(R.drawable.ic_shield_check)
+                    icon.imageTintList = ColorStateList.valueOf(getColor(R.color.url_safe))
+                    badge.text = getString(R.string.url_result_low_risk_label)
+                    badge.setTextColor(getColor(R.color.url_safe))
+                    badge.backgroundTintList = ColorStateList.valueOf(getColor(R.color.url_safe_bg))
+                }
+                UrlRiskLevel.MEDIUM -> {
+                    icon.setImageResource(R.drawable.ic_shield_warning)
+                    icon.imageTintList = ColorStateList.valueOf(getColor(R.color.url_warning))
+                    badge.text = getString(R.string.url_result_medium_risk_label)
+                    badge.setTextColor(getColor(R.color.url_warning))
+                    badge.backgroundTintList = ColorStateList.valueOf(getColor(R.color.url_warning_bg))
+                }
+                else -> {
+                    icon.setImageResource(R.drawable.ic_shield_unknown)
+                    icon.imageTintList = ColorStateList.valueOf(getColor(R.color.url_warning))
+                    badge.text = getString(R.string.url_result_unknown_label)
+                    badge.setTextColor(getColor(R.color.url_warning))
+                    badge.backgroundTintList = ColorStateList.valueOf(getColor(R.color.url_warning_bg))
+                }
             }
             else -> {
                 icon.setImageResource(R.drawable.ic_shield_unknown)
                 icon.imageTintList = ColorStateList.valueOf(getColor(R.color.url_warning))
-                badge.text = getString(R.string.url_result_unknown_label)
+                badge.text = analysis.backendPrediction.uppercase(Locale.ROOT)
                 badge.setTextColor(getColor(R.color.url_warning))
                 badge.backgroundTintList = ColorStateList.valueOf(getColor(R.color.url_warning_bg))
             }
