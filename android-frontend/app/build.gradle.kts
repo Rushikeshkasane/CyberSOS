@@ -3,11 +3,12 @@
     alias(libs.plugins.ksp)
 }
 
-val apiBaseUrl = providers.gradleProperty("http://10.124.114.183:5000/")
-    .orElse("http://10.0.2.2:5000/")
-    .get()
-    .replace("\\", "\\\\")
-    .replace("\"", "\\\"")
+fun buildConfigString(value: String): String =
+    "\"${value.replace("\\", "\\\\").replace("\"", "\\\"")}\""
+
+val debugApiBaseUrl = providers.gradleProperty("CYBERSOS_API_BASE_URL").get()
+val productionApiBaseUrl =
+    providers.gradleProperty("CYBERSOS_PRODUCTION_API_BASE_URL").orNull.orEmpty()
 
 android {
     namespace = "com.example.cybersos"
@@ -26,13 +27,23 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
+        debug {
+            buildConfigField(
+                "String",
+                "API_BASE_URL",
+                buildConfigString(debugApiBaseUrl)
+            )
+        }
         release {
+            buildConfigField(
+                "String",
+                "API_BASE_URL",
+                buildConfigString(productionApiBaseUrl)
+            )
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
@@ -42,6 +53,18 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+tasks.configureEach {
+    if (name == "assembleRelease" || name == "bundleRelease") {
+        doFirst {
+            if (productionApiBaseUrl.isBlank()) {
+                throw GradleException(
+                    "Set CYBERSOS_PRODUCTION_API_BASE_URL before building a release variant."
+                )
+            }
+        }
     }
 }
 
