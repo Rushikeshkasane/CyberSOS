@@ -10,8 +10,31 @@ __pycache__/
 *.py[cod]
 venv/
 .venv/
+<<<<<<< HEAD
 .env
 .env.*
+=======
+.venv-ml/
+venv312/
+ml/models/url_detection/*.joblib
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Private keys and keystores
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+>>>>>>> 41e081489f9316eaa045ba44d10b224b507a29d7
 
 # IDE
 .vscode/

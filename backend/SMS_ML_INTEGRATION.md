@@ -64,10 +64,10 @@ Run backend tests with:
 
 An Android client can POST the JSON body to the backend host and parse the
 returned fields. Keep the model artifact on the server; do not package or serve
-the joblib file to clients. This repository's existing API has no authentication
-or CORS layer, and the development server binds to loopback. Do not expose it
-publicly as-is: deployment for a remote Android client needs HTTPS, an
-appropriate authentication/rate-limiting policy, and a production WSGI server.
+the joblib file to clients. Authentication is available under `/api/auth`; protected requests use
+`Authorization: Bearer <access_token>`. The development server still binds to
+loopback. Do not expose it publicly as-is: deployment for a remote Android
+client needs HTTPS, appropriate rate limiting, and a production WSGI server.
 Native Android requests do not use browser CORS enforcement. No CSRF protection
 was disabled or changed.
 
