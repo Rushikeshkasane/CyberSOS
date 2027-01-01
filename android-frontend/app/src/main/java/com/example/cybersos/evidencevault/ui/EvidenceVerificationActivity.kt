@@ -28,7 +28,9 @@ import kotlinx.coroutines.withContext
 
 class EvidenceVerificationActivity : AppCompatActivity() {
 
-    private lateinit var repository: EvidenceVaultRepository
+    private val repository: EvidenceVaultRepository by lazy(LazyThreadSafetyMode.NONE) {
+        LocalEvidenceVaultRepository(this)
+    }
     private var allEvidence: List<EvidenceRecord> = emptyList()
     private var selectedRecord: EvidenceRecord? = null
     private var preselectedId: String = ""
@@ -60,7 +62,6 @@ class EvidenceVerificationActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ev_verification)
 
-        repository = LocalEvidenceVaultRepository(this)
         preselectedId = intent.getStringExtra(EvidenceVaultExtras.EXTRA_EVIDENCE_ID).orEmpty()
 
         bindViews()

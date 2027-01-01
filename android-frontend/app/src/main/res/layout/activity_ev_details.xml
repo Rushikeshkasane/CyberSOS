@@ -7,7 +7,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -26,453 +25,384 @@
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/ev_text_primary" />
 
-        <LinearLayout
+        <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/ev_details_title"
-                android:textColor="@color/ev_text_primary"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/ev_details_subtitle"
-                android:textColor="@color/ev_text_secondary"
-                android:textSize="12sp" />
-        </LinearLayout>
+            android:text="@string/ev_details_title"
+            android:textColor="@color/ev_text_primary"
+            android:textSize="21sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:clipToPadding="false"
-        android:paddingBottom="24dp">
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="16dp">
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="24dp">
 
-            <!-- 1. Evidence Overview -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="@drawable/ev_card_bg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <FrameLayout
+                    android:id="@+id/evDetailsIconBox"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/ev_icon_box_bg">
+
+                    <ImageView
+                        android:id="@+id/ivEvDetailsTypeIcon"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_ev_file_other" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvEvDetailsTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/ev_text_primary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvEvDetailsFileName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:ellipsize="middle"
+                        android:maxLines="2"
+                        android:textColor="@color/ev_text_secondary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/btnEvDetailsEdit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="2dp"
+                        android:background="?attr/selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:text="@string/ev_action_edit_details"
+                        android:textColor="@color/ev_primary_blue"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
                 android:background="@drawable/ev_card_bg"
                 android:orientation="vertical"
                 android:padding="16dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ev_details_section_overview"
-                    android:textColor="@color/ev_text_secondary"
-                    android:textSize="11.5sp"
-                    android:textStyle="bold" />
-
-                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:baselineAligned="false"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:text="@string/ev_details_section_file"
+                    android:textColor="@color/ev_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
-                    <FrameLayout
-                        android:id="@+id/evDetailsIconBox"
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
-                        android:background="@drawable/ev_icon_box_bg">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/ev_details_file_type"
+                    android:textColor="@color/ev_text_secondary"
+                    android:textSize="12sp" />
 
-                        <ImageView
-                            android:id="@+id/ivEvDetailsTypeIcon"
-                            android:layout_width="26dp"
-                            android:layout_height="26dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:src="@drawable/ic_ev_file_other" />
-                    </FrameLayout>
+                <TextView
+                    android:id="@+id/tvEvDetailsFileType"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:textColor="@color/ev_text_primary"
+                    android:textSize="14sp" />
 
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/ev_details_file_size"
+                    android:textColor="@color/ev_text_secondary"
+                    android:textSize="12sp" />
 
-                        <TextView
-                            android:id="@+id/tvEvDetailsTitle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/ev_text_primary"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tvEvDetailsFileSize"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:textColor="@color/ev_text_primary"
+                    android:textSize="14sp" />
 
-                        <TextView
-                            android:id="@+id/tvEvDetailsFileName"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:ellipsize="middle"
-                            android:maxLines="1"
-                            android:textColor="@color/ev_text_secondary"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-                </LinearLayout>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/ev_details_source"
+                    android:textColor="@color/ev_text_secondary"
+                    android:textSize="12sp" />
+                <TextView
+                    android:id="@+id/tvEvDetailsSource"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:textColor="@color/ev_text_primary"
+                    android:textSize="14sp" />
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/ev_add_desc_label"
+                    android:textColor="@color/ev_text_secondary"
+                    android:textSize="12sp" />
                 <TextView
                     android:id="@+id/tvEvDetailsDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:lineSpacingExtra="3dp"
+                    android:layout_marginTop="3dp"
+                    android:lineSpacingExtra="2dp"
                     android:textColor="@color/ev_text_primary"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <!-- 2. File Information -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/ev_card_bg"
-                android:orientation="vertical"
-                android:padding="14dp">
+                    android:textSize="14sp" />
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ev_details_section_file"
-                    android:textColor="@color/ev_text_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvEvDetailsFileInfo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:lineSpacingExtra="5dp"
-                    android:textColor="@color/ev_text_primary"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <!-- 3. Evidence ID -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/ev_card_bg"
-                android:orientation="vertical"
-                android:padding="14dp">
+                    android:layout_marginTop="12dp"
+                    android:text="@string/ev_details_date_added"
+                    android:textColor="@color/ev_text_secondary"
+                    android:textSize="12sp" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tvEvDetailsDateAdded"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/ev_details_section_id"
+                    android:layout_marginTop="3dp"
                     android:textColor="@color/ev_text_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/ev_details_section_id"
+                    android:textColor="@color/ev_text_secondary"
+                    android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tvEvDetailsEvidenceId"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:background="@drawable/ev_hash_box_bg"
+                    android:layout_marginTop="3dp"
                     android:fontFamily="monospace"
-                    android:padding="10dp"
-                    android:textColor="@color/ev_primary_blue"
-                    android:textIsSelectable="true"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="@string/ev_details_id_help"
-                    android:textColor="@color/ev_text_secondary"
-                    android:textSize="11.5sp" />
-            </LinearLayout>
-
-            <!-- 4. Incident Information -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/ev_card_bg"
-                android:orientation="vertical"
-                android:padding="14dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ev_details_section_incident"
                     android:textColor="@color/ev_text_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvEvDetailsIncidentInfo"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:textColor="@color/ev_text_secondary"
+                    android:textIsSelectable="true"
                     android:textSize="13sp" />
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnEvDetailsIncident"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/ev_secondary_btn_bg"
-                    android:text="@string/ev_action_view_incident"
-                    android:textAllCaps="false"
-                    android:textColor="@color/ev_purple_accent"
-                    android:textSize="13.5sp"
-                    android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- 5. SHA-256 Hash -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/ev_card_bg"
                 android:orientation="vertical"
-                android:padding="14dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/ev_details_section_hash"
-                        android:textColor="@color/ev_text_primary"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <LinearLayout
-                        android:id="@+id/btnEvCopyHash"
-                        android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:background="@drawable/ev_secondary_btn_bg"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="12dp">
-
-                        <ImageView
-                            android:layout_width="16dp"
-                            android:layout_height="16dp"
-                            android:contentDescription="@null"
-                            android:src="@drawable/ic_ev_copy" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
-                            android:text="@string/ev_action_copy"
-                            android:textColor="@color/ev_primary_blue"
-                            android:textSize="12.5sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </LinearLayout>
+                android:padding="16dp">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/ev_details_hash_explain"
-                    android:textColor="@color/ev_text_secondary"
-                    android:textSize="11.5sp" />
+                    android:text="@string/ev_details_sha256_label"
+                    android:textColor="@color/ev_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvEvDetailsSha256"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
                     android:background="@drawable/ev_hash_box_bg"
                     android:fontFamily="monospace"
                     android:lineSpacingExtra="3dp"
-                    android:padding="12dp"
+                    android:padding="10dp"
                     android:textColor="@color/ev_text_primary"
                     android:textIsSelectable="true"
                     android:textSize="12sp" />
 
-                <TextView
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnEvCopyHash"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:lineSpacingExtra="2dp"
-                    android:text="@string/ev_details_hash_disclaimer"
-                    android:textColor="@color/ev_text_secondary"
-                    android:textSize="11.5sp" />
+                    android:layout_height="46dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/ev_secondary_btn_bg"
+                    android:text="@string/ev_copy_hash"
+                    android:textAllCaps="false"
+                    android:textColor="@color/ev_primary_blue"
+                    android:textSize="14sp" />
             </LinearLayout>
 
-            <!-- 6. Collection Information -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/ev_card_bg"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="16dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/ev_details_section_collection"
+                    android:text="@string/ev_verification_title"
                     android:textColor="@color/ev_text_primary"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/tvEvDetailsCollectionInfo"
+                    android:id="@+id/tvEvDetailsStatus"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:lineSpacingExtra="5dp"
-                    android:textColor="@color/ev_text_primary"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <!-- 7. Verification Status -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/ev_card_bg"
-                android:orientation="vertical"
-                android:padding="14dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/ev_details_section_verification"
-                        android:textColor="@color/ev_text_primary"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvEvDetailsStatusPill"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/ev_pill_bg"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="4dp"
-                        android:textColor="@color/ev_text_secondary"
-                        android:textSize="11.5sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/tvEvDetailsVerificationNote"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:lineSpacingExtra="2dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/ev_pill_bg"
+                    android:padding="12dp"
+                    android:text="@string/ev_details_status_not_verified"
                     android:textColor="@color/ev_text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnEvDetailsVerify"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="10dp"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="12dp"
                     android:background="@drawable/ev_primary_btn_bg"
-                    android:text="@string/ev_action_verify_integrity"
+                    android:text="@string/ev_verify_file_integrity"
                     android:textAllCaps="false"
                     android:textColor="@color/ev_white"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="@string/ev_verification_explanation"
+                    android:textColor="@color/ev_text_secondary"
+                    android:textSize="12sp" />
             </LinearLayout>
 
-            <!-- 8. Chain of Custody -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/ev_card_bg"
                 android:orientation="vertical"
-                android:padding="14dp">
-
+                android:padding="16dp">
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ev_details_section_incident"
+                    android:textColor="@color/ev_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tvEvDetailsIncident"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/ev_text_secondary"
+                    android:textSize="13sp" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnEvDetailsChangeIncident"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/ev_secondary_btn_bg"
+                    android:text="@string/ev_action_change_incident"
+                    android:textAllCaps="false"
+                    android:textColor="@color/ev_primary_blue"
+                    android:textSize="14sp" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnEvDetailsIncident"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/ev_secondary_btn_bg"
+                    android:text="@string/ev_action_view_incident"
+                    android:textAllCaps="false"
+                    android:textColor="@color/ev_primary_blue"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/ev_card_bg"
+                android:orientation="vertical"
+                android:padding="16dp">
+                <TextView
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/ev_details_section_custody"
                     android:textColor="@color/ev_text_primary"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
-
                 <TextView
-                    android:id="@+id/tvEvDetailsCustodySummary"
+                    android:id="@+id/tvEvDetailsActivitySummary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:textColor="@color/ev_text_secondary"
-                    android:textSize="12.5sp" />
-
+                    android:textSize="13sp" />
                 <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnEvDetailsHistory"
+                    android:id="@+id/btnEvDetailsTimeline"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="8dp"
                     android:background="@drawable/ev_secondary_btn_bg"
                     android:text="@string/ev_action_view_history"
                     android:textAllCaps="false"
                     android:textColor="@color/ev_primary_blue"
-                    android:textSize="13.5sp"
-                    android:textStyle="bold" />
+                    android:textSize="14sp" />
             </LinearLayout>
 
-            <!-- Export & Destructive Remove -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnEvDetailsExport"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="14dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
                 android:background="@drawable/ev_secondary_btn_bg"
                 android:text="@string/ev_action_export_evidence"
                 android:textAllCaps="false"
-                android:textColor="@color/ev_text_primary"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnEvDetailsDelete"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/ev_danger_btn_bg"
-                android:text="@string/ev_action_delete"
-                android:textAllCaps="false"
-                android:textColor="@color/ev_danger_red"
-                android:textSize="13.5sp"
-                android:textStyle="bold" />
+                android:textColor="@color/ev_primary_blue"
+                android:textSize="14sp" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

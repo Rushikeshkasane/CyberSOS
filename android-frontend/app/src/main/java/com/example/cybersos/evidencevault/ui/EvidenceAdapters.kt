@@ -13,9 +13,11 @@ import com.example.cybersos.evidencevault.model.EvidenceRecord
 import com.example.cybersos.evidencevault.model.ExportPackageItem
 import com.example.cybersos.evidencevault.model.IncidentWithCount
 import com.example.cybersos.evidencevault.utils.EvidenceHashUtils
+import java.io.File
 
 internal class EvidenceListAdapter(
-    private val onClick: (EvidenceRecord) -> Unit
+    private val onClick: (EvidenceRecord) -> Unit,
+    private val onExport: ((EvidenceRecord) -> Unit)? = null
 ) : RecyclerView.Adapter<EvidenceListAdapter.EvidenceViewHolder>() {
 
     private var items: List<EvidenceRecord> = emptyList()
@@ -32,7 +34,7 @@ internal class EvidenceListAdapter(
     }
 
     override fun onBindViewHolder(holder: EvidenceViewHolder, position: Int) {
-        holder.bind(items[position], onClick)
+        holder.bind(items[position], onClick, onExport)
     }
 
     override fun getItemCount(): Int = items.size
@@ -44,19 +46,38 @@ internal class EvidenceListAdapter(
         private val tvId: TextView = itemView.findViewById(R.id.tvEvItemId)
         private val tvStatus: TextView = itemView.findViewById(R.id.tvEvItemStatus)
         private val tvMeta: TextView = itemView.findViewById(R.id.tvEvItemMeta)
+        private val tvPreservation: TextView = itemView.findViewById(R.id.tvEvItemPreservation)
+        private val exportAction: TextView = itemView.findViewById(R.id.btnEvItemExport)
 
-        fun bind(record: EvidenceRecord, onClick: (EvidenceRecord) -> Unit) {
+        fun bind(
+            record: EvidenceRecord,
+            onClick: (EvidenceRecord) -> Unit,
+            onExport: ((EvidenceRecord) -> Unit)?
+        ) {
             val ctx = itemView.context
             EvidenceUiHelpers.bindFileTypeIcon(ctx, iconContainer, iconView, record.fileType)
             EvidenceUiHelpers.bindVerificationBadge(ctx, tvStatus, record.verificationStatus)
 
             tvFileName.text = record.displayTitle
             tvId.text = record.evidenceId
-            val typeLabel = EvidenceUiHelpers.fileTypeLabel(ctx, record.fileType)
-            val sizeLabel = EvidenceHashUtils.formatFileSize(record.fileSizeBytes)
             val dateLabel = EvidenceHashUtils.formatDateOnly(record.collectedAtMillis)
-            tvMeta.text = "$typeLabel • $sizeLabel • $dateLabel"
+            tvMeta.text = ctx.getString(
+                R.string.ev_library_card_meta,
+                dateLabel,
+                EvidenceUiHelpers.fileTypeLabel(ctx, record.fileType),
+                EvidenceHashUtils.formatFileSize(record.fileSizeBytes)
+            )
+            val preserved = File(record.storedFilePath).let { it.isFile && it.canRead() }
+            tvPreservation.setText(
+                if (preserved) R.string.ev_library_preserved_status
+                else R.string.ev_library_missing_status
+            )
+            tvPreservation.setTextColor(
+                ctx.getColor(if (preserved) R.color.ev_success_green else R.color.ev_danger_red)
+            )
 
+            exportAction.visibility = if (onExport == null) View.GONE else View.VISIBLE
+            exportAction.setOnClickListener { onExport?.invoke(record) }
             itemView.setOnClickListener { onClick(record) }
         }
     }
@@ -132,12 +153,9 @@ internal class CustodyTimelineAdapter : RecyclerView.Adapter<CustodyTimelineAdap
         private val icon: ImageView = itemView.findViewById(R.id.ivEvTimelineIcon)
         private val line: View = itemView.findViewById(R.id.viewEvTimelineLine)
         private val tvAction: TextView = itemView.findViewById(R.id.tvEvCustodyAction)
-        private val tvBadge: TextView = itemView.findViewById(R.id.tvEvCustodySourceBadge)
         private val tvEvidenceId: TextView = itemView.findViewById(R.id.tvEvCustodyEvidenceId)
         private val tvDetails: TextView = itemView.findViewById(R.id.tvEvCustodyDetails)
-        private val tvActor: TextView = itemView.findViewById(R.id.tvEvCustodyActor)
         private val tvTimestamp: TextView = itemView.findViewById(R.id.tvEvCustodyTimestamp)
-        private val tvPrevHash: TextView = itemView.findViewById(R.id.tvEvCustodyPrevHash)
 
         fun bind(event: CustodyEvent, isLast: Boolean) {
             val ctx = itemView.context
@@ -147,27 +165,9 @@ internal class CustodyTimelineAdapter : RecyclerView.Adapter<CustodyTimelineAdap
             line.visibility = if (isLast) View.INVISIBLE else View.VISIBLE
 
             tvAction.text = EvidenceUiHelpers.custodyActionLabel(ctx, event.action)
-            if (event.isSampleData) {
-                tvBadge.setText(R.string.ev_custody_badge_sample)
-                tvBadge.setTextColor(ctx.getColor(R.color.ev_warning_orange))
-                tvBadge.backgroundTintList = ColorStateList.valueOf(ctx.getColor(R.color.ev_warning_soft))
-            } else {
-                tvBadge.setText(R.string.ev_custody_badge_recorded)
-                tvBadge.setTextColor(ctx.getColor(R.color.ev_success_green))
-                tvBadge.backgroundTintList = ColorStateList.valueOf(ctx.getColor(R.color.ev_success_soft))
-            }
-
             tvEvidenceId.text = event.evidenceId
             tvDetails.text = event.details
-            tvActor.text = event.actor
             tvTimestamp.text = EvidenceHashUtils.formatTimestamp(event.timestampMillis)
-
-            val prevHash = event.previousRecordHash
-            tvPrevHash.text = if (prevHash.isNullOrBlank()) {
-                ctx.getString(R.string.ev_custody_prev_hash_genesis)
-            } else {
-                ctx.getString(R.string.ev_custody_prev_hash_format, prevHash)
-            }
         }
     }
 }

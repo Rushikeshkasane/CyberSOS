@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="ev_library_type_filter_labels">
+        <item>All file types</item>
+        <item>Images</item>
+        <item>PDF</item>
+        <item>DOC / DOCX</item>
+        <item>TXT</item>
+        <item>Other</item>
+    </string-array>
+    <string-array name="ev_library_status_filter_labels">
+        <item>All statuses</item>
+        <item>Not checked</item>
+        <item>Verified</item>
+        <item>Changed</item>
+        <item>Unavailable</item>
+    </string-array>
     <!-- Main Dashboard Card -->
     <string name="ev_tool_card_title">Digital Evidence Vault</string>
-    <string name="ev_tool_card_description">Securely organize, preserve and verify your digital evidence.</string>
+    <string name="ev_tool_card_description">Save important files and check whether they have changed.</string>
     <string name="ev_tool_card_action">Open Vault</string>
 
     <!-- Bottom Navigation -->
@@ -23,10 +38,10 @@
     <string name="ev_unassigned">No incident linked</string>
     <string name="ev_local_only_badge">On-Device Vault</string>
     <string name="ev_zero">0</string>
-    <string name="ev_status_not_verified">Not Verified</string>
+    <string name="ev_status_not_verified">Not checked</string>
     <string name="ev_status_pending">Pending</string>
-    <string name="ev_status_match">Match</string>
-    <string name="ev_status_mismatch">Mismatch</string>
+    <string name="ev_status_match">Verified</string>
+    <string name="ev_status_mismatch">Changed</string>
     <string name="ev_status_unavailable">Unavailable</string>
     <string name="ev_status_all">All Statuses</string>
 
@@ -41,7 +56,12 @@
 
     <!-- Dashboard -->
     <string name="ev_dashboard_title">Digital Evidence Vault</string>
-    <string name="ev_dashboard_subtitle">Securely organize, preserve and verify your digital evidence.</string>
+    <string name="ev_dashboard_subtitle">Securely preserve, organize and verify your digital evidence.</string>
+    <string name="ev_home_add_title">Add Evidence</string>
+    <string name="ev_home_add_desc">Save a new evidence file.</string>
+    <string name="ev_home_library_title">My Evidence</string>
+    <string name="ev_home_library_desc">Find your saved files.</string>
+    <string name="ev_home_recent_empty">Your recently saved evidence will appear here.</string>
     <string name="ev_hero_title">Your Private Evidence Workspace</string>
     <string name="ev_hero_intro">Save an untouched copy of important files, record a digital fingerprint (SHA-256), link items to incidents, and review your activity log.</string>
     <string name="ev_hero_local_note">Saved privately on this device. Cloud backup, server encryption, and digital signatures are not connected yet.</string>
@@ -63,6 +83,11 @@
     <string name="ev_section_export_title">Export Evidence</string>
     <string name="ev_section_export_desc">Export local JSON, PDF summary, or ZIP packages.</string>
     <string name="ev_section_recent">Recent Evidence</string>
+    <string name="ev_history_title">Activity Timeline &amp; History</string>
+    <string name="ev_history_subtitle">See what happened to your saved evidence.</string>
+    <string name="ev_history_activity_heading">Recorded activity</string>
+    <string name="ev_history_empty">No activity has been recorded yet.</string>
+    <string name="ev_history_filtered">Activity for evidence %1$s</string>
     <string name="ev_empty_dashboard_title">No evidence saved yet</string>
     <string name="ev_empty_dashboard_desc">Tap \"Add Evidence\" to choose a file from your device. CyberSOS will keep an unmodified copy privately and record its SHA-256 fingerprint.</string>
     <string name="ev_see_all">See all</string>
@@ -70,9 +95,11 @@
     <!-- Add Evidence -->
     <string name="ev_add_title">Add Evidence</string>
     <string name="ev_add_subtitle">Save an untouched copy of a file</string>
+    <string name="ev_add_simple_subtitle">Choose a file you want to preserve.</string>
+    <string name="ev_add_source_device">Device file picker</string>
     <string name="ev_add_picker_title">Choose a file to preserve</string>
     <string name="ev_add_picker_subtitle">Supported: PNG, JPG, JPEG, PDF, DOC, DOCX, TXT and other permitted documents.</string>
-    <string name="ev_btn_browse_files">Browse Files</string>
+    <string name="ev_btn_browse_files">Choose File</string>
     <string name="ev_btn_change_file">Choose Another File</string>
     <string name="ev_add_selected_file_title">Selected File</string>
     <string name="ev_add_label_name">File Name</string>
@@ -85,8 +112,13 @@
     <string name="ev_add_title_hint">e.g. Suspicious bank SMS screenshot</string>
     <string name="ev_add_desc_hint">Explain what this file shows or why it matters</string>
     <string name="ev_add_desc_label">Description</string>
-    <string name="ev_add_incident_label">Incident ID (optional)</string>
+    <string name="ev_add_incident_label">Incident (optional)</string>
+    <string name="ev_add_no_incident">No incident</string>
     <string name="ev_add_create_incident_link">+ New Incident</string>
+    <string name="ev_incident_create_title">Create an incident</string>
+    <string name="ev_incident_name_hint">Incident name</string>
+    <string name="ev_incident_description_hint">Description (optional)</string>
+    <string name="ev_incident_create_failed">Could not create incident</string>
     <string name="ev_add_source_label">Where did this file come from?</string>
     <string name="ev_add_source_hint">e.g. Email attachment, Messaging app, Download</string>
     <string name="ev_add_what_happens_title">What happens to your original file?</string>
@@ -103,9 +135,14 @@
     <string name="ev_add_saved_toast">Evidence saved (%1$s)</string>
 
     <!-- Evidence Library -->
-    <string name="ev_library_title">Evidence Library</string>
+    <string name="ev_library_title">My Evidence</string>
+    <string name="ev_library_preserved_status">Saved on this device</string>
+    <string name="ev_library_missing_status">Saved file unavailable</string>
     <string name="ev_library_subtitle">All saved evidence on this device</string>
-    <string name="ev_library_search_hint">Search title, ID, file name or source</string>
+    <string name="ev_library_simple_subtitle">All your saved files in one place.</string>
+    <string name="ev_library_search_hint">Search by title, ID or file name</string>
+    <string name="ev_library_added_date">Added %1$s</string>
+    <string name="ev_library_card_meta">%1$s • %2$s • %3$s</string>
     <string name="ev_library_filter_incident_all">All Incidents</string>
     <string name="ev_library_filter_status">Status: %1$s</string>
     <string name="ev_library_filter_incident">Incident: %1$s</string>
@@ -118,7 +155,7 @@
     <string name="ev_library_empty_title">No evidence saved yet</string>
     <string name="ev_library_empty_desc">Files you preserve will appear here with their title, ID, size, date and verification status.</string>
     <string name="ev_library_no_match_title">No matching results</string>
-    <string name="ev_library_no_match_desc">No evidence matches your current search or filters. Try clearing one or more filters.</string>
+    <string name="ev_library_no_match_desc">No saved file matches that search. Try another title, ID or file name.</string>
     <string name="ev_library_clear_filters">Clear Filters</string>
 
     <!-- Evidence Details -->
@@ -128,22 +165,25 @@
     <string name="ev_details_section_file">File Information</string>
     <string name="ev_details_section_id">Evidence ID</string>
     <string name="ev_details_id_help">A unique identifier assigned to track this preserved file inside your vault.</string>
-    <string name="ev_details_section_incident">Incident Information</string>
+    <string name="ev_details_section_incident">Associated incident</string>
+    <string name="ev_details_incident_value">%1$s (%2$s)</string>
     <string name="ev_details_section_hash">SHA-256 Hash</string>
     <string name="ev_details_hash_explain">A unique digital fingerprint computed from the exact bytes of your file. Even a tiny change produces a completely different hash.</string>
     <string name="ev_details_section_collection">Collection Information</string>
     <string name="ev_details_section_verification">Verification Status</string>
     <string name="ev_details_verification_never">This item has not been re-checked yet. Run verification to compare its current bytes with the saved fingerprint.</string>
     <string name="ev_details_verification_last">Last checked: %1$s</string>
-    <string name="ev_details_section_custody">Chain of Custody</string>
-    <string name="ev_details_custody_summary">%1$d recorded activity event(s) for this item (local log).</string>
+    <string name="ev_details_section_custody">Activity history</string>
+    <string name="ev_details_custody_summary">%1$d activity record(s) for this evidence.</string>
     <string name="ev_details_metadata_title">Record Information</string>
     <string name="ev_details_evidence_id">Evidence ID</string>
     <string name="ev_details_incident_id">Incident ID</string>
     <string name="ev_details_file_name">File Name</string>
     <string name="ev_details_file_type">File Type</string>
+    <string name="ev_details_file_type_and_mime">%1$s (%2$s)</string>
     <string name="ev_details_file_size">File Size</string>
     <string name="ev_details_collected_at">Saved On</string>
+    <string name="ev_details_date_added">Date added</string>
     <string name="ev_details_source">Source</string>
     <string name="ev_details_status">Status</string>
     <string name="ev_details_storage">Storage</string>
@@ -151,11 +191,29 @@
     <string name="ev_details_no_description">No description added.</string>
     <string name="ev_details_hash_disclaimer">A matching hash confirms the file bytes have not changed compared with the saved snapshot. It does not prove who created the file or whether its contents are truthful.</string>
     <string name="ev_action_verify_integrity">Verify Evidence</string>
-    <string name="ev_action_view_history">View Activity Timeline</string>
+    <string name="ev_action_view_history">View activity history</string>
     <string name="ev_action_view_incident">View Incident</string>
     <string name="ev_action_export_evidence">Export Evidence</string>
+    <string name="ev_action_export_short">Export</string>
+    <string name="ev_action_edit_details">Edit details</string>
+    <string name="ev_action_change_incident">Change incident</string>
+    <string name="ev_export_saved_location">Saved to:\n%1$s</string>
+    <string name="ev_export_activity_record_failed">The file was saved, but this export could not be added to activity history.</string>
+    <string name="ev_export_unexpected_failure">The export could not be completed.</string>
     <string name="ev_details_no_incident_toast">No incident is linked to this item yet.</string>
     <string name="ev_details_missing">Evidence record could not be found.</string>
+    <string name="ev_details_load_error">Could not load this evidence. Please try again.</string>
+    <string name="ev_copy_unavailable">Could not copy the hash on this device.</string>
+    <string name="ev_details_sha256_label">SHA-256 digital fingerprint</string>
+    <string name="ev_copy_hash">Copy Hash</string>
+    <string name="ev_verification_title">File integrity</string>
+    <string name="ev_verify_file_integrity">Verify File Integrity</string>
+    <string name="ev_verify_error">Could not complete verification. The file may be unavailable.</string>
+    <string name="ev_details_status_not_verified">Not checked yet</string>
+    <string name="ev_details_status_match">File integrity verified.</string>
+    <string name="ev_details_status_mismatch">File content does not match the recorded hash.</string>
+    <string name="ev_details_status_unavailable">Verification unavailable or not completed.</string>
+    <string name="ev_verification_explanation">Verification checks whether your saved file still matches its original recorded digital fingerprint. It does not prove that the evidence is authentic or truthful.</string>
     <string name="ev_delete_confirm_title">Remove Evidence?</string>
     <string name="ev_delete_confirm_message">This will permanently delete the local copy and record for \"%1$s\" from this device. Your original source file elsewhere on your phone will not be touched.</string>
     <string name="ev_delete_confirm_btn">Remove</string>
@@ -227,10 +285,12 @@
     <string name="ev_custody_prev_hash_format">Previous entry hash: %1$s</string>
     <string name="ev_custody_prev_hash_genesis">First recorded entry in local log</string>
     <string name="ev_custody_action_added">Evidence Added</string>
+    <string name="ev_custody_action_updated">Evidence Details Updated</string>
     <string name="ev_custody_action_viewed">Evidence Viewed</string>
     <string name="ev_custody_action_verified">Verification Performed</string>
     <string name="ev_custody_action_exported">Evidence Exported</string>
     <string name="ev_custody_action_deleted">Evidence Removed</string>
+    <string name="ev_custody_action_incident_changed">Incident Association Changed</string>
 
     <!-- Export -->
     <string name="ev_export_title">Export Evidence</string>

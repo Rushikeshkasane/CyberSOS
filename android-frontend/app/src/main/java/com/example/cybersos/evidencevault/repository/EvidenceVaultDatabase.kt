@@ -179,6 +179,9 @@ interface EvidenceDao {
     @Query("UPDATE ev_evidence SET incidentId = :incidentId WHERE evidenceId = :evidenceId")
     fun updateIncidentAssociation(evidenceId: String, incidentId: String?)
 
+    @Query("UPDATE ev_evidence SET title = :title, description = :description WHERE evidenceId = :evidenceId")
+    fun updateDetails(evidenceId: String, title: String, description: String)
+
     @Query("DELETE FROM ev_evidence WHERE evidenceId = :evidenceId")
     fun deleteById(evidenceId: String): Int
 }

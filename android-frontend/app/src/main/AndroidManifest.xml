@@ -169,6 +169,12 @@
             android:theme="@style/Theme.CyberSOS.EvidenceVault"
             android:windowSoftInputMode="adjustResize" />
 
+        <activity
+            android:name=".evidencevault.ui.EvidenceHistoryActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.EvidenceVault"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>

@@ -33,6 +33,7 @@ interface EvidenceVaultRepository {
         incidentId: String?,
         source: String
     ): EvidenceRecord?
+    fun updateEvidenceDetails(evidenceId: String, title: String, description: String)
 
     fun verifyStoredEvidenceLocally(evidenceId: String): VerificationResult
     fun verifyExternalUriAgainstEvidence(evidenceId: String, uri: Uri): VerificationResult
@@ -151,7 +152,29 @@ class LocalEvidenceVaultRepository(
             actor = LOCAL_ACTOR,
             details = "Original bytes preserved locally from ${record.source}. SHA-256 recorded."
         )
+        record.incidentId?.let { incidentId ->
+            appendCustodyEvent(
+                evidenceId = record.evidenceId,
+                action = CustodyActionType.INCIDENT_ASSOCIATION_CHANGED,
+                actor = LOCAL_ACTOR,
+                details = "Evidence associated with incident $incidentId when added."
+            )
+        }
         return record
+    }
+
+    override fun updateEvidenceDetails(evidenceId: String, title: String, description: String) {
+        val existing = evidenceDao.getById(evidenceId)?.toModel() ?: return
+        val normalizedTitle = title.trim()
+        val normalizedDescription = description.trim()
+        if (existing.title == normalizedTitle && existing.description == normalizedDescription) return
+        evidenceDao.updateDetails(evidenceId, normalizedTitle, normalizedDescription)
+        appendCustodyEvent(
+            evidenceId = evidenceId,
+            action = CustodyActionType.EVIDENCE_UPDATED,
+            actor = LOCAL_ACTOR,
+            details = "Evidence name or description updated."
+        )
     }
 
     override fun verifyStoredEvidenceLocally(evidenceId: String): VerificationResult {
@@ -172,7 +195,7 @@ class LocalEvidenceVaultRepository(
 
         val status = when {
             calculatedHash == null -> VerificationStatus.UNAVAILABLE
-            calculatedHash.equals(record.sha256Hash, ignoreCase = true) -> VerificationStatus.MATCH
+            EvidenceHashUtils.hashesMatch(record.sha256Hash, calculatedHash) -> VerificationStatus.MATCH
             else -> VerificationStatus.MISMATCH
         }
 
@@ -228,7 +251,7 @@ class LocalEvidenceVaultRepository(
         val calculatedHash = EvidenceHashUtils.computeSha256(appContext, uri)
         val status = when {
             calculatedHash == null -> VerificationStatus.UNAVAILABLE
-            calculatedHash.equals(record.sha256Hash, ignoreCase = true) -> VerificationStatus.MATCH
+            EvidenceHashUtils.hashesMatch(record.sha256Hash, calculatedHash) -> VerificationStatus.MATCH
             else -> VerificationStatus.MISMATCH
         }
 
@@ -294,9 +317,24 @@ class LocalEvidenceVaultRepository(
     }
 
     override fun setEvidenceIncident(evidenceId: String, incidentId: String?) {
+        val existing = evidenceDao.getById(evidenceId)?.toModel() ?: return
+        val normalizedIncidentId = incidentId?.takeIf { it.isNotBlank() }
+        if (existing.incidentId == normalizedIncidentId) return
+        if (normalizedIncidentId != null && incidentDao.getById(normalizedIncidentId) == null) return
         evidenceDao.updateIncidentAssociation(
             evidenceId = evidenceId,
-            incidentId = incidentId?.takeIf { it.isNotBlank() }
+            incidentId = normalizedIncidentId
+        )
+        val detail = if (normalizedIncidentId == null) {
+            "Evidence removed from incident ${existing.incidentId}."
+        } else {
+            "Evidence associated with incident $normalizedIncidentId."
+        }
+        appendCustodyEvent(
+            evidenceId = evidenceId,
+            action = CustodyActionType.INCIDENT_ASSOCIATION_CHANGED,
+            actor = LOCAL_ACTOR,
+            details = detail
         )
     }
 

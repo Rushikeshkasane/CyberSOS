@@ -1,15 +1,14 @@
 package com.example.cybersos.evidencevault.ui
 
-import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.view.LayoutInflater
+import android.util.Log
 import android.view.View
-import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.ImageView
+import android.widget.ArrayAdapter
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
@@ -18,10 +17,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
 import androidx.lifecycle.lifecycleScope
 import com.example.cybersos.R
-import com.example.cybersos.evidencevault.model.EvidenceFileType
-import com.example.cybersos.evidencevault.model.IncidentRecord
 import com.example.cybersos.evidencevault.model.SelectedFileInfo
-import com.example.cybersos.evidencevault.repository.EvidenceVaultRepository
+import com.example.cybersos.evidencevault.model.IncidentRecord
 import com.example.cybersos.evidencevault.repository.LocalEvidenceVaultRepository
 import com.example.cybersos.evidencevault.utils.EvidenceHashUtils
 import kotlinx.coroutines.Dispatchers
@@ -30,102 +27,66 @@ import kotlinx.coroutines.withContext
 
 class AddEvidenceActivity : AppCompatActivity() {
 
-    private lateinit var repository: EvidenceVaultRepository
-
     private var selectedFile: SelectedFileInfo? = null
-    private var incidents: List<IncidentRecord> = emptyList()
     private var isBusy = false
 
-    private lateinit var btnBrowseFiles: AppCompatButton
-    private lateinit var cardSelectedFile: View
+    private lateinit var selectedFileCard: View
     private lateinit var iconBox: View
-    private lateinit var ivFileIcon: ImageView
-    private lateinit var tvFileName: TextView
-    private lateinit var tvFileMeta: TextView
-    private lateinit var layoutPreview: View
-    private lateinit var ivPreview: ImageView
-    private lateinit var etTitle: EditText
-    private lateinit var spinnerIncident: Spinner
-    private lateinit var etSource: EditText
-    private lateinit var etDescription: EditText
-    private lateinit var layoutProgress: View
-    private lateinit var tvError: TextView
-    private lateinit var btnCancel: AppCompatButton
-    private lateinit var btnSaveEvidence: AppCompatButton
+    private lateinit var fileIcon: ImageView
+    private lateinit var fileName: TextView
+    private lateinit var fileMeta: TextView
+    private lateinit var errorMessage: TextView
+    private lateinit var progress: View
+    private lateinit var chooseFile: AppCompatButton
+    private lateinit var saveEvidence: AppCompatButton
+    private lateinit var titleInput: EditText
+    private lateinit var descriptionInput: EditText
+    private lateinit var sourceInput: EditText
+    private lateinit var incidentSpinner: Spinner
+    private var incidents: List<IncidentRecord> = emptyList()
 
     private val openDocumentLauncher = registerForActivityResult(
         ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
-        if (uri != null) {
-            handleSelectedUri(uri)
-        }
+        if (uri != null) handleSelectedUri(uri)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ev_add)
-
-        repository = LocalEvidenceVaultRepository(this)
-        bindViews()
-        setupListeners()
-        loadIncidents()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        loadIncidents()
-    }
-
-    private fun bindViews() {
-        btnBrowseFiles = findViewById(R.id.btnEvBrowseFiles)
-        cardSelectedFile = findViewById(R.id.cardEvSelectedFile)
+        selectedFileCard = findViewById(R.id.cardEvSelectedFile)
         iconBox = findViewById(R.id.evSelectedFileIconBox)
-        ivFileIcon = findViewById(R.id.ivEvSelectedFileIcon)
-        tvFileName = findViewById(R.id.tvEvSelectedFileName)
-        tvFileMeta = findViewById(R.id.tvEvSelectedFileMeta)
-        layoutPreview = findViewById(R.id.layoutEvPreviewContainer)
-        ivPreview = findViewById(R.id.ivEvFilePreview)
-        etTitle = findViewById(R.id.etEvTitle)
-        spinnerIncident = findViewById(R.id.spinnerEvIncident)
-        etSource = findViewById(R.id.etEvSource)
-        etDescription = findViewById(R.id.etEvDescription)
-        layoutProgress = findViewById(R.id.layoutEvAddProgress)
-        tvError = findViewById(R.id.tvEvAddError)
-        btnCancel = findViewById(R.id.btnEvCancelAdd)
-        btnSaveEvidence = findViewById(R.id.btnEvSaveEvidence)
-    }
+        fileIcon = findViewById(R.id.ivEvSelectedFileIcon)
+        fileName = findViewById(R.id.tvEvSelectedFileName)
+        fileMeta = findViewById(R.id.tvEvSelectedFileMeta)
+        errorMessage = findViewById(R.id.tvEvAddError)
+        progress = findViewById(R.id.layoutEvAddProgress)
+        chooseFile = findViewById(R.id.btnEvBrowseFiles)
+        saveEvidence = findViewById(R.id.btnEvSaveEvidence)
+        titleInput = findViewById(R.id.etEvTitle)
+        descriptionInput = findViewById(R.id.etEvDescription)
+        sourceInput = findViewById(R.id.etEvSource)
+        incidentSpinner = findViewById(R.id.spinnerEvAddIncident)
+        loadIncidents()
 
-    private fun setupListeners() {
         findViewById<ImageButton>(R.id.btnEvAddBack).setOnClickListener {
             onBackPressedDispatcher.onBackPressed()
         }
-        btnCancel.setOnClickListener {
-            onBackPressedDispatcher.onBackPressed()
+        findViewById<AppCompatButton>(R.id.btnEvCancelAdd).setOnClickListener {
+            finish()
         }
-        btnBrowseFiles.setOnClickListener {
-            launchFilePicker()
+        findViewById<TextView>(R.id.btnEvAddCreateIncident).setOnClickListener {
+            EvidenceIncidentDialogs.createIncident(this) { incident ->
+                loadIncidents(selectIncidentId = incident.incidentId)
+            }
         }
-        findViewById<TextView>(R.id.btnEvAddQuickIncident).setOnClickListener {
-            startActivity(Intent(this, IncidentManagementActivity::class.java))
-        }
-        btnSaveEvidence.setOnClickListener {
-            prepareConfirmation()
-        }
+        chooseFile.setOnClickListener { launchFilePicker() }
+        saveEvidence.setOnClickListener { saveSelectedEvidence() }
     }
 
     private fun launchFilePicker() {
-        tvError.visibility = View.GONE
-        openDocumentLauncher.launch(
-            arrayOf(
-                "image/png",
-                "image/jpeg",
-                "application/pdf",
-                "application/msword",
-                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                "text/plain",
-                "*/*"
-            )
-        )
+        errorMessage.visibility = View.GONE
+        openDocumentLauncher.launch(arrayOf("*/*"))
     }
 
     private fun handleSelectedUri(uri: Uri) {
@@ -135,205 +96,115 @@ class AddEvidenceActivity : AppCompatActivity() {
                 Intent.FLAG_GRANT_READ_URI_PERMISSION
             )
         } catch (_: SecurityException) {
-            // Some providers do not support persistable grants; bytes are copied on save
+            // The chosen file is copied into app storage before this screen closes.
         }
 
         lifecycleScope.launch {
-            val info = withContext(Dispatchers.IO) {
-                EvidenceHashUtils.inspectSelectedUri(this@AddEvidenceActivity, uri)
+            try {
+                val info = withContext(Dispatchers.IO) {
+                    EvidenceHashUtils.inspectSelectedUri(this@AddEvidenceActivity, uri)
+                }
+                selectedFile = info
+                selectedFileCard.visibility = View.VISIBLE
+                EvidenceUiHelpers.bindFileTypeIcon(this@AddEvidenceActivity, iconBox, fileIcon, info.fileType)
+                fileName.text = info.displayName
+                fileMeta.text = "${EvidenceUiHelpers.fileTypeLabel(this@AddEvidenceActivity, info.fileType)} • " +
+                    EvidenceHashUtils.formatFileSize(info.sizeBytes)
+                chooseFile.setText(R.string.ev_btn_change_file)
+                saveEvidence.isEnabled = true
+                errorMessage.visibility = View.GONE
+            } catch (error: Exception) {
+                Log.e(TAG, "Unable to inspect selected evidence file", error)
+                showError(getString(R.string.ev_add_error_read))
             }
-            selectedFile = info
-            renderSelectedFile(info, uri)
         }
     }
 
-    private fun renderSelectedFile(info: SelectedFileInfo, uri: Uri) {
-        tvError.visibility = View.GONE
-        cardSelectedFile.visibility = View.VISIBLE
-        btnBrowseFiles.setText(R.string.ev_btn_change_file)
-        btnSaveEvidence.isEnabled = true
-
-        EvidenceUiHelpers.bindFileTypeIcon(this, iconBox, ivFileIcon, info.fileType)
-        tvFileName.text = info.displayName
-        val typeLabel = EvidenceUiHelpers.fileTypeLabel(this, info.fileType)
-        val sizeLabel = EvidenceHashUtils.formatFileSize(info.sizeBytes)
-        tvFileMeta.text = "$typeLabel (${info.mimeType}) • $sizeLabel"
-
-        if (info.fileType == EvidenceFileType.IMAGE) {
-            layoutPreview.visibility = View.VISIBLE
-            ivPreview.setImageURI(null)
-            ivPreview.setImageURI(uri)
-        } else {
-            layoutPreview.visibility = View.GONE
-            ivPreview.setImageDrawable(null)
+    private fun saveSelectedEvidence() {
+        if (isBusy) return
+        val file = selectedFile
+        if (file == null) {
+            showError(getString(R.string.ev_add_error_no_file))
+            return
         }
-    }
 
-    private fun loadIncidents() {
-        val currentSelectionId = getSelectedIncidentId()
+        val title = titleInput.text.toString().trim()
+        val description = descriptionInput.text.toString().trim()
+        val source = sourceInput.text.toString().trim()
+        val selectedIncident = incidents.getOrNull(incidentSpinner.selectedItemPosition - 1)
+        setBusy(true)
         lifecycleScope.launch {
-            incidents = withContext(Dispatchers.IO) { repository.getAllIncidents() }
-            val labels = mutableListOf(getString(R.string.ev_unassigned))
-            incidents.forEach { incident ->
-                labels.add("${incident.incidentId} — ${incident.title}")
+            try {
+                val saved = withContext(Dispatchers.IO) {
+                    LocalEvidenceVaultRepository(this@AddEvidenceActivity).saveEvidence(
+                        selectedFile = file,
+                        evidenceId = EvidenceHashUtils.generateEvidenceId(),
+                        title = title,
+                        precomputedHash = "",
+                        description = description,
+                        incidentId = selectedIncident?.incidentId,
+                        source = source
+                    )
+                }
+
+                if (saved == null) {
+                    showError(getString(R.string.ev_add_error_save))
+                    return@launch
+                }
+
+                Toast.makeText(
+                    this@AddEvidenceActivity,
+                    getString(R.string.ev_add_saved_toast, saved.evidenceId),
+                    Toast.LENGTH_LONG
+                ).show()
+                startActivity(Intent(this@AddEvidenceActivity, EvidenceDetailsActivity::class.java).apply {
+                    putExtra(EvidenceVaultExtras.EXTRA_EVIDENCE_ID, saved.evidenceId)
+                })
+                finish()
+            } catch (error: Exception) {
+                Log.e(TAG, "Unable to save selected evidence", error)
+                showError(getString(R.string.ev_add_error_save))
+            } finally {
+                setBusy(false)
             }
-            val adapter = ArrayAdapter(
+        }
+    }
+
+    private fun loadIncidents(selectIncidentId: String? = null) {
+        lifecycleScope.launch {
+            incidents = withContext(Dispatchers.IO) {
+                LocalEvidenceVaultRepository(this@AddEvidenceActivity).getAllIncidents()
+            }
+            val labels = listOf(getString(R.string.ev_add_no_incident)) +
+                incidents.map { "${it.title} (${it.incidentId})" }
+            incidentSpinner.adapter = ArrayAdapter(
                 this@AddEvidenceActivity,
                 android.R.layout.simple_spinner_item,
                 labels
             ).apply {
                 setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
             }
-            spinnerIncident.adapter = adapter
-            if (!currentSelectionId.isNullOrBlank()) {
-                val index = incidents.indexOfFirst { it.incidentId == currentSelectionId }
-                if (index >= 0) spinnerIncident.setSelection(index + 1)
+            selectIncidentId?.let { id ->
+                val position = incidents.indexOfFirst { it.incidentId == id }
+                if (position >= 0) incidentSpinner.setSelection(position + 1)
             }
-        }
-    }
-
-    private fun getSelectedIncidentId(): String? {
-        val pos = spinnerIncident.selectedItemPosition
-        return if (pos > 0 && pos - 1 < incidents.size) {
-            incidents[pos - 1].incidentId
-        } else {
-            null
-        }
-    }
-
-    private fun prepareConfirmation() {
-        if (isBusy) return
-        val fileInfo = selectedFile
-        if (fileInfo == null) {
-            showError(getString(R.string.ev_add_error_no_file))
-            return
-        }
-
-        val title = etTitle.text.toString().trim()
-        val source = etSource.text.toString().trim().ifBlank { "Device File Picker" }
-        val description = etDescription.text.toString().trim()
-        val incidentId = getSelectedIncidentId()
-        val evidenceId = EvidenceHashUtils.generateEvidenceId()
-
-        setBusy(true)
-        lifecycleScope.launch {
-            val sha256 = withContext(Dispatchers.IO) {
-                EvidenceHashUtils.computeSha256(
-                    this@AddEvidenceActivity,
-                    Uri.parse(fileInfo.uriString)
-                )
-            }
-            setBusy(false)
-
-            if (sha256 == null) {
-                showError(getString(R.string.ev_add_error_read))
-                return@launch
-            }
-
-            showConfirmationDialog(
-                fileInfo = fileInfo,
-                evidenceId = evidenceId,
-                title = title,
-                sha256 = sha256,
-                incidentId = incidentId,
-                source = source,
-                description = description
-            )
-        }
-    }
-
-    private fun showConfirmationDialog(
-        fileInfo: SelectedFileInfo,
-        evidenceId: String,
-        title: String,
-        sha256: String,
-        incidentId: String?,
-        source: String,
-        description: String
-    ) {
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_ev_confirm_save, null)
-        dialogView.findViewById<TextView>(R.id.tvConfirmEvidenceId).text = evidenceId
-
-        val typeLabel = EvidenceUiHelpers.fileTypeLabel(this, fileInfo.fileType)
-        val sizeLabel = EvidenceHashUtils.formatFileSize(fileInfo.sizeBytes)
-        val incidentLabel = incidentId ?: getString(R.string.ev_unassigned)
-        val displayTitle = title.ifBlank { fileInfo.displayName }
-        val summary = buildString {
-            append("Title: $displayTitle\n")
-            append("${getString(R.string.ev_add_label_name)}: ${fileInfo.displayName}\n")
-            append("${getString(R.string.ev_add_label_type)}: $typeLabel\n")
-            append("${getString(R.string.ev_add_label_size)}: $sizeLabel\n")
-            append("${getString(R.string.ev_details_incident_id)}: $incidentLabel\n")
-            append("${getString(R.string.ev_details_source)}: $source")
-            if (description.isNotBlank()) {
-                append("\n${getString(R.string.ev_add_desc_label)}: $description")
-            }
-        }
-        dialogView.findViewById<TextView>(R.id.tvConfirmSummary).text = summary
-        dialogView.findViewById<TextView>(R.id.tvConfirmSha256).text = sha256
-
-        AlertDialog.Builder(this)
-            .setView(dialogView)
-            .setNegativeButton(R.string.ev_action_cancel, null)
-            .setPositiveButton(R.string.ev_confirm_save_btn) { _, _ ->
-                commitEvidence(fileInfo, evidenceId, title, sha256, description, incidentId, source)
-            }
-            .show()
-    }
-
-    private fun commitEvidence(
-        fileInfo: SelectedFileInfo,
-        evidenceId: String,
-        title: String,
-        sha256: String,
-        description: String,
-        incidentId: String?,
-        source: String
-    ) {
-        setBusy(true)
-        lifecycleScope.launch {
-            val saved = withContext(Dispatchers.IO) {
-                repository.saveEvidence(
-                    selectedFile = fileInfo,
-                    evidenceId = evidenceId,
-                    title = title,
-                    precomputedHash = sha256,
-                    description = description,
-                    incidentId = incidentId,
-                    source = source
-                )
-            }
-            setBusy(false)
-
-            if (saved == null) {
-                showError(getString(R.string.ev_add_error_save))
-                return@launch
-            }
-
-            Toast.makeText(
-                this@AddEvidenceActivity,
-                getString(R.string.ev_add_saved_toast, saved.evidenceId),
-                Toast.LENGTH_LONG
-            ).show()
-
-            val intent = Intent(this@AddEvidenceActivity, EvidenceDetailsActivity::class.java).apply {
-                putExtra(EvidenceVaultExtras.EXTRA_EVIDENCE_ID, saved.evidenceId)
-            }
-            startActivity(intent)
-            finish()
         }
     }
 
     private fun setBusy(busy: Boolean) {
         isBusy = busy
-        layoutProgress.visibility = if (busy) View.VISIBLE else View.GONE
-        btnSaveEvidence.isEnabled = !busy && selectedFile != null
-        btnBrowseFiles.isEnabled = !busy
-        btnCancel.isEnabled = !busy
+        progress.visibility = if (busy) View.VISIBLE else View.GONE
+        saveEvidence.isEnabled = !busy && selectedFile != null
+        chooseFile.isEnabled = !busy
+        findViewById<AppCompatButton>(R.id.btnEvCancelAdd).isEnabled = !busy
     }
 
     private fun showError(message: String) {
-        tvError.text = message
-        tvError.visibility = View.VISIBLE
+        errorMessage.text = message
+        errorMessage.visibility = View.VISIBLE
+    }
+
+    companion object {
+        private const val TAG = "AddEvidenceActivity"
     }
 }

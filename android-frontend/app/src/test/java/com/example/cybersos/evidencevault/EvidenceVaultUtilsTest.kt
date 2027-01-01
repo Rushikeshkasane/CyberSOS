@@ -29,6 +29,13 @@ class EvidenceVaultUtilsTest {
     }
 
     @Test
+    fun hashesMatch_requiresAReadableCalculatedHashAndComparesWithoutCaseSensitivity() {
+        assertTrue(EvidenceHashUtils.hashesMatch("abc123", "ABC123"))
+        assertEquals(false, EvidenceHashUtils.hashesMatch("abc123", "changed"))
+        assertEquals(false, EvidenceHashUtils.hashesMatch("abc123", null))
+    }
+
+    @Test
     fun fileTypeDetection_handlesSupportedTypes() {
         assertEquals(EvidenceFileType.IMAGE, EvidenceFileType.fromMimeOrExtension("image/png", "shot.png"))
         assertEquals(EvidenceFileType.IMAGE, EvidenceFileType.fromMimeOrExtension(null, "photo.JPEG"))
@@ -54,6 +61,14 @@ class EvidenceVaultUtilsTest {
         assertTrue(evidenceId.startsWith("EVD-"))
         assertTrue(incidentId.startsWith("INC-"))
         assertTrue(eventId.startsWith("EVT-"))
+    }
+
+    @Test
+    fun generateEvidenceId_createsDistinctIds() {
+        assertNotEquals(
+            EvidenceHashUtils.generateEvidenceId(),
+            EvidenceHashUtils.generateEvidenceId()
+        )
     }
 
     @Test

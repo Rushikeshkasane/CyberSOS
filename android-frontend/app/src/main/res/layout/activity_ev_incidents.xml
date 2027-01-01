@@ -277,5 +277,4 @@
         </LinearLayout>
     </ScrollView>
 
-    <include layout="@layout/include_ev_bottom_navigation" />
 </LinearLayout>

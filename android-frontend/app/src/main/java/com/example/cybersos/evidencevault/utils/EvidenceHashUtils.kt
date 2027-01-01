@@ -21,6 +21,10 @@ object EvidenceHashUtils {
     private const val BUFFER_SIZE = 8192
     private const val VAULT_ORIGINALS_DIR = "evidence_vault/originals"
 
+    fun hashesMatch(recordedHash: String, calculatedHash: String?): Boolean {
+        return calculatedHash?.equals(recordedHash, ignoreCase = true) == true
+    }
+
     fun computeSha256(inputStream: InputStream): String {
         val digest = MessageDigest.getInstance("SHA-256")
         val buffer = ByteArray(BUFFER_SIZE)
@@ -180,7 +184,7 @@ object EvidenceHashUtils {
 
     fun generateEvidenceId(nowMillis: Long = System.currentTimeMillis()): String {
         val datePart = SimpleDateFormat("yyyyMMdd", Locale.US).format(Date(nowMillis))
-        val suffix = UUID.randomUUID().toString().replace("-", "").take(6).uppercase(Locale.US)
+        val suffix = UUID.randomUUID().toString().replace("-", "").uppercase(Locale.US)
         return "EVD-$datePart-$suffix"
     }
 

@@ -63,17 +63,6 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvEvCustodySourceBadge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ev_pill_bg"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="3dp"
-                android:text="@string/ev_custody_badge_recorded"
-                android:textColor="@color/ev_success_green"
-                android:textSize="11sp"
-                android:textStyle="bold" />
         </LinearLayout>
 
         <TextView
@@ -85,6 +74,17 @@
             android:textSize="11.5sp" />
 
         <TextView
+            android:id="@+id/tvEvCustodyEvidenceId"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="monospace"
+            android:textColor="@color/ev_primary_blue"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+
+        <!-- Activity details are retained verbatim from the local audit record. -->
+        <TextView
             android:id="@+id/tvEvCustodyDetails"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -92,44 +92,5 @@
             android:lineSpacingExtra="2dp"
             android:textColor="@color/ev_text_primary"
             android:textSize="12.5sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/tvEvCustodyEvidenceId"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:fontFamily="monospace"
-                android:textColor="@color/ev_primary_blue"
-                android:textSize="11.5sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvEvCustodyActor"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/ev_text_secondary"
-                android:textSize="11.5sp" />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/tvEvCustodyPrevHash"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:background="@drawable/ev_hash_box_bg"
-            android:ellipsize="middle"
-            android:fontFamily="monospace"
-            android:maxLines="1"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="5dp"
-            android:textColor="@color/ev_text_secondary"
-            android:textSize="11sp" />
     </LinearLayout>
 </LinearLayout>

@@ -29,7 +29,9 @@ import java.util.Calendar
 class IncidentManagementActivity : AppCompatActivity() {
 
     private val navigationGuard = VaultNavigationGuard()
-    private lateinit var repository: EvidenceVaultRepository
+    private val repository: EvidenceVaultRepository by lazy(LazyThreadSafetyMode.NONE) {
+        LocalEvidenceVaultRepository(this)
+    }
     private lateinit var incidentAdapter: IncidentListAdapter
     private lateinit var evidenceAdapter: EvidenceListAdapter
 
@@ -53,9 +55,6 @@ class IncidentManagementActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ev_incidents)
-
-        repository = LocalEvidenceVaultRepository(this)
-        EvidenceVaultBottomNavigation.bind(this, VaultBottomTab.INCIDENTS, navigationGuard)
 
         activeIncidentId = intent.getStringExtra(EvidenceVaultExtras.EXTRA_INCIDENT_ID)
 
@@ -95,12 +94,12 @@ class IncidentManagementActivity : AppCompatActivity() {
         rvIncidents.layoutManager = LinearLayoutManager(this)
         rvIncidents.adapter = incidentAdapter
 
-        evidenceAdapter = EvidenceListAdapter { record ->
+        evidenceAdapter = EvidenceListAdapter(onClick = { record ->
             val intent = Intent(this, EvidenceDetailsActivity::class.java).apply {
                 putExtra(EvidenceVaultExtras.EXTRA_EVIDENCE_ID, record.evidenceId)
             }
             navigationGuard.navigate(this, intent)
-        }
+        })
         rvIncidentEvidence.layoutManager = LinearLayoutManager(this)
         rvIncidentEvidence.adapter = evidenceAdapter
     }

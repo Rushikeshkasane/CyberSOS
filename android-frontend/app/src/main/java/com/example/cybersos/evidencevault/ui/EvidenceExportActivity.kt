@@ -3,6 +3,8 @@ package com.example.cybersos.evidencevault.ui
 import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
+import android.provider.OpenableColumns
+import android.util.Log
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
@@ -33,8 +35,9 @@ import java.util.Locale
 
 class EvidenceExportActivity : AppCompatActivity() {
 
-    private val navigationGuard = VaultNavigationGuard()
-    private lateinit var repository: EvidenceVaultRepository
+    private val repository: EvidenceVaultRepository by lazy(LazyThreadSafetyMode.NONE) {
+        LocalEvidenceVaultRepository(this)
+    }
     private lateinit var adapter: ExportContentAdapter
 
     private var preselectedEvidenceId: String? = null
@@ -72,11 +75,11 @@ class EvidenceExportActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ev_export)
 
-        repository = LocalEvidenceVaultRepository(this)
-        EvidenceVaultBottomNavigation.bind(this, VaultBottomTab.EXPORT, navigationGuard)
-
         preselectedEvidenceId = intent.getStringExtra(EvidenceVaultExtras.EXTRA_EVIDENCE_ID)
         selectedEvidenceId = preselectedEvidenceId
+        if (!preselectedEvidenceId.isNullOrBlank()) {
+            selectedFormat = ExportFormat.ZIP
+        }
 
         bindViews()
         setupListeners()
@@ -85,7 +88,6 @@ class EvidenceExportActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        navigationGuard.reset()
         loadVaultData()
     }
 
@@ -324,37 +326,67 @@ class EvidenceExportActivity : AppCompatActivity() {
         setBusy(true, format)
 
         lifecycleScope.launch {
-            val outcome = withContext(Dispatchers.IO) {
-                val result = EvidenceExportUtils.exportToUri(
-                    context = this@EvidenceExportActivity,
-                    destinationUri = destinationUri,
-                    format = format,
-                    evidenceItems = evidence,
-                    incidents = incidents,
-                    custodyEvents = events
-                )
-                if (result.success) {
-                    repository.recordEvidenceExported(
-                        evidenceIds = evidence.map { it.evidenceId },
-                        formatLabel = format.name,
-                        detail = result.message
+            try {
+                val outcome = withContext(Dispatchers.IO) {
+                    val result = EvidenceExportUtils.exportToUri(
+                        context = this@EvidenceExportActivity,
+                        destinationUri = destinationUri,
+                        format = format,
+                        evidenceItems = evidence,
+                        incidents = incidents,
+                        custodyEvents = events
+                    )
+                    var completed = if (result.success) {
+                        result.copy(
+                            message = "${result.message}\n${
+                                getString(
+                                    R.string.ev_export_saved_location,
+                                    savedLocation(destinationUri)
+                                )
+                            }"
+                        )
+                    } else {
+                        result
+                    }
+                    if (completed.success) {
+                        try {
+                            repository.recordEvidenceExported(
+                                evidenceIds = evidence.map { it.evidenceId },
+                                formatLabel = format.name,
+                                detail = completed.message
+                            )
+                        } catch (error: Exception) {
+                            Log.e(TAG, "Export was saved but activity could not be recorded", error)
+                            completed = completed.copy(
+                                message = "${completed.message}\n${getString(R.string.ev_export_activity_record_failed)}"
+                            )
+                        }
+                    }
+                    completed
+                }
+                setBusy(false, format)
+                if (outcome.success) {
+                    showStatus(
+                        success = true,
+                        title = getString(R.string.ev_export_success_title),
+                        message = outcome.message
+                    )
+                    loadVaultData()
+                } else {
+                    showStatus(
+                        success = false,
+                        title = getString(R.string.ev_export_failure_title),
+                        message = outcome.message
                     )
                 }
-                result
-            }
-            setBusy(false, format)
-            if (outcome.success) {
-                showStatus(
-                    success = true,
-                    title = getString(R.string.ev_export_success_title),
-                    message = outcome.message
-                )
-                loadVaultData()
-            } else {
+            } catch (error: Exception) {
+                Log.e(TAG, "Unable to complete evidence export", error)
+                setBusy(false, format)
                 showStatus(
                     success = false,
                     title = getString(R.string.ev_export_failure_title),
-                    message = outcome.message
+                    message = error.localizedMessage
+                        ?: getString(R.string.ev_export_unexpected_failure)
                 )
             }
         }
@@ -383,5 +415,32 @@ class EvidenceExportActivity : AppCompatActivity() {
         }
         tvStatusTitle.text = title
         tvStatusMsg.text = message
+    }
+
+    private fun savedLocation(uri: Uri): String {
+        val displayName = try {
+            contentResolver.query(
+                uri,
+                arrayOf(OpenableColumns.DISPLAY_NAME),
+                null,
+                null,
+                null
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                    if (index >= 0 && !cursor.isNull(index)) cursor.getString(index) else null
+                } else {
+                    null
+                }
+            }
+        } catch (error: Exception) {
+            Log.w(TAG, "Saved export name unavailable; reporting document URI", error)
+            null
+        }
+        return listOfNotNull(displayName, uri.toString()).joinToString("\n")
+    }
+
+    companion object {
+        private const val TAG = "EvidenceExportActivity"
     }
 }

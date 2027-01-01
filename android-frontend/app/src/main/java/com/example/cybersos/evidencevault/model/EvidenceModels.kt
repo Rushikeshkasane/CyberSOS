@@ -18,10 +18,12 @@ enum class VerificationStatus {
 
 enum class CustodyActionType {
     EVIDENCE_ADDED,
+    EVIDENCE_UPDATED,
     EVIDENCE_VIEWED,
     INTEGRITY_VERIFIED,
     EVIDENCE_EXPORTED,
-    EVIDENCE_DELETED;
+    EVIDENCE_DELETED,
+    INCIDENT_ASSOCIATION_CHANGED;
 
     companion object {
         fun fromNameOrDefault(value: String?): CustodyActionType {

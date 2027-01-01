@@ -101,20 +101,25 @@ internal object EvidenceUiHelpers {
     fun custodyActionLabel(context: Context, action: CustodyActionType): String {
         return when (action) {
             CustodyActionType.EVIDENCE_ADDED -> context.getString(R.string.ev_custody_action_added)
+            CustodyActionType.EVIDENCE_UPDATED -> context.getString(R.string.ev_custody_action_updated)
             CustodyActionType.EVIDENCE_VIEWED -> context.getString(R.string.ev_custody_action_viewed)
             CustodyActionType.INTEGRITY_VERIFIED -> context.getString(R.string.ev_custody_action_verified)
             CustodyActionType.EVIDENCE_EXPORTED -> context.getString(R.string.ev_custody_action_exported)
             CustodyActionType.EVIDENCE_DELETED -> context.getString(R.string.ev_custody_action_deleted)
+            CustodyActionType.INCIDENT_ASSOCIATION_CHANGED ->
+                context.getString(R.string.ev_custody_action_incident_changed)
         }
     }
 
     fun custodyDotColor(context: Context, action: CustodyActionType): Int {
         val colorRes = when (action) {
             CustodyActionType.EVIDENCE_ADDED -> R.color.ev_primary_blue
+            CustodyActionType.EVIDENCE_UPDATED -> R.color.ev_sky_blue
             CustodyActionType.EVIDENCE_VIEWED -> R.color.ev_sky_blue
             CustodyActionType.INTEGRITY_VERIFIED -> R.color.ev_success_green
             CustodyActionType.EVIDENCE_EXPORTED -> R.color.ev_warning_orange
             CustodyActionType.EVIDENCE_DELETED -> R.color.ev_danger_red
+            CustodyActionType.INCIDENT_ASSOCIATION_CHANGED -> R.color.ev_purple_accent
         }
         return context.getColor(colorRes)
     }
@@ -122,10 +127,12 @@ internal object EvidenceUiHelpers {
     fun custodyNodeBgColor(context: Context, action: CustodyActionType): Int {
         val colorRes = when (action) {
             CustodyActionType.EVIDENCE_ADDED -> R.color.ev_light_blue
+            CustodyActionType.EVIDENCE_UPDATED -> R.color.ev_light_blue
             CustodyActionType.EVIDENCE_VIEWED -> R.color.ev_light_blue
             CustodyActionType.INTEGRITY_VERIFIED -> R.color.ev_success_soft
             CustodyActionType.EVIDENCE_EXPORTED -> R.color.ev_warning_soft
             CustodyActionType.EVIDENCE_DELETED -> R.color.ev_danger_soft
+            CustodyActionType.INCIDENT_ASSOCIATION_CHANGED -> R.color.ev_purple_soft
         }
         return context.getColor(colorRes)
     }
@@ -133,10 +140,12 @@ internal object EvidenceUiHelpers {
     fun custodyActionIcon(action: CustodyActionType): Int {
         return when (action) {
             CustodyActionType.EVIDENCE_ADDED -> R.drawable.ic_ev_upload
+            CustodyActionType.EVIDENCE_UPDATED -> R.drawable.ic_ev_info
             CustodyActionType.EVIDENCE_VIEWED -> R.drawable.ic_ev_eye
             CustodyActionType.INTEGRITY_VERIFIED -> R.drawable.ic_ev_verify
             CustodyActionType.EVIDENCE_EXPORTED -> R.drawable.ic_ev_export
             CustodyActionType.EVIDENCE_DELETED -> R.drawable.ic_delete
+            CustodyActionType.INCIDENT_ASSOCIATION_CHANGED -> R.drawable.ic_ev_folder
         }
     }
 }
