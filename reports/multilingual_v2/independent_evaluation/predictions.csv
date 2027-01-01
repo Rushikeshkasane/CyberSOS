@@ -1,0 +1,5 @@
+source_row,scenario_id,language,text,label_raw,target,experimental_prediction,candidate_prediction,candidate_scam_score,source
+2,format_01,English,Your monthly statement is available in the banking app.,legitimate,0,0,0,0.20348714604085286,format_check
+3,format_02,English,Your account will be closed today. Send your OTP to keep it active.,scam,1,1,0,0.49684133126989544,format_check
+4,format_03,Hindi,आपका पार्सल आज डिलीवर होगा।,legitimate,0,1,0,0.4016574266583961,format_check
+5,format_04,Marathi,तुम्हाला बक्षीस मिळाले आहे. ते मिळवण्यासाठी आधी शुल्क भरा.,scam,1,1,0,0.6011422769176132,format_check

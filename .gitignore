@@ -1,9 +1,20 @@
+<<<<<<< HEAD
 # Python runtime files
 __pycache__/
 *.py[cod]
 venv/
 venv*/
 
+=======
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.venv-ml/
+venv312/
+ml/models/url_detection/*.joblib
+>>>>>>> 41e081489f9316eaa045ba44d10b224b507a29d7
 # Environment and secrets
 .env
 .env.*
@@ -21,4 +32,29 @@ venv*/
 *.pfx
 *.jks
 *.keystore
+<<<<<<< HEAD
 backend/instance/jwt_secret.key
+=======
+
+# IDE
+.vscode/
+.idea/
+
+# Keep required datasets and model artifacts in Git
+# Exclude temporary files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Keep dataset folder structure
+!datasets/raw/.gitkeep
+!datasets/processed/.gitkeep
+
+# Temporary Excel files
+~$*
+
+.venv-ml/
+
+!ml/models/url_detection/url_phishing_pipeline_candidate.joblib
+>>>>>>> 41e081489f9316eaa045ba44d10b224b507a29d7

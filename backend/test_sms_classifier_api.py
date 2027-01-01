@@ -118,7 +118,11 @@ class SmsClassifierApiTests(unittest.TestCase):
         self.assertTrue(response.is_json)
         self.assertEqual(response.get_json()["error"], "invalid_content_type")
 
+<<<<<<< HEAD
     def test_missing_advanced_model_uses_portable_fallback(self):
+=======
+    def test_missing_model_returns_controlled_503(self):
+>>>>>>> 41e081489f9316eaa045ba44d10b224b507a29d7
         missing_path = Path(app.root_path).parent / "missing_sms_model.joblib"
         app.config["CYBERSOS_SMS_MODEL_PATH"] = str(missing_path)
         clear_model_cache()
@@ -128,10 +132,18 @@ class SmsClassifierApiTests(unittest.TestCase):
             json={"message": "A test SMS"},
         )
 
+<<<<<<< HEAD
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.is_json)
         self.assertEqual(response.get_json()["success"], True)
         self.assertEqual(response.get_json()["model_version"], "portable_fallback")
+=======
+        self.assertEqual(response.status_code, 503)
+        self.assertTrue(response.is_json)
+        self.assertEqual(response.get_json()["error"], "service_unavailable")
+        self.assertNotIn(str(missing_path), response.get_data(as_text=True))
+        self.assertNotIn("Traceback", response.get_data(as_text=True))
+>>>>>>> 41e081489f9316eaa045ba44d10b224b507a29d7
 
     def test_cached_pipeline_is_loaded_once_for_repeated_predictions(self):
         class FakePipeline:
@@ -174,10 +186,14 @@ class SmsClassifierApiTests(unittest.TestCase):
                 self.assertEqual(response.status_code, 200)
                 data = response.get_json()
                 self.assertIn(data["prediction"], {"spam", "ham"})
+<<<<<<< HEAD
                 self.assertIn(
                     data["model_version"],
                     {"advanced_v2", "portable_fallback"},
                 )
+=======
+                self.assertEqual(data["model_version"], "advanced_v2")
+>>>>>>> 41e081489f9316eaa045ba44d10b224b507a29d7
                 if data["prediction"] == "spam":
                     self.assertEqual(data["status"], "suspicious")
                     self.assertEqual(data["risk_level"], "high")
