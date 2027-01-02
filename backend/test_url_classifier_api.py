@@ -45,6 +45,12 @@ class URLAnalysisApiTests(unittest.TestCase):
             "https://login.example.test/account",
         )
 
+    def test_checked_in_url_model_is_available_to_api(self):
+        response = self._post_valid_url()
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.get_json()["success"])
+
     def test_prediction_response_has_expected_fields_and_disclaimer(self):
         with patch(
             "backend.services.url_classifier.load_model",
@@ -101,6 +107,59 @@ class URLAnalysisApiTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 400)
         self.assertEqual(response.get_json()["error"], "url_too_long")
+
+    def test_malformed_json_is_rejected(self):
+        response = self.client.post(
+            "/api/analyze-url/",
+            data="{not json}",
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.get_json()["error"], "invalid_json")
+
+    def test_invalid_content_type_is_rejected(self):
+        response = self.client.post(
+            "/api/analyze-url/",
+            data='{"url":"https://example.com"}',
+            content_type="text/plain",
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.get_json()["error"], "invalid_content_type")
+
+    def test_unsupported_http_method_is_rejected(self):
+        response = self.client.get("/api/analyze-url/")
+        self.assertEqual(response.status_code, 405)
+        self.assertEqual(response.get_json()["error"], "method_not_allowed")
+
+    def test_prediction_failure_returns_safe_service_error(self):
+        with patch(
+            "backend.services.url_classifier.load_model",
+            return_value=FakeURLModel(),
+        ), patch(
+            "backend.services.url_classifier.predict_url",
+            side_effect=RuntimeError("private prediction detail"),
+        ):
+            response = self._post_valid_url()
+
+        self.assertEqual(response.status_code, 503)
+        body = response.get_json()
+        self.assertEqual(body["error"], "service_unavailable")
+        self.assertNotIn("private prediction detail", response.get_data(as_text=True))
+
+    def test_unexpected_model_output_returns_safe_service_error(self):
+        class InvalidModel(FakeURLModel):
+            def predict(self, _features):
+                del _features
+                return ["unknown"]
+
+        with patch(
+            "backend.services.url_classifier.load_model",
+            return_value=InvalidModel(),
+        ):
+            response = self._post_valid_url()
+
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.get_json()["error"], "service_unavailable")
 
     def test_model_is_loaded_once_for_repeated_requests(self):
         with patch(

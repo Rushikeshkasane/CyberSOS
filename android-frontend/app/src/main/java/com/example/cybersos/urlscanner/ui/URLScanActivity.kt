@@ -98,9 +98,11 @@ class URLScanActivity : QrThemeActivity() {
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                Log.e(TAG, "Local URL analysis failed", error)
+                Log.e(TAG, "URL backend analysis failed", error)
                 navigationGuard.reset()
-                tvUrlScanStepMessage.text = getString(R.string.url_scanning_error)
+                tvUrlScanStepMessage.text = error.message
+                    ?.takeIf { it.isNotBlank() }
+                    ?: getString(R.string.url_scanning_error)
                 btnRetry.visibility = View.VISIBLE
             } finally {
                 isAnalyzing = false

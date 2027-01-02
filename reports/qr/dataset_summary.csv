@@ -1,0 +1,4 @@
+﻿class,image_count,distribution_percent,readable_count,unreadable_count,exact_duplicate_file_count,filename_collision_file_count,unique_dimensions,width_min,width_max,height_min,height_max,file_extensions,decoded_formats,image_modes
+safe,5302,56.0169,5302,0,0,0,1,690,690,690,690,"{"".png"": 5302}","{""PNG"": 5302}","{""L"": 5302}"
+scam,4163,43.9831,4163,0,0,0,1,690,690,690,690,"{"".png"": 4163}","{""PNG"": 4163}","{""RGB"": 4163}"
+all,9465,100.0000,9465,0,0,0,1,690,690,690,690,"{"".png"": 9465}","{""PNG"": 9465}","{""L"": 5302, ""RGB"": 4163}"

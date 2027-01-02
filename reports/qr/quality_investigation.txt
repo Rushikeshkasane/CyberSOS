@@ -1,0 +1,37 @@
+QR DATASET QUALITY INVESTIGATION
+================================
+Scope: datasets/qr/raw/safe and datasets/qr/raw/scam
+No original images were modified or deleted. No labels or project code were changed. No model was trained and no package was installed.
+
+VERIFIED FINDINGS
+1. Inventory: 5,302 safe and 4,163 scam PNGs (9,465 total); all are 690x690.
+2. Encoding vs visual content: all safe images are PNG grayscale L (IHDR color type 0). All scam images are PNG RGB (IHDR color type 2), but every scam pixel has identical R, G, and B values. Both classes use only pixel values 0 and 255. Thus the stored mode differs, while the decoded visible pixel content is grayscale in both classes.
+3. PNG metadata: every image contains only IHDR, IDAT, IEND chunks; no ancillary metadata identifies source or conversion history.
+4. Filenames: safe uses BQR_BEN_ and scam uses BQR_MAL_; 4163 numeric suffixes are shared, from 020760 to 025000. Every scam suffix also occurs in safe.
+5. Same-ID pixel comparison: 4,163 pairs compared after grayscale conversion; zero are exact pixel matches. Mean pixel agreement is 67.56% (median 65.76%, range 57.07%-90.55%); two pairs are at least 90% (023178, 023581).
+6. Exploratory baseline: among 500 sampled pairs, same-ID mean agreement was 67.89%, versus 68.11% for random cross-ID pairings. This is not a statistical test and says nothing definitive about decoded QR payloads.
+7. Systematic class information: the directory and filename prefix reveal the label. Stored mode also perfectly predicts class, even though RGB carries no actual color-channel differences.
+8. Stage 1 found no exact SHA-256 duplicates. No provenance, labels sidecar, conversion script, or split manifest was found in the local QR dataset tree. Exact filename-prefix searches did not identify an attributable public source.
+
+INTERPRETATIONS / NOT VERIFIED
+- The mode discrepancy is consistent with a grayscale-to-RGB conversion or export choice, but the stage at which it occurred cannot be established without upstream originals or logs.
+- Shared numeric suffixes could be paired IDs, reused numbering, or an accidental overlap. Pixel comparisons do not support exact copies or stronger same-ID visual similarity, but cannot rule out equal payloads or shared provenance.
+- The two high-agreement pairs warrant review if source metadata or QR decoding becomes available; visual pixel agreement alone does not prove equal QR content.
+
+POTENTIAL DATA-LEAKAGE RISKS
+- Do not use raw filenames or folder paths as model features; both encode class.
+- Normalize image mode consistently before future model input; otherwise class is trivially exposed by L vs RGB metadata/loader handling.
+- Treat matching suffixes as one conservative split group until their semantics are known; verify payload/source/campaign/template groups before splitting.
+- Exact byte duplicates were checked, but near-duplicates and repeated decoded QR payloads remain unassessed.
+
+RECOMMENDATION
+Before any split or model work, obtain authoritative provenance and ID semantics, decode the QR payloads with an approved existing/controlled decoder, check repeated payloads and perceptual near-duplicates, and normalize image mode consistently. Until then, treat same-suffix records as one conservative split group and exclude filenames/paths as features.
+
+UNRESOLVED DATASET-QUALITY QUESTIONS
+- What is the authoritative source/dataset citation and what do the BEN, MAL, and numeric suffixes mean?
+- Were scam images converted from grayscale to RGB during dataset creation, download, or a later preprocessing/export step? Is there an upstream copy or conversion log?
+- Are same-suffix safe/scam files intended pairs, related samples, independent class-local IDs, or accidental naming collisions?
+- Do any same-ID pairs decode to the same QR payload or URLs, and what are the label definitions and verification dates for those payloads?
+- Are there near-duplicate QR renders, shared templates, campaigns, source images, or generators across class folders?
+- What are the provenance, capture/generation dates, and original source groups needed to create leakage-resistant splits?
+- Were split assignments previously made elsewhere, and if so, were suffix/source/payload groups kept together?

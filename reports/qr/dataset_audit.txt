@@ -1,0 +1,49 @@
+QR DATASET AUDIT
+================
+Dataset root: datasets/qr/raw
+Python: 3.14.6 (C:\Users\Rushikesh Kasane\CyberSOS\venv\Scripts\python.exe)
+Read-only audit: source images unchanged; no packages installed; no models trained.
+
+COUNTS AND CLASS DISTRIBUTION
+Safe: 5302 (56.0169%)
+Scam: 4163 (43.9831%)
+Total files: 9465
+
+FILE TYPES
+Extensions: {".png": 9465}
+Decoded image formats: {"PNG": 9465}
+Image modes by class: {"safe": {"L": 5302}, "scam": {"RGB": 4163}}
+
+READABILITY
+Readable: 9465
+Unreadable/corrupt: 0
+No decode warnings.
+
+DIMENSIONS
+Unique dimensions: 1
+Dimension distribution: {"690x690": 9465}
+
+DUPLICATES
+Exact SHA-256 duplicate groups: 0
+Files participating in exact duplicate groups: 0
+Case-insensitive duplicate filename groups: 0
+
+QR DECODING LIBRARIES
+Pillow (image reading): available
+QR modules: cv2=not available, pyzbar=not available, zxingcpp=not available, zbarlight=not available, qreader=not available, quirc=not available
+QR payload/decode checks were not run because no QR decoder is available.
+
+SUSPICIOUS QUALITY / LEAKAGE RISKS
+- [MEDIUM] No QR-decoding library is importable in this Python environment, so QR payload/decodability checks were not performed.
+- [HIGH] 4163 numeric filename ID(s) occur in both classes; confirm naming semantics and provenance.
+- [LOW] Class counts are imbalanced (safe 5302, scam 4163); use stratified splits and report class-sensitive metrics.
+- Safe/scam filename prefixes are class-coded (BQR_BEN vs BQR_MAL); do not use filenames as model input.
+- Image mode perfectly separates classes (safe is L; scam is RGB); standardize preprocessing and explicitly test for this shortcut before training.
+- No split metadata was found in the audited raw directories; split leakage cannot be ruled out.
+- SHA-256 catches exact file duplicates only, not re-encoded/resized near-duplicates or repeated QR payloads.
+- Verify provenance and group by source/campaign/template/QR payload before creating splits.
+
+NEXT STEP RECOMMENDATION
+Resolve any cross-class exact duplicates and confirm the filename ID overlap semantics. Then add a QR decoder in a controlled environment and build a deduplicated, provenance-aware manifest; perform QR readability and payload-overlap checks before a stratified, group-aware train/validation/test split. Do not train until these checks and label validation are complete.
+
+See dataset_audit.json for per-file errors, duplicate groups, and full dimension counts; dataset_summary.csv contains class-level metrics.

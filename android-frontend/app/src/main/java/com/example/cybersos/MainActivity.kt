@@ -6,6 +6,8 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.example.cybersos.evidencevault.ui.EvidenceVaultDashboardActivity
+import com.example.cybersos.urlscanner.ui.URLDashboardActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -15,35 +17,67 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        // Account security: authentication-related navigation.
         findViewById<View>(R.id.btnAccountSecurity).setOnClickListener {
-            startActivity(Intent(this, AuthSecurityActivity::class.java))
+            startActivity(
+                Intent(this, AuthSecurityActivity::class.java)
+            )
         }
+
+        // QR security tool.
         bindSecurityToolCard(
             card = findViewById(R.id.cardSecurityToolQr),
             iconResource = R.drawable.ic_qr_scan_nav,
             titleResource = R.string.security_tool_qr_title,
-            descriptionResource = R.string.security_tool_qr_description
+            descriptionResource = R.string.security_tool_qr_description,
+            actionResource = R.string.security_tool_qr_action
         ) {
-            navigationGuard.navigate(this, Intent(this, QRDashboardActivity::class.java))
+            navigationGuard.navigate(
+                this,
+                Intent(this, QRDashboardActivity::class.java)
+            )
         }
+
+        // URL scanner.
         bindSecurityToolCard(
             card = findViewById(R.id.cardSecurityToolUrl),
             iconResource = R.drawable.ic_link,
             titleResource = R.string.security_tool_url_title,
-            descriptionResource = R.string.security_tool_url_description
+            descriptionResource = R.string.security_tool_url_description,
+            actionResource = R.string.security_tool_url_action
         ) {
             navigationGuard.navigate(
                 this,
-                Intent(this, com.example.cybersos.urlscanner.ui.URLDashboardActivity::class.java)
+                Intent(this, URLDashboardActivity::class.java)
             )
         }
+
+        // Message analyzer.
         bindSecurityToolCard(
             card = findViewById(R.id.cardSecurityToolMessage),
             iconResource = R.drawable.ic_email,
             titleResource = R.string.security_tool_message_title,
-            descriptionResource = R.string.security_tool_message_description
+            descriptionResource = R.string.security_tool_message_description,
+            actionResource = R.string.security_tool_message_action
         ) {
-            navigationGuard.navigate(this, Intent(this, MessageAnalyzerActivity::class.java))
+            navigationGuard.navigate(
+                this,
+                Intent(this, MessageAnalyzerActivity::class.java)
+            )
+        }
+
+        // Evidence Vault.
+        bindSecurityToolCard(
+            card = findViewById(R.id.cardSecurityToolEvidenceVault),
+            iconResource = R.drawable.ic_shield_check,
+            titleResource = R.string.security_tool_evidence_title,
+            descriptionResource = R.string.security_tool_evidence_description,
+            actionResource = R.string.security_tool_evidence_action
+        ) {
+            navigationGuard.navigate(
+                this,
+                Intent(this, EvidenceVaultDashboardActivity::class.java)
+            )
         }
     }
 
@@ -57,19 +91,36 @@ class MainActivity : AppCompatActivity() {
         iconResource: Int,
         titleResource: Int,
         descriptionResource: Int,
+        actionResource: Int,
         onClick: () -> Unit
     ) {
         val title = getString(titleResource)
         val description = getString(descriptionResource)
-        card.findViewById<ImageView>(R.id.ivSecurityToolIcon)
-            .setImageResource(iconResource)
-        card.findViewById<TextView>(R.id.tvSecurityToolTitle).text = title
-        card.findViewById<TextView>(R.id.tvSecurityToolDescription).text = description
+
+        card.findViewById<ImageView>(
+            R.id.ivSecurityToolIcon
+        ).setImageResource(iconResource)
+
+        card.findViewById<TextView>(
+            R.id.tvSecurityToolTitle
+        ).text = title
+
+        card.findViewById<TextView>(
+            R.id.tvSecurityToolDescription
+        ).text = description
+
+        card.findViewById<TextView>(
+            R.id.tvSecurityToolAction
+        ).setText(actionResource)
+
         card.contentDescription = getString(
             R.string.security_tool_accessibility,
             title,
             description
         )
-        card.setOnClickListener { onClick() }
+
+        card.setOnClickListener {
+            onClick()
+        }
     }
 }

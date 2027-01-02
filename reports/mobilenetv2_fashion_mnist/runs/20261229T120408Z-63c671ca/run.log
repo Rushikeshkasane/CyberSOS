@@ -1,0 +1,117 @@
+2026-12-29 17:34:08,237 INFO Environment: {"python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]", "python_executable": "C:\\Users\\Rushikesh Kasane\\CyberSOS\\experiments\\mobilenetv2_fashion_mnist\\.venv\\Scripts\\python.exe", "platform": "Windows-11-10.0.26300-SP0", "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel", "logical_cpu_count": 12, "torch_version": "2.12.1+cpu", "torchvision_version": "0.27.1+cpu", "pillow_version": "13.0.0", "device": "cpu", "cuda_available": false, "torch_num_threads": 4}
+2026-12-29 17:34:08,832 INFO Dataset loaded: train=54000 validation=6000 independent_test=10000 classes=10
+2026-12-29 17:34:09,136 INFO Training MobileNetV2 from scratch on CPU; parameters=2236682 working_set_bytes=407977984
+2026-12-29 17:34:42,125 INFO epoch=1 train_batch=100/1688 loss=1.6894 elapsed_seconds=33.0
+2026-12-29 17:35:04,853 INFO epoch=1 train_batch=200/1688 loss=1.4258 elapsed_seconds=55.7
+2026-12-29 17:35:28,542 INFO epoch=1 train_batch=300/1688 loss=1.2772 elapsed_seconds=79.4
+2026-12-29 17:35:51,717 INFO epoch=1 train_batch=400/1688 loss=1.1691 elapsed_seconds=102.6
+2026-12-29 17:36:15,320 INFO epoch=1 train_batch=500/1688 loss=1.0990 elapsed_seconds=126.2
+2026-12-29 17:36:38,756 INFO epoch=1 train_batch=600/1688 loss=1.0461 elapsed_seconds=149.6
+2026-12-29 17:37:02,467 INFO epoch=1 train_batch=700/1688 loss=1.0013 elapsed_seconds=173.3
+2026-12-29 17:37:28,474 INFO epoch=1 train_batch=800/1688 loss=0.9666 elapsed_seconds=199.3
+2026-12-29 17:37:54,941 INFO epoch=1 train_batch=900/1688 loss=0.9386 elapsed_seconds=225.8
+2026-12-29 17:38:21,884 INFO epoch=1 train_batch=1000/1688 loss=0.9127 elapsed_seconds=252.7
+2026-12-29 17:39:05,873 INFO epoch=1 train_batch=1100/1688 loss=0.8885 elapsed_seconds=296.7
+2026-12-29 17:39:31,561 INFO epoch=1 train_batch=1200/1688 loss=0.8666 elapsed_seconds=322.4
+2026-12-29 17:39:58,365 INFO epoch=1 train_batch=1300/1688 loss=0.8466 elapsed_seconds=349.2
+2026-12-29 17:40:24,608 INFO epoch=1 train_batch=1400/1688 loss=0.8294 elapsed_seconds=375.5
+2026-12-29 17:40:51,956 INFO epoch=1 train_batch=1500/1688 loss=0.8132 elapsed_seconds=402.8
+2026-12-29 17:41:20,035 INFO epoch=1 train_batch=1600/1688 loss=0.7970 elapsed_seconds=430.9
+2026-12-29 17:41:44,106 INFO epoch=1 train_batch=1688/1688 loss=0.7839 elapsed_seconds=455.0
+2026-12-29 17:41:49,409 INFO validation_batch=100/188 samples=3200
+2026-12-29 17:41:53,967 INFO validation_batch=188/188 samples=6000
+2026-12-29 17:41:54,005 INFO epoch=1/5 train_loss=0.7839 val_loss=0.5155 val_accuracy=0.8015 val_macro_f1=0.8065 epoch_seconds=464.9 working_set_mb=241.4
+2026-12-29 17:41:54,049 INFO Saved new best validation checkpoint at epoch 1.
+2026-12-29 17:42:23,039 INFO epoch=2 train_batch=100/1688 loss=0.5503 elapsed_seconds=29.0
+2026-12-29 17:42:51,306 INFO epoch=2 train_batch=200/1688 loss=0.5292 elapsed_seconds=57.3
+2026-12-29 17:43:18,799 INFO epoch=2 train_batch=300/1688 loss=0.5336 elapsed_seconds=84.7
+2026-12-29 17:43:48,934 INFO epoch=2 train_batch=400/1688 loss=0.5271 elapsed_seconds=114.9
+2026-12-29 17:44:18,074 INFO epoch=2 train_batch=500/1688 loss=0.5224 elapsed_seconds=144.0
+2026-12-29 17:44:47,229 INFO epoch=2 train_batch=600/1688 loss=0.5221 elapsed_seconds=173.2
+2026-12-29 17:45:16,742 INFO epoch=2 train_batch=700/1688 loss=0.5202 elapsed_seconds=202.7
+2026-12-29 17:45:46,246 INFO epoch=2 train_batch=800/1688 loss=0.5197 elapsed_seconds=232.2
+2026-12-29 17:46:15,991 INFO epoch=2 train_batch=900/1688 loss=0.5177 elapsed_seconds=261.9
+2026-12-29 17:46:45,673 INFO epoch=2 train_batch=1000/1688 loss=0.5178 elapsed_seconds=291.6
+2026-12-29 17:47:15,546 INFO epoch=2 train_batch=1100/1688 loss=0.5139 elapsed_seconds=321.5
+2026-12-29 17:47:42,547 INFO epoch=2 train_batch=1200/1688 loss=0.5111 elapsed_seconds=348.5
+2026-12-29 17:48:07,575 INFO epoch=2 train_batch=1300/1688 loss=0.5074 elapsed_seconds=373.5
+2026-12-29 17:48:32,114 INFO epoch=2 train_batch=1400/1688 loss=0.5069 elapsed_seconds=398.1
+2026-12-29 17:48:56,841 INFO epoch=2 train_batch=1500/1688 loss=0.5052 elapsed_seconds=422.8
+2026-12-29 17:49:21,509 INFO epoch=2 train_batch=1600/1688 loss=0.5003 elapsed_seconds=447.5
+2026-12-29 17:49:42,948 INFO epoch=2 train_batch=1688/1688 loss=0.4981 elapsed_seconds=468.9
+2026-12-29 17:49:47,274 INFO validation_batch=100/188 samples=3200
+2026-12-29 17:49:51,127 INFO validation_batch=188/188 samples=6000
+2026-12-29 17:49:51,129 INFO epoch=2/5 train_loss=0.4981 val_loss=0.5252 val_accuracy=0.8148 val_macro_f1=0.8011 epoch_seconds=477.1 working_set_mb=365.1
+2026-12-29 17:50:14,873 INFO epoch=3 train_batch=100/1688 loss=0.4507 elapsed_seconds=23.7
+2026-12-29 17:50:39,062 INFO epoch=3 train_batch=200/1688 loss=0.4490 elapsed_seconds=47.9
+2026-12-29 17:51:03,095 INFO epoch=3 train_batch=300/1688 loss=0.4443 elapsed_seconds=72.0
+2026-12-29 17:51:28,136 INFO epoch=3 train_batch=400/1688 loss=0.4400 elapsed_seconds=97.0
+2026-12-29 17:51:52,718 INFO epoch=3 train_batch=500/1688 loss=0.4440 elapsed_seconds=121.6
+2026-12-29 17:52:17,413 INFO epoch=3 train_batch=600/1688 loss=0.4369 elapsed_seconds=146.3
+2026-12-29 17:52:42,203 INFO epoch=3 train_batch=700/1688 loss=0.4339 elapsed_seconds=171.1
+2026-12-29 17:53:06,854 INFO epoch=3 train_batch=800/1688 loss=0.4355 elapsed_seconds=195.7
+2026-12-29 17:53:31,654 INFO epoch=3 train_batch=900/1688 loss=0.4358 elapsed_seconds=220.5
+2026-12-29 17:53:56,354 INFO epoch=3 train_batch=1000/1688 loss=0.4324 elapsed_seconds=245.2
+2026-12-29 17:54:20,916 INFO epoch=3 train_batch=1100/1688 loss=0.4308 elapsed_seconds=269.8
+2026-12-29 17:54:45,728 INFO epoch=3 train_batch=1200/1688 loss=0.4280 elapsed_seconds=294.6
+2026-12-29 17:55:11,001 INFO epoch=3 train_batch=1300/1688 loss=0.4258 elapsed_seconds=319.9
+2026-12-29 17:55:35,837 INFO epoch=3 train_batch=1400/1688 loss=0.4238 elapsed_seconds=344.7
+2026-12-29 17:56:00,663 INFO epoch=3 train_batch=1500/1688 loss=0.4221 elapsed_seconds=369.5
+2026-12-29 17:56:26,264 INFO epoch=3 train_batch=1600/1688 loss=0.4216 elapsed_seconds=395.1
+2026-12-29 17:56:48,199 INFO epoch=3 train_batch=1688/1688 loss=0.4204 elapsed_seconds=417.1
+2026-12-29 17:56:52,748 INFO validation_batch=100/188 samples=3200
+2026-12-29 17:56:56,609 INFO validation_batch=188/188 samples=6000
+2026-12-29 17:56:56,611 INFO epoch=3/5 train_loss=0.4204 val_loss=0.3635 val_accuracy=0.8637 val_macro_f1=0.8586 epoch_seconds=425.5 working_set_mb=226.8
+2026-12-29 17:56:56,644 INFO Saved new best validation checkpoint at epoch 3.
+2026-12-29 17:57:21,483 INFO epoch=4 train_batch=100/1688 loss=0.3811 elapsed_seconds=24.8
+2026-12-29 17:57:46,675 INFO epoch=4 train_batch=200/1688 loss=0.3886 elapsed_seconds=50.0
+2026-12-29 17:58:12,523 INFO epoch=4 train_batch=300/1688 loss=0.3924 elapsed_seconds=75.9
+2026-12-29 17:58:37,213 INFO epoch=4 train_batch=400/1688 loss=0.3961 elapsed_seconds=100.6
+2026-12-29 17:59:02,040 INFO epoch=4 train_batch=500/1688 loss=0.3887 elapsed_seconds=125.4
+2026-12-29 17:59:27,066 INFO epoch=4 train_batch=600/1688 loss=0.3887 elapsed_seconds=150.4
+2026-12-29 17:59:52,236 INFO epoch=4 train_batch=700/1688 loss=0.3910 elapsed_seconds=175.6
+2026-12-29 18:00:17,778 INFO epoch=4 train_batch=800/1688 loss=0.3902 elapsed_seconds=201.1
+2026-12-29 18:00:44,010 INFO epoch=4 train_batch=900/1688 loss=0.3909 elapsed_seconds=227.4
+2026-12-29 18:01:10,502 INFO epoch=4 train_batch=1000/1688 loss=0.3855 elapsed_seconds=253.9
+2026-12-29 18:01:36,885 INFO epoch=4 train_batch=1100/1688 loss=0.3848 elapsed_seconds=280.2
+2026-12-29 18:02:02,983 INFO epoch=4 train_batch=1200/1688 loss=0.3849 elapsed_seconds=306.3
+2026-12-29 18:02:29,395 INFO epoch=4 train_batch=1300/1688 loss=0.3835 elapsed_seconds=332.8
+2026-12-29 18:02:55,794 INFO epoch=4 train_batch=1400/1688 loss=0.3843 elapsed_seconds=359.1
+2026-12-29 18:03:22,008 INFO epoch=4 train_batch=1500/1688 loss=0.3825 elapsed_seconds=385.4
+2026-12-29 18:03:46,995 INFO epoch=4 train_batch=1600/1688 loss=0.3806 elapsed_seconds=410.3
+2026-12-29 18:04:08,921 INFO epoch=4 train_batch=1688/1688 loss=0.3801 elapsed_seconds=432.3
+2026-12-29 18:04:13,408 INFO validation_batch=100/188 samples=3200
+2026-12-29 18:04:17,355 INFO validation_batch=188/188 samples=6000
+2026-12-29 18:04:17,356 INFO epoch=4/5 train_loss=0.3801 val_loss=0.3422 val_accuracy=0.8757 val_macro_f1=0.8758 epoch_seconds=440.7 working_set_mb=265.3
+2026-12-29 18:04:17,414 INFO Saved new best validation checkpoint at epoch 4.
+2026-12-29 18:04:41,712 INFO epoch=5 train_batch=100/1688 loss=0.3661 elapsed_seconds=24.3
+2026-12-29 18:05:06,733 INFO epoch=5 train_batch=200/1688 loss=0.3528 elapsed_seconds=49.3
+2026-12-29 18:05:31,512 INFO epoch=5 train_batch=300/1688 loss=0.3551 elapsed_seconds=74.1
+2026-12-29 18:05:56,371 INFO epoch=5 train_batch=400/1688 loss=0.3532 elapsed_seconds=99.0
+2026-12-29 18:06:21,361 INFO epoch=5 train_batch=500/1688 loss=0.3534 elapsed_seconds=123.9
+2026-12-29 18:06:46,054 INFO epoch=5 train_batch=600/1688 loss=0.3536 elapsed_seconds=148.6
+2026-12-29 18:07:10,986 INFO epoch=5 train_batch=700/1688 loss=0.3555 elapsed_seconds=173.6
+2026-12-29 18:07:35,856 INFO epoch=5 train_batch=800/1688 loss=0.3580 elapsed_seconds=198.4
+2026-12-29 18:08:01,186 INFO epoch=5 train_batch=900/1688 loss=0.3596 elapsed_seconds=223.8
+2026-12-29 18:08:26,422 INFO epoch=5 train_batch=1000/1688 loss=0.3550 elapsed_seconds=249.0
+2026-12-29 18:08:51,336 INFO epoch=5 train_batch=1100/1688 loss=0.3551 elapsed_seconds=273.9
+2026-12-29 18:09:16,864 INFO epoch=5 train_batch=1200/1688 loss=0.3572 elapsed_seconds=299.4
+2026-12-29 18:09:41,986 INFO epoch=5 train_batch=1300/1688 loss=0.3573 elapsed_seconds=324.6
+2026-12-29 18:10:06,634 INFO epoch=5 train_batch=1400/1688 loss=0.3585 elapsed_seconds=349.2
+2026-12-29 18:10:31,002 INFO epoch=5 train_batch=1500/1688 loss=0.3577 elapsed_seconds=373.6
+2026-12-29 18:10:56,043 INFO epoch=5 train_batch=1600/1688 loss=0.3575 elapsed_seconds=398.6
+2026-12-29 18:11:17,503 INFO epoch=5 train_batch=1688/1688 loss=0.3566 elapsed_seconds=420.1
+2026-12-29 18:11:22,025 INFO validation_batch=100/188 samples=3200
+2026-12-29 18:11:26,311 INFO validation_batch=188/188 samples=6000
+2026-12-29 18:11:26,314 INFO epoch=5/5 train_loss=0.3566 val_loss=0.3802 val_accuracy=0.8600 val_macro_f1=0.8570 epoch_seconds=428.9 working_set_mb=303.8
+2026-12-29 18:11:30,896 INFO test_batch=100/313 samples=3200
+2026-12-29 18:11:35,151 INFO test_batch=200/313 samples=6400
+2026-12-29 18:11:39,291 INFO test_batch=300/313 samples=9600
+2026-12-29 18:11:39,836 INFO test_batch=313/313 samples=10000
+2026-12-29 18:11:39,837 INFO Preparing 100 test images for CPU inference timing.
+2026-12-29 18:11:40,089 INFO inference_timed=25/100
+2026-12-29 18:11:40,245 INFO inference_timed=50/100
+2026-12-29 18:11:40,397 INFO inference_timed=75/100
+2026-12-29 18:11:40,561 INFO inference_timed=100/100
+2026-12-29 18:11:40,566 INFO Completed run 20261229T120408Z-63c671ca; test_accuracy=0.8775 test_macro_f1=0.8779 checkpoint_bytes=9187915 inference_median_ms=5.229
+2026-12-29 18:11:40,566 INFO Results written to C:\Users\Rushikesh Kasane\CyberSOS\reports\mobilenetv2_fashion_mnist\runs\20261229T120408Z-63c671ca

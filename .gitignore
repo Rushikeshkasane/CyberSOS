@@ -1,12 +1,13 @@
-
 # Python runtime files
 __pycache__/
 *.py[cod]
+
+# Python environments
 venv/
 venv*/
 .venv/
+.venv*/
 .venv-ml/
-venv312/
 
 # Environment and secrets
 .env
@@ -31,10 +32,12 @@ backend/instance/jwt_secret.key
 .vscode/
 .idea/
 
-# Android build outputs
+# Android and Gradle generated files
 .gradle/
+**/.gradle/
 build/
 **/build/
+local.properties
 
 # Temporary and system files
 *.tmp
@@ -44,7 +47,6 @@ Thumbs.db
 ~$*
 
 # Keep required datasets and model artifacts in Git
-# Keep dataset folder structure
 !datasets/raw/.gitkeep
 !datasets/processed/.gitkeep
 

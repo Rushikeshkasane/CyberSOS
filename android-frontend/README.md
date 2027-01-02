@@ -12,10 +12,10 @@ From the project root, install the dependency once:
 python -m pip install -r requirements.txt
 ```
 
-Then start Flask with this PowerShell command:
+Then start Flask on loopback with this PowerShell command:
 
 ```powershell
-python -m flask --app backend.app run --host=0.0.0.0 --port=5000
+python -m flask --app backend.app run --host=127.0.0.1 --port=5000
 ```
 
 The Android app sends `POST /analyze` with `{"message":"..."}`. Successful
@@ -23,18 +23,28 @@ responses contain `status`, `risk_level`, `message`, `reasons`,
 `recommended_action`, and `received_text`. Empty or malformed requests receive
 HTTP 400.
 
-The default Android emulator URL is `http://10.0.2.2:5000`. For a physical
-device, set `CYBERSOS_API_BASE_URL` to the development computer's LAN address
-when building, for example:
+The debug build defaults to `http://127.0.0.1:5000`, which works on a physical
+device when ADB reverse forwarding is active:
 
 ```powershell
-.\gradlew.bat assembleDebug -PCYBERSOS_API_BASE_URL=http://192.168.1.10:5000
+adb reverse tcp:5000 tcp:5000
+adb reverse --list
 ```
 
-The development computer's firewall must allow inbound port 5000. The Flask
-server must listen on `0.0.0.0` for LAN access; the command above does so.
-Cleartext HTTP is enabled only in debug builds. Configure an HTTPS URL for
-release builds.
+For an Android emulator, override the base URL with `http://10.0.2.2:5000`:
+
+```powershell
+.\gradlew.bat assembleDebug -PCYBERSOS_API_BASE_URL=http://10.0.2.2:5000
+```
+
+For a physical device without ADB reverse, use the development computer's LAN
+address and start Flask with `--host=0.0.0.0`; allow port 5000 through the
+firewall only on a trusted network. Cleartext HTTP is enabled only in debug
+builds. Configure an HTTPS URL for release builds.
+
+The backend does not currently implement `/login` or `/register`; those
+requests return HTTP 404 with a JSON `endpoint_not_implemented` error. Analysis
+endpoints do not require authentication.
 
 Login and registration use `POST /api/auth/login` and
 `POST /api/auth/register`. A successful login token is encrypted with an

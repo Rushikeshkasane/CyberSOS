@@ -13,6 +13,101 @@ import com.example.cybersos.security.manual.withBackendUnavailable
 class AnalysisApiTest {
 
     @Test
+    fun analyzeUrlSendsRequestAndParsesPhishingResponse() {
+        var requestedPath: String? = null
+        var requestedBody: String? = null
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { path, body ->
+                requestedPath = path
+                requestedBody = body
+                ApiHttpResponse(
+                    200,
+                    """
+                    {
+                      "success": true,
+                      "url": "http://suspicious-example.test",
+                      "predicted_class": "phishing",
+                      "model_score": 0.95,
+                      "warning": "Potential phishing indicators detected.",
+                      "disclaimer": "Do not enter credentials or financial information."
+                    }
+                    """.trimIndent()
+                )
+            }
+        )
+
+        val result = api.analyzeUrl("  http://suspicious-example.test  ")
+
+        assertEquals("/api/analyze-url/", requestedPath)
+        assertEquals("http://suspicious-example.test", JSONObject(requestedBody!!).getString("url"))
+        assertEquals("phishing", result.predictedClass)
+        assertEquals(0.95, result.modelScore, 0.001)
+        assertTrue(result.warning.contains("phishing"))
+    }
+
+    @Test
+    fun analyzeUrlParsesLegitimateResponseAndRejectsInvalidInput() {
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { _, _ ->
+                ApiHttpResponse(
+                    200,
+                    """
+                    {
+                      "success": true,
+                      "url": "https://example.com",
+                      "predicted_class": "legitimate",
+                      "model_score": 0.85,
+                      "warning": "No phishing indicators were detected.",
+                      "disclaimer": "This is not a safety guarantee."
+                    }
+                    """.trimIndent()
+                )
+            }
+        )
+
+        assertEquals("legitimate", api.analyzeUrl("https://example.com").predictedClass)
+
+        val emptyInput = try {
+            api.analyzeUrl("  ")
+            throw AssertionError("Expected empty URL rejection.")
+        } catch (expected: IllegalArgumentException) {
+            expected
+        }
+        assertTrue(emptyInput.message!!.contains("empty"))
+    }
+
+    @Test
+    fun analyzeUrlRejectsMalformedAndBackendErrorResponses() {
+        val malformedApi = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { _, _ -> ApiHttpResponse(200, "{not json}") }
+        )
+        val malformed = try {
+            malformedApi.analyzeUrl("https://example.com")
+            throw AssertionError("Expected malformed URL response failure.")
+        } catch (expected: InvalidAnalysisResponseException) {
+            expected
+        }
+        assertTrue(malformed.message!!.contains("JSON"))
+
+        val backendApi = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { _, _ ->
+                ApiHttpResponse(503, """{"success":false,"message":"URL analysis is temporarily unavailable."}""")
+            }
+        )
+        val backendError = try {
+            backendApi.analyzeUrl("https://example.com")
+            throw AssertionError("Expected backend URL error.")
+        } catch (expected: BackendApiException) {
+            expected
+        }
+        assertEquals(503, backendError.responseCode)
+        assertTrue(backendError.message!!.contains("temporarily unavailable"))
+    }
+    @Test
     fun parsesAnalysisFieldsAndIgnoresUnknownFields() {
         val result = AnalysisResponseParser.parse(
             """
@@ -66,6 +161,76 @@ class AnalysisApiTest {
         assertEquals("Stay cautious.", result.recommendedAction)
         assertEquals("Hello", result.receivedText)
         assertTrue(result.reasons.isEmpty())
+    }
+
+    @Test
+    fun analyzeMarathiSendsUnicodeMessageAndParsesModelFields() {
+        var requestedPath: String? = null
+        var requestedBody: String? = null
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { path, body ->
+                requestedPath = path
+                requestedBody = body
+                ApiHttpResponse(
+                    200,
+                    """
+                    {
+                      "success": true,
+                      "language": "Marathi",
+                      "prediction": "SPAM",
+                      "classification_type": "binary_spam_detection",
+                      "risk_level": "MEDIUM",
+                      "reasons": [],
+                      "recommended_action": "Verify this request independently.",
+                      "model_name": "marathi_advanced_v3",
+                      "message": "The experimental Marathi model classified this message as SPAM.",
+                      "received_text": "तुमचे खाते बंद होईल."
+                    }
+                    """.trimIndent()
+                )
+            }
+        )
+
+        val result = api.analyzeMarathi("  तुमचे खाते बंद होईल.  ")
+
+        assertEquals("/api/predict-marathi", requestedPath)
+        assertEquals("तुमचे खाते बंद होईल.", JSONObject(requestedBody!!).getString("message"))
+        assertEquals("SPAM", result.prediction)
+        assertEquals("MEDIUM", result.riskLevel)
+        assertEquals("binary_spam_detection", result.classificationType)
+        assertEquals("marathi_advanced_v3", result.modelName)
+        assertEquals("Verify this request independently.", result.recommendedAction)
+        assertEquals("तुमचे खाते बंद होईल.", result.receivedText)
+    }
+
+    @Test
+    fun analyzeMarathiRejectsMalformedResponseAndEmptyInput() {
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { _, _ ->
+                ApiHttpResponse(
+                    200,
+                    """{"success":true,"language":"Marathi","prediction":"SCAM"}"""
+                )
+            }
+        )
+
+        val emptyInput = try {
+            api.analyzeMarathi("  ")
+            throw AssertionError("Expected empty input rejection.")
+        } catch (expected: IllegalArgumentException) {
+            expected
+        }
+        assertTrue(emptyInput.message!!.contains("empty"))
+
+        val invalidResponse = try {
+            api.analyzeMarathi("संदेश")
+            throw AssertionError("Expected invalid Marathi response rejection.")
+        } catch (expected: InvalidAnalysisResponseException) {
+            expected
+        }
+        assertTrue(invalidResponse.message!!.isNotBlank())
     }
 
     @Test

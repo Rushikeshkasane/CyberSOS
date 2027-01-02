@@ -20,7 +20,10 @@ internal data class AnalysisResult(
     val receivedText: String,
     val analysisStatus: String?,
     val analysisSource: String?,
-    val localThreatResult: ThreatResult? = null
+    val localThreatResult: ThreatResult? = null,
+    val prediction: String? = null,
+    val classificationType: String? = null,
+    val modelName: String? = null
 )
 
 internal data class ApiHttpResponse(
@@ -44,12 +47,16 @@ internal data class QrAnalysisApiResponse(
 )
 
 internal data class UrlAnalysisApiResponse(
-    val url: String,
+    val submittedUrl: String,
     val predictedClass: String,
     val modelScore: Double,
     val warning: String,
     val disclaimer: String
-)
+) {
+    // Backward compatibility for existing callers using .url
+    val url: String
+        get() = submittedUrl
+}
 
 internal enum class BackendFailureKind {
     NETWORK,
@@ -129,6 +136,40 @@ internal class AnalysisApi(
         }
 
         return AnalysisResponseParser.parse(
+            response.body,
+            normalizedMessage
+        )
+    }
+
+    fun analyzeMarathi(message: String): AnalysisResult {
+        val normalizedMessage = message.trim()
+
+        require(normalizedMessage.isNotEmpty()) {
+            "Message cannot be empty."
+        }
+
+        require(normalizedMessage.length <= MAX_MESSAGE_LENGTH) {
+            "Message cannot be longer than $MAX_MESSAGE_LENGTH characters."
+        }
+
+        val requestBody = JSONObject()
+            .put("message", normalizedMessage)
+            .toString()
+
+        val response = transport.post(
+            "/api/predict-marathi",
+            requestBody
+        )
+
+        if (response.statusCode !in 200..299) {
+            throw BackendApiException(
+                response.statusCode,
+                AnalysisResponseParser.errorMessage(response.body)
+                    ?: "The Marathi analyzer returned HTTP ${response.statusCode}."
+            )
+        }
+
+        return AnalysisResponseParser.parseMarathi(
             response.body,
             normalizedMessage
         )
@@ -283,7 +324,7 @@ internal class AnalysisApi(
         }
 
         return UrlAnalysisApiResponse(
-            url = returnedUrl,
+            submittedUrl = returnedUrl,
             predictedClass = predictedClass,
             modelScore = modelScore,
             warning = requiredString(json, "warning"),
@@ -477,6 +518,107 @@ internal class UrlConnectionAnalysisTransport(
 
 internal object AnalysisResponseParser {
 
+    fun parseMarathi(
+        body: String,
+        submittedMessage: String
+    ): AnalysisResult {
+        val json = try {
+            JSONObject(body)
+        } catch (error: JSONException) {
+            throw InvalidAnalysisResponseException(
+                "Response was not a JSON object.",
+                error
+            )
+        }
+
+        if (json.opt("success") != true) {
+            throw InvalidAnalysisResponseException(
+                "Marathi analysis was not successful."
+            )
+        }
+
+        if (
+            !requiredString(json, "language")
+                .equals("Marathi", ignoreCase = true)
+        ) {
+            throw InvalidAnalysisResponseException(
+                "Response language was not Marathi."
+            )
+        }
+
+        val prediction = requiredString(
+            json,
+            "prediction"
+        ).uppercase(Locale.ROOT)
+
+        if (prediction !in setOf("HAM", "SPAM")) {
+            throw InvalidAnalysisResponseException(
+                "Unknown Marathi model prediction."
+            )
+        }
+
+        val classificationType = requiredString(
+            json,
+            "classification_type"
+        )
+
+        if (classificationType != "binary_spam_detection") {
+            throw InvalidAnalysisResponseException(
+                "Unknown Marathi classification type."
+            )
+        }
+
+        val modelName = requiredString(json, "model_name")
+
+        val riskLevel = requiredString(
+            json,
+            "risk_level"
+        ).uppercase(Locale.ROOT)
+
+        if (riskLevel !in setOf("HIGH", "MEDIUM", "LOW")) {
+            throw InvalidAnalysisResponseException(
+                "Unknown risk level."
+            )
+        }
+
+        val reasonsValue = json.opt("reasons")
+
+        if (reasonsValue !is JSONArray) {
+            throw InvalidAnalysisResponseException(
+                "Reasons were malformed."
+            )
+        }
+
+        val reasons = (0 until reasonsValue.length()).map { index ->
+            val reason = reasonsValue.opt(index)
+
+            if (reason !is String || reason.isBlank()) {
+                throw InvalidAnalysisResponseException(
+                    "A reason was malformed."
+                )
+            }
+
+            reason.trim()
+        }
+
+        return AnalysisResult(
+            riskLevel = riskLevel,
+            assessment = requiredString(json, "message"),
+            reasons = reasons,
+            recommendedAction = requiredString(
+                json,
+                "recommended_action"
+            ),
+            receivedText = optionalString(json, "received_text")
+                ?: submittedMessage,
+            analysisStatus = "Experimental Marathi spam/ham classification",
+            analysisSource = null,
+            prediction = prediction,
+            classificationType = classificationType,
+            modelName = modelName
+        )
+    }
+
     fun parse(
         body: String,
         submittedMessage: String
@@ -530,6 +672,7 @@ internal object AnalysisResponseParser {
 
         return AnalysisResult(
             riskLevel = riskLevel,
+
             assessment = optionalString(json, "message")
                 ?: optionalString(json, "user_message")
                 ?: "The analyzer completed without returning a summary.",
