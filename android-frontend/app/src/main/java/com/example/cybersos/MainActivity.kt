@@ -23,6 +23,7 @@ import java.util.Locale
 class MainActivity : AppCompatActivity() {
 
     private val navigationGuard = QrNavigationGuard()
+    private var latestAnalysisRequestId = 0L
     private lateinit var etMessage: EditText
     private lateinit var btnAnalyze: Button
     private lateinit var btnAnalyzeMarathi: Button
@@ -110,6 +111,7 @@ class MainActivity : AppCompatActivity() {
                 before: Int,
                 count: Int
             ) {
+                latestAnalysisRequestId++
                 updateCharacterCount(tvCount, s?.length ?: 0)
                 resetResultState(tvOriginalMessage, tvToggleOriginal)
             }
@@ -133,6 +135,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         btnClear.setOnClickListener {
+            latestAnalysisRequestId++
             etMessage.text.clear()
             etMessage.error = null
             resetResultState(tvOriginalMessage, tvToggleOriginal)
@@ -163,17 +166,33 @@ class MainActivity : AppCompatActivity() {
             tvError.visibility = View.GONE
             setLoadingState(true)
             hideKeyboard()
+            val requestId = ++latestAnalysisRequestId
+            val endpoint = if (asMarathi) "/api/predict-marathi" else "/api/analyze-hybrid"
+            Log.d(TAG, "Analysis request $requestId: POST $endpoint")
 
             Thread({
                 try {
                     val api = AnalysisApi(BuildConfig.API_BASE_URL)
+                    Log.d(
+                        TAG,
+                        "Analysis $requestId: submission entered endpoint=$endpoint " +
+                            "base=${BuildConfig.API_BASE_URL}"
+                    )
                     val analysis = if (asMarathi) {
                         api.analyzeMarathi(userMessage)
                     } else {
-                        api.analyze(userMessage)
+                        Log.d(TAG, "Analysis $requestId: response parser entered")
+                        api.analyzeHybrid(userMessage)
                     }
 
                     runOnUiThread {
+                        if (requestId != latestAnalysisRequestId) return@runOnUiThread
+                        Log.d(
+                            TAG,
+                            "Analysis response $requestId: http=${analysis.httpStatusCode} " +
+                                "prediction=${analysis.prediction} risk=${analysis.riskLevel} " +
+                                "classification=${analysis.classificationType} parsing=success"
+                        )
                         showAnalysis(
                             analysis = analysis,
                             tvRiskLevel = tvRiskLevel,
@@ -189,21 +208,41 @@ class MainActivity : AppCompatActivity() {
                         )
                     }
                 } catch (e: BackendApiException) {
-                    Log.w(TAG, "Analyzer returned HTTP ${e.responseCode}")
+                    Log.w(
+                        TAG,
+                        "Analysis $requestId: failed with HTTP ${e.responseCode}; parsing=failed"
+                    )
                     runOnUiThread {
+                        if (requestId != latestAnalysisRequestId) return@runOnUiThread
                         showError(e.message ?: getString(R.string.error_request_failed))
                     }
                 } catch (e: InvalidAnalysisResponseException) {
                     Log.e(TAG, "Analyzer returned an invalid response", e)
-                    runOnUiThread { showError(R.string.error_invalid_response) }
+                    runOnUiThread {
+                        if (requestId != latestAnalysisRequestId) return@runOnUiThread
+                        showError(R.string.error_invalid_response)
+                    }
                 } catch (e: IOException) {
-                    Log.e(TAG, "Could not reach the analyzer", e)
-                    runOnUiThread { showError(R.string.error_connection_failed) }
+                    Log.e(
+                        TAG,
+                        "Analysis $requestId: request exception type=${e.javaClass.simpleName} " +
+                            "message=${e.message}",
+                        e
+                    )
+                    runOnUiThread {
+                        if (requestId != latestAnalysisRequestId) return@runOnUiThread
+                        showError(R.string.error_connection_failed)
+                    }
                 } catch (e: Exception) {
                     Log.e(TAG, "Unexpected analysis request failure", e)
-                    runOnUiThread { showError(R.string.error_request_failed) }
+                    runOnUiThread {
+                        if (requestId != latestAnalysisRequestId) return@runOnUiThread
+                        showError(R.string.error_request_failed)
+                    }
                 } finally {
-                    runOnUiThread { setLoadingState(false) }
+                    runOnUiThread {
+                        if (requestId == latestAnalysisRequestId) setLoadingState(false)
+                    }
                 }
             }, "CyberSOS-analysis").start()
         }
@@ -272,6 +311,15 @@ class MainActivity : AppCompatActivity() {
             },
             analysis.modelName?.let {
                 getString(R.string.model_name_format, it)
+            },
+            analysis.secondaryPrediction?.let {
+                getString(R.string.prediction_format, "Secondary SMS: $it")
+            },
+            analysis.secondaryStatus?.let {
+                "Secondary status: $it"
+            },
+            analysis.secondarySpamScore?.let {
+                "Secondary SMS score: ${String.format(Locale.ROOT, "%.1f%%", it * 100.0)}"
             }
         )
         tvAnalysisMeta.text = metadata.joinToString(" \u00b7 ")

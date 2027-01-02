@@ -7,6 +7,7 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Locale
+import android.util.Log
 
 internal data class AnalysisResult(
     val riskLevel: String,
@@ -18,10 +19,21 @@ internal data class AnalysisResult(
     val analysisSource: String?,
     val prediction: String? = null,
     val classificationType: String? = null,
-    val modelName: String? = null
+    val modelName: String? = null,
+    val modelScores: Map<String, Double>? = null,
+    val secondaryPrediction: String? = null,
+    val secondarySpamScore: Double? = null,
+    val secondaryStatus: String? = null,
+    val requestId: String? = null,
+    val responseRequestId: String? = null,
+    val httpStatusCode: Int? = null
 )
 
-internal data class ApiHttpResponse(val statusCode: Int, val body: String)
+internal data class ApiHttpResponse(
+    val statusCode: Int,
+    val body: String,
+    val requestId: String? = null
+)
 
 internal fun interface AnalysisTransport {
     @Throws(IOException::class)
@@ -67,6 +79,33 @@ internal class AnalysisApi(
             )
         }
         return AnalysisResponseParser.parse(response.body, normalizedMessage)
+    }
+    fun analyzeHybrid(message: String): AnalysisResult {
+        val normalizedMessage = message.trim()
+
+        require(normalizedMessage.isNotEmpty()) {
+            "Message cannot be empty."
+        }
+        require(normalizedMessage.length <= MAX_MESSAGE_LENGTH) {
+            "Message cannot be longer than $MAX_MESSAGE_LENGTH characters."
+        }
+
+        val requestBody = JSONObject()
+            .put("message", normalizedMessage)
+            .toString()
+
+        val response = transport.post("/api/analyze-hybrid", requestBody)
+
+        if (response.statusCode !in 200..299) {
+            throw BackendApiException(
+                response.statusCode,
+                AnalysisResponseParser.errorMessage(response.body)
+                    ?: "The hybrid analyzer returned HTTP ${response.statusCode}."
+            )
+        }
+
+        val parsed = AnalysisResponseParser.parse(response.body, normalizedMessage)
+        return parsed.copy(httpStatusCode = response.statusCode)
     }
 
     fun analyzeMarathi(message: String): AnalysisResult {
@@ -228,9 +267,13 @@ internal class UrlConnectionAnalysisTransport(
     private val baseUrl: String
 ) : AnalysisTransport {
     override fun post(path: String, body: String): ApiHttpResponse {
-        val connection = URL("${baseUrl.trimEnd('/')}/${
-            path.trimStart('/')
-        }").openConnection() as HttpURLConnection
+        val resolvedUrl = URL("${baseUrl.trimEnd('/')}/${path.trimStart('/')}")
+        Log.d(
+            "CyberSOS",
+            "HTTP request starting endpoint=$path host=${resolvedUrl.host} " +
+                "port=${resolvedUrl.port}"
+        )
+        val connection = resolvedUrl.openConnection() as HttpURLConnection
         try {
             connection.requestMethod = "POST"
             connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
@@ -243,6 +286,10 @@ internal class UrlConnectionAnalysisTransport(
             }
 
             val statusCode = connection.responseCode
+            Log.d(
+                "CyberSOS",
+                "HTTP response received endpoint=$path http=$statusCode"
+            )
             val responseStream = if (statusCode in 200..299) {
                 connection.inputStream
             } else {
@@ -252,6 +299,15 @@ internal class UrlConnectionAnalysisTransport(
                 it.readText()
             } ?: ""
             return ApiHttpResponse(statusCode, responseBody)
+        } catch (error: IOException) {
+            Log.e(
+                "CyberSOS",
+                "HTTP request exception endpoint=$path host=${resolvedUrl.host} " +
+                    "port=${resolvedUrl.port} type=${error.javaClass.simpleName} " +
+                    "message=${error.message}",
+                error
+            )
+            throw error
         } finally {
             connection.disconnect()
         }
@@ -320,6 +376,14 @@ internal object AnalysisResponseParser {
             throw InvalidAnalysisResponseException("Response was not a JSON object.", e)
         }
 
+        val status = optionalString(json, "status")
+        if (status != null && status.equals("error", ignoreCase = true)) {
+            throw InvalidAnalysisResponseException(
+                optionalString(json, "message")
+                    ?: "The analyzer returned an error response."
+            )
+        }
+
         val riskLevel = requiredString(json, "risk_level").uppercase(Locale.ROOT)
         if (riskLevel !in setOf("HIGH", "MEDIUM", "LOW")) {
             throw InvalidAnalysisResponseException("Unknown risk level.")
@@ -351,7 +415,13 @@ internal object AnalysisResponseParser {
             receivedText = receivedText,
             analysisStatus = optionalString(json, "analysis_status")
                 ?: optionalString(json, "status"),
-            analysisSource = optionalString(json, "analysis_source")
+            analysisSource = optionalString(json, "analysis_source"),
+            prediction = optionalString(json, "prediction"),
+            classificationType = optionalString(json, "classification_type"),
+            modelName = optionalString(json, "model_name"),
+            secondaryPrediction = optionalString(json, "secondary_prediction"),
+            secondarySpamScore = (json.opt("secondary_spam_score") as? Number)?.toDouble(),
+            secondaryStatus = optionalString(json, "secondary_status")
         )
     }
 

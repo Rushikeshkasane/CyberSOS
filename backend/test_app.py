@@ -69,6 +69,80 @@ class AnalyzeApiTests(unittest.TestCase):
         self.assertEqual(empty_message.status_code, 400)
         self.assertEqual(non_string.status_code, 400)
 
+    def test_hybrid_contract_and_primary_result(self):
+        with patch(
+            "backend.app.generate_prediction",
+            return_value={
+                "predicted_class": 2,
+                "predicted_category": "Scam / Fraud",
+                "model_scores": {
+                    "Legitimate": 2.0,
+                    "General Spam": 8.0,
+                    "Scam / Fraud": 90.0,
+                },
+            },
+        ), patch(
+            "backend.app.sms_predictor",
+            FakePortablePredictor("ham", 0.02, 2),
+        ):
+            response = self.client.post(
+                "/api/analyze-hybrid",
+                json={"message": "Urgent: verify account and share OTP"},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        result = response.get_json()
+        self.assertEqual(result["status"], "success")
+        self.assertEqual(result["prediction"], "Scam / Fraud")
+        self.assertEqual(result["risk_level"], "HIGH")
+        self.assertEqual(result["classification_type"], "three_class_scam_detection")
+        self.assertEqual(result["secondary_status"], "available")
+        self.assertIn("model_scores", result)
+
+    def test_hybrid_secondary_unavailable_is_non_fatal(self):
+        with patch(
+            "backend.app.generate_prediction",
+            return_value={
+                "predicted_class": 0,
+                "predicted_category": "Legitimate",
+                "model_scores": {
+                    "Legitimate": 97.0,
+                    "General Spam": 2.0,
+                    "Scam / Fraud": 1.0,
+                },
+            },
+        ), patch(
+            "backend.app.sms_predictor.predict",
+            side_effect=RuntimeError("secondary unavailable"),
+        ):
+            response = self.client.post(
+                "/api/analyze-hybrid",
+                json={"message": "We are meeting for lunch tomorrow"},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        result = response.get_json()
+        self.assertEqual(result["prediction"], "Legitimate")
+        self.assertEqual(result["secondary_status"], "unavailable")
+        self.assertIsNone(result["secondary_prediction"])
+        self.assertTrue(
+            any("Secondary SMS model unavailable" in reason for reason in result["reasons"])
+        )
+
+    def test_hybrid_primary_failure_returns_503(self):
+        with patch(
+            "backend.app.generate_prediction",
+            side_effect=RuntimeError("primary unavailable"),
+        ):
+            response = self.client.post(
+                "/api/analyze-hybrid",
+                json={"message": "Please verify your account"},
+            )
+
+        self.assertEqual(response.status_code, 503)
+        result = response.get_json()
+        self.assertEqual(result["error"], "primary_model_unavailable")
+
 
 if __name__ == "__main__":
     unittest.main()

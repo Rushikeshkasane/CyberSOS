@@ -309,7 +309,7 @@ def is_valid_http_url(url):
 @app.errorhandler(405)
 def handle_method_not_allowed(error):
     path = request.path.rstrip("/")
-    if path in {"/api/analyze-sms", "/api/predict-marathi"}:
+    if path in {"/api/analyze-sms", "/api/analyze-hybrid", "/api/predict-marathi"}:
         return jsonify({
             "success": False,
             "error": "method_not_allowed",
@@ -630,6 +630,146 @@ def analyze_message():
         "matched_features": matched_features
     }), 200
 
+# =====================================================
+# HYBRID ANDROID MESSAGE ANALYSIS
+# Three-class primary + portable SMS secondary
+# =====================================================
+
+@app.route("/api/analyze-hybrid", methods=["POST"])
+def analyze_hybrid():
+
+    message, error = read_message()
+
+    if error is not None:
+        return error
+
+    # Primary classifier: three-class scam model
+    try:
+        primary_result = generate_prediction(
+            message,
+            three_class_model,
+            three_class_vectorizer
+        )
+    except Exception:
+        app.logger.exception(
+            "Hybrid analysis: three-class model inference failed."
+        )
+        return jsonify({
+            "status": "error",
+            "error": "primary_model_unavailable",
+            "message": (
+                "The primary scam classification service "
+                "is temporarily unavailable."
+            )
+        }), 503
+
+    predicted_category = primary_result["predicted_category"]
+
+    # Secondary classifier: portable binary SMS model
+    secondary_result = None
+
+    try:
+        secondary_result = sms_predictor.predict(message)
+    except Exception:
+        app.logger.exception(
+            "Hybrid analysis: secondary SMS model inference failed."
+        )
+
+    # Additional rule-based indicators
+    indicators = matched_indicators(message)
+
+    # Primary risk assessment
+    if predicted_category == "Scam / Fraud":
+        risk_level = "HIGH"
+    elif predicted_category == "General Spam":
+        risk_level = "MEDIUM"
+    else:
+        risk_level = "LOW"
+
+    # Escalate risk when independent warning indicators are present
+    if len(indicators) >= 2:
+        risk_level = "HIGH"
+    elif indicators and risk_level == "LOW":
+        risk_level = "MEDIUM"
+
+    reasons = [
+        f"Primary three-class model prediction: {predicted_category}.",
+        "Three-class model scores: "
+        + ", ".join(
+            f"{name}: {score:.2f}%"
+            for name, score in primary_result["model_scores"].items()
+        )
+    ]
+
+    reasons.extend(indicators)
+
+    if secondary_result is not None:
+        sms_label = secondary_result["label"]
+        spam_score = secondary_result["spam_score"]
+        matched_features = secondary_result["matched_features"]
+
+        reasons.append(
+            f"Secondary SMS model prediction: {sms_label}."
+        )
+        reasons.append(
+            f"Secondary SMS spam score: {spam_score:.1%}."
+        )
+
+        if matched_features == 0:
+            reasons.append(
+                "The secondary SMS model found no known features; "
+                "its prediction may be unreliable."
+            )
+        secondary_status = "available"
+    else:
+        secondary_status = "unavailable"
+        reasons.append(
+            "Secondary SMS model unavailable; "
+            "assessment uses the primary model and rule indicators."
+        )
+
+    reasons.append(
+        "Model scores are classification outputs, not guaranteed "
+        "probabilities of fraud or proof that a message is safe."
+    )
+
+    return jsonify({
+        "status": "success",
+        "analysis_status": (
+            "Three-class primary classification with "
+            "portable SMS secondary analysis"
+        ),
+        "analysis_source": "hybrid",
+        "message": (
+            f"The primary model classified this message as "
+            f"{predicted_category}. "
+            f"Final warning level: {risk_level}."
+        ),
+        "risk_level": risk_level,
+        "prediction": predicted_category,
+        "classification_type": "three_class_scam_detection",
+        "model_name": "three_class_model.joblib",
+        "model_scores": primary_result["model_scores"],
+        "secondary_prediction": (
+            secondary_result["label"]
+            if secondary_result is not None
+            else None
+        ),
+        "secondary_spam_score": (
+            secondary_result["spam_score"]
+            if secondary_result is not None
+            else None
+        ),
+        "secondary_model": (
+            secondary_result["model"]
+            if secondary_result is not None
+            else None
+        ),
+        "secondary_status": secondary_status,
+        "reasons": reasons,
+        "recommended_action": recommended_action(risk_level),
+        "received_text": message
+    }), 200
 
 # =====================================================
 # 10. THREE-CLASS SINGLE MESSAGE PREDICTION
@@ -823,10 +963,10 @@ def predict_scam_batch():
 # =====================================================
 
 if __name__ == "__main__":
-
     app.run(
-        host="127.0.0.1",
+        host="0.0.0.0",
         port=5000,
-        debug=False
+        debug=False,
+        use_reloader=False
     )
 

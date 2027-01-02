@@ -158,6 +158,111 @@ class AnalysisApiTest {
     }
 
     @Test
+    fun analyzeHybridSendsRequestAndMapsModelMetadata() {
+        var requestedPath: String? = null
+        var requestedBody: String? = null
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = AnalysisTransport { path, body ->
+                requestedPath = path
+                requestedBody = body
+                ApiHttpResponse(
+                    200,
+                    """
+                    {
+                      "status": "success",
+                      "analysis_status": "Hybrid analysis",
+                      "analysis_source": "hybrid",
+                      "message": "The primary model classified this message as Scam / Fraud.",
+                      "risk_level": "HIGH",
+                      "prediction": "Scam / Fraud",
+                      "classification_type": "three_class_scam_detection",
+                      "model_name": "three_class_model.joblib",
+                      "secondary_status": "available",
+                      "reasons": ["Urgency language"],
+                      "recommended_action": "Verify through an official channel.",
+                      "received_text": "Urgent OTP request"
+                    }
+                    """.trimIndent()
+                )
+            }
+        )
+
+        val result = api.analyzeHybrid("  Urgent OTP request  ")
+
+        assertEquals("/api/analyze-hybrid", requestedPath)
+        assertEquals("Urgent OTP request", JSONObject(requestedBody!!).getString("message"))
+        assertEquals("HIGH", result.riskLevel)
+        assertEquals("Scam / Fraud", result.prediction)
+        assertEquals("three_class_scam_detection", result.classificationType)
+        assertEquals("three_class_model.joblib", result.modelName)
+        assertEquals("hybrid", result.analysisSource)
+        assertEquals("Urgent OTP request", result.receivedText)
+    }
+
+    @Test
+    fun hybridLegitimateAndMediumAndMissingRiskCases() {
+        val legitimate = AnalysisResponseParser.parse(
+            """
+            {
+              "status": "success",
+              "prediction": "Legitimate",
+              "risk_level": "LOW",
+              "classification_type": "three_class_scam_detection",
+              "model_name": "three_class_model.joblib",
+              "reasons": ["Primary three-class model prediction: Legitimate."],
+              "recommended_action": "No strong warning was found."
+            }
+            """.trimIndent(),
+            "submitted"
+        )
+        assertEquals("Legitimate", legitimate.prediction)
+        assertEquals("LOW", legitimate.riskLevel)
+
+        val medium = AnalysisResponseParser.parse(
+            """
+            {
+              "status": "success",
+              "prediction": "General Spam",
+              "risk_level": "MEDIUM",
+              "classification_type": "three_class_scam_detection",
+              "model_name": "three_class_model.joblib",
+              "reasons": ["Spam indicators detected."]
+            }
+            """.trimIndent(),
+            "submitted"
+        )
+        assertEquals("General Spam", medium.prediction)
+        assertEquals("MEDIUM", medium.riskLevel)
+
+        val disagreement = AnalysisResponseParser.parse(
+            """
+            {
+              "status": "success",
+              "prediction": "Legitimate",
+              "risk_level": "LOW",
+              "secondary_prediction": "spam",
+              "secondary_spam_score": 0.80
+            }
+            """.trimIndent(),
+            "submitted"
+        )
+        assertEquals("LOW", disagreement.riskLevel)
+        assertEquals("spam", disagreement.secondaryPrediction)
+        assertEquals(0.80, disagreement.secondarySpamScore!!, 0.001)
+
+        try {
+            AnalysisResponseParser.parse(
+                """{"status":"success","prediction":"Legitimate"}""",
+                "submitted"
+            )
+            throw AssertionError("Expected missing risk_level failure.")
+        } catch (expected: InvalidAnalysisResponseException) {
+            assertTrue(expected.message!!.contains("risk_level"))
+        }
+    }
+
+    @Test
     fun analyzeMarathiSendsUnicodeMessageAndParsesModelFields() {
         var requestedPath: String? = null
         var requestedBody: String? = null
