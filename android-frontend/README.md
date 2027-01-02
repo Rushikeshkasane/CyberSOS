@@ -25,22 +25,23 @@ perform their scans and storage locally on-device and do not call backend
 endpoints.
 
 The debug build uses one generated `BuildConfig.API_BASE_URL` for every
-backend-connected feature. Its default physical-device URL is
-`http://<COMPUTER_LAN_IP>:5000/` for the current development machine. Update this
-address if the machine's LAN IP changes. For an emulator, override the Gradle
-property:
+backend-connected feature. The checked-in default,
+`http://10.0.2.2:5000/`, is for the Android emulator only. For a physical
+Android device, build with the development computer's current LAN IPv4 address:
 
 ```powershell
-.\gradlew.bat :app:assembleDebug -PCYBERSOS_API_BASE_URL=http://10.0.2.2:5000/
+.\gradlew.bat :app:assembleDebug -PCYBERSOS_API_BASE_URL=http://192.168.1.20:5000/
 ```
 
-For Android Studio's Run button, set or change `CYBERSOS_API_BASE_URL` in the
-project's `gradle.properties`, then Sync Project with Gradle Files and run the
-`app` configuration. Command-line `-P` overrides the project property. The
-development computer's firewall must allow inbound port 5000 and Flask must
-listen on `0.0.0.0` for phone access. Cleartext HTTP is permitted only by the
-debug manifest; release builds retain Android's default cleartext restriction
-and should use HTTPS.
+Replace the example address with the computer's actual LAN IP (find it with
+`ipconfig`). The phone and computer must be on a network that permits device-to-
+device connections. Flask must listen on `0.0.0.0`, and the computer firewall
+must allow inbound port 5000. For Android Studio's Run button, set
+`CYBERSOS_API_BASE_URL` in the project's `gradle.properties`, then sync Gradle
+and run the `app` configuration. Command-line `-P` overrides that property.
+For an emulator, use `http://10.0.2.2:5000/`. Cleartext HTTP is permitted only by
+the debug manifest; release builds retain Android's default cleartext
+restriction and should use HTTPS.
 
 Login and registration use `POST /api/auth/login` and
 `POST /api/auth/register`. A successful login token is encrypted with an

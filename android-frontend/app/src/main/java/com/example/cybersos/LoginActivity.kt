@@ -39,8 +39,10 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var tvRegisterLink: TextView
     private lateinit var tvMfaMethod: TextView
     private lateinit var btnPasskeyLogin: Button
+    private lateinit var tvPasskeyAvailability: TextView
     private lateinit var authRepository: AuthRepository
     private var selectedMfaChannel: String? = null
+    private var passkeyAvailable = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,19 +62,22 @@ class LoginActivity : AppCompatActivity() {
         tvRegisterLink = findViewById(R.id.tvRegisterLink)
         tvMfaMethod = findViewById(R.id.tvMfaMethod)
         btnPasskeyLogin = findViewById(R.id.btnPasskeyLogin)
+        tvPasskeyAvailability = findViewById(R.id.tvPasskeyAvailability)
 
         tvMfaMethod.setOnClickListener { chooseMfaMethod() }
-        btnPasskeyLogin.visibility = View.GONE
+        btnPasskeyLogin.isEnabled = false
         btnPasskeyLogin.setOnClickListener { performPasskeyLogin() }
         lifecycleScope.launch {
             try {
-                btnPasskeyLogin.visibility = if (authRepository.passkeyAvailability().available) {
-                    View.VISIBLE
-                } else {
-                    View.GONE
-                }
+                passkeyAvailable = authRepository.passkeyAvailability().available
+                btnPasskeyLogin.isEnabled = passkeyAvailable
+                tvPasskeyAvailability.setText(
+                    if (passkeyAvailable) R.string.auth_passkey_available
+                    else R.string.auth_passkey_unavailable
+                )
             } catch (error: Exception) {
-                Log.w(TAG, "Passkey sign-in is unavailable from the configured backend.", error)
+                Log.w(TAG, "Passkey sign-in availability could not be checked.", error)
+                tvPasskeyAvailability.setText(R.string.auth_passkey_check_failed)
             }
         }
 
@@ -446,7 +451,7 @@ class LoginActivity : AppCompatActivity() {
         etPassword.isEnabled = !isLoading
         tvRegisterLink.isEnabled = !isLoading
         tvMfaMethod.isEnabled = !isLoading
-        btnPasskeyLogin.isEnabled = !isLoading
+        btnPasskeyLogin.isEnabled = !isLoading && passkeyAvailable
     }
 
     private companion object {

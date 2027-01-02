@@ -33,6 +33,42 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tvRegistrationProgress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/auth_registration_progress"
+            android:textColor="@color/accent_cyan"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/layoutRegistrationProgress"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <View
+                android:id="@+id/viewEmailVerificationProgress"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@color/accent_cyan" />
+
+            <View
+                android:id="@+id/viewPhoneVerificationProgress"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:background="@color/card_border" />
+        </LinearLayout>
+
+        <TextView
             android:id="@+id/tvChallengeMessage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -5,6 +5,8 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.text.InputFilter
+import android.text.InputType
 import android.view.View
 import android.widget.Button
 import android.widget.ProgressBar
@@ -23,6 +25,10 @@ class AuthChallengeActivity : AppCompatActivity() {
     private lateinit var etCode: TextInputEditText
     private lateinit var tvTitle: TextView
     private lateinit var tvMessage: TextView
+    private lateinit var tvRegistrationProgress: TextView
+    private lateinit var layoutRegistrationProgress: View
+    private lateinit var viewEmailVerificationProgress: View
+    private lateinit var viewPhoneVerificationProgress: View
     private lateinit var tvTiming: TextView
     private lateinit var tvError: TextView
     private lateinit var btnVerify: Button
@@ -53,6 +59,10 @@ class AuthChallengeActivity : AppCompatActivity() {
         etCode = findViewById(R.id.etChallengeCode)
         tvTitle = findViewById(R.id.tvChallengeTitle)
         tvMessage = findViewById(R.id.tvChallengeMessage)
+        tvRegistrationProgress = findViewById(R.id.tvRegistrationProgress)
+        layoutRegistrationProgress = findViewById(R.id.layoutRegistrationProgress)
+        viewEmailVerificationProgress = findViewById(R.id.viewEmailVerificationProgress)
+        viewPhoneVerificationProgress = findViewById(R.id.viewPhoneVerificationProgress)
         tvTiming = findViewById(R.id.tvChallengeTiming)
         tvError = findViewById(R.id.tvChallengeError)
         btnVerify = findViewById(R.id.btnVerifyChallenge)
@@ -102,6 +112,19 @@ class AuthChallengeActivity : AppCompatActivity() {
     }
 
     private fun renderChallenge() {
+        val isRegistration = mode == MODE_REGISTRATION
+        tvRegistrationProgress.visibility = if (isRegistration) View.VISIBLE else View.GONE
+        layoutRegistrationProgress.visibility = if (isRegistration) View.VISIBLE else View.GONE
+        viewEmailVerificationProgress.setBackgroundColor(getColor(R.color.accent_cyan))
+        viewPhoneVerificationProgress.setBackgroundColor(
+            getColor(
+                if (isRegistration && channel == CHANNEL_SMS) {
+                    R.color.accent_cyan
+                } else {
+                    R.color.card_border
+                }
+            )
+        )
         tvTitle.text = when (mode) {
             MODE_MFA -> getString(R.string.auth_mfa_challenge_title)
             MODE_REGISTRATION -> getString(
@@ -111,12 +134,49 @@ class AuthChallengeActivity : AppCompatActivity() {
             MODE_LEGACY -> getString(R.string.auth_challenge_title)
             else -> getString(R.string.auth_challenge_title)
         }
-        tvMessage.text = when (channel) {
-            CHANNEL_SMS -> getString(R.string.auth_challenge_sms_prompt)
-            CHANNEL_TOTP -> getString(R.string.auth_challenge_totp_prompt)
-            CHANNEL_RECOVERY -> getString(R.string.auth_challenge_recovery_prompt)
-            else -> getString(R.string.auth_challenge_email_prompt)
+        tvMessage.text = if (mode == MODE_REGISTRATION) {
+            getString(
+                if (channel == CHANNEL_SMS) {
+                    R.string.auth_registration_phone_prompt
+                } else {
+                    R.string.auth_registration_email_prompt
+                }
+            )
+        } else {
+            when (channel) {
+                CHANNEL_SMS -> getString(R.string.auth_challenge_sms_prompt)
+                CHANNEL_TOTP -> getString(R.string.auth_challenge_totp_prompt)
+                CHANNEL_RECOVERY -> getString(R.string.auth_challenge_recovery_prompt)
+                else -> getString(R.string.auth_challenge_email_prompt)
+            }
         }
+        val isSixDigitOtp = AuthCodeValidation.requiresSixDigits(channel)
+        tilCode.hint = getString(
+            if (isSixDigitOtp) {
+                R.string.auth_challenge_otp_hint
+            } else {
+                R.string.auth_challenge_code_hint
+            }
+        )
+        etCode.inputType = if (isSixDigitOtp) {
+            InputType.TYPE_CLASS_NUMBER
+        } else {
+            InputType.TYPE_CLASS_TEXT or
+                InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS or
+                InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+        }
+        etCode.filters = arrayOf(InputFilter.LengthFilter(if (isSixDigitOtp) 6 else 19))
+        btnVerify.setText(
+            when {
+                mode == MODE_REGISTRATION && channel == CHANNEL_SMS ->
+                    R.string.auth_challenge_verify_phone
+                mode == MODE_REGISTRATION ->
+                    R.string.auth_challenge_verify_email
+                mode == MODE_MFA ->
+                    R.string.auth_challenge_verify_login
+                else -> R.string.auth_challenge_verify
+            }
+        )
         btnResend.visibility = if (mode == MODE_MFA) View.GONE else View.VISIBLE
         etCode.setText("")
         tilCode.error = null
@@ -126,8 +186,14 @@ class AuthChallengeActivity : AppCompatActivity() {
 
     private fun verifyCode() {
         val code = etCode.text?.toString()?.trim().orEmpty()
-        if (code.isBlank()) {
-            tilCode.error = getString(R.string.auth_challenge_invalid_code)
+        if (!AuthCodeValidation.isValid(channel, code)) {
+            tilCode.error = getString(
+                if (AuthCodeValidation.requiresSixDigits(channel)) {
+                    R.string.auth_challenge_invalid_otp
+                } else {
+                    R.string.auth_challenge_invalid_code
+                }
+            )
             return
         }
         tilCode.error = null
@@ -166,7 +232,6 @@ class AuthChallengeActivity : AppCompatActivity() {
         }
         channel = if (result.email_verified != true) CHANNEL_EMAIL else CHANNEL_SMS
         renderChallenge()
-        showError(result.message)
     }
 
     private suspend fun verifyLegacyContact(code: String) {
@@ -182,7 +247,6 @@ class AuthChallengeActivity : AppCompatActivity() {
         }
         channel = if (result.email_verified != true) CHANNEL_EMAIL else CHANNEL_SMS
         renderChallenge()
-        showError(result.message)
     }
 
     private suspend fun verifyLogin(code: String) {

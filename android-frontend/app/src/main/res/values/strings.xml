@@ -293,11 +293,11 @@
 
     <!-- Login & Registration Strings -->
     <string name="title_welcome_back">Welcome Back</string>
-    <string name="subtitle_login">Sign in to access scam detection and security tools</string>
+    <string name="subtitle_login">Sign in with your password, then verify it is you with a one-time code or saved passkey.</string>
     <string name="heading_create_account">Create Account</string>
-    <string name="subtitle_register">Set up your secure CyberSOS 360 profile</string>
-    <string name="step1_header">Step 1 of 2: Personal Details</string>
-    <string name="step2_header">Step 2 of 2: Account Security</string>
+    <string name="subtitle_register">Create your profile, then verify your email and mobile number with one-time codes.</string>
+    <string name="step1_header">Step 1 of 3: Personal Details</string>
+    <string name="step2_header">Step 2 of 3: Account Security</string>
 
     <string name="hint_full_name">Full Name</string>
     <string name="hint_email">Email Address</string>
@@ -324,11 +324,21 @@
     <string name="msg_auth_network_error">Could not reach the authentication server. Check your connection and try again.</string>
     <string name="msg_session_verification_failed">Could not verify your saved session. Check your connection and try again.</string>
     <string name="auth_challenge_title">Verify your account</string>
+    <string name="auth_registration_progress">Step 3 of 3: Verify your email and mobile number</string>
+    <string name="auth_registration_contact_title">EMAIL &amp; PHONE OTP VERIFICATION</string>
+    <string name="auth_registration_contact_details">We send a 6-digit code to each contact. Both codes must be verified to activate your account.</string>
+    <string name="auth_registration_passkey_details">After verification, sign in and add a passkey from Account Security.</string>
     <string name="auth_challenge_code_hint">Verification code</string>
+    <string name="auth_challenge_otp_hint">6-digit code</string>
     <string name="auth_challenge_verify">Verify</string>
+    <string name="auth_challenge_verify_email">Verify email</string>
+    <string name="auth_challenge_verify_phone">Verify phone</string>
+    <string name="auth_challenge_verify_login">Verify and sign in</string>
     <string name="auth_challenge_resend">Resend code</string>
     <string name="auth_challenge_email_prompt">Enter the 6-digit code sent to your email address.</string>
     <string name="auth_challenge_sms_prompt">Enter the 6-digit code sent to your mobile number.</string>
+    <string name="auth_registration_email_prompt">Step 3 of 3: Enter the 6-digit code sent to your email. Then verify your mobile number.</string>
+    <string name="auth_registration_phone_prompt">Step 3 of 3: Email verified. Enter the 6-digit code sent to your mobile number to finish registration.</string>
     <string name="auth_verify_email_title">Verify your email</string>
     <string name="auth_verify_phone_title">Verify your phone</string>
     <string name="auth_challenge_timing">Code expires in %1$s. Resend available in %2$s.</string>
@@ -341,8 +351,11 @@
     <string name="auth_challenge_registration_complete">Email and phone verified. Your account is ready; please sign in.</string>
     <string name="auth_challenge_legacy_complete">Your email and phone are verified. Please sign in.</string>
     <string name="auth_challenge_invalid_code">Enter the verification code to continue.</string>
+    <string name="auth_challenge_invalid_otp">Enter the 6-digit code to continue.</string>
     <string name="auth_challenge_code_resent">A new verification code was requested.</string>
-    <string name="auth_mfa_method_default">Verification method: automatic</string>
+    <string name="auth_login_verification_title">TWO-STEP SIGN-IN VERIFICATION</string>
+    <string name="auth_login_verification_details">After your password, confirm it is you with an email or SMS code, authenticator code, or recovery code.</string>
+    <string name="auth_mfa_method_default">Choose verification method: Automatic</string>
     <string name="auth_mfa_method_selected">Verification method: %1$s</string>
     <string name="auth_mfa_method_title">Choose a verification method</string>
     <string name="auth_mfa_automatic">Automatic</string>
@@ -351,6 +364,12 @@
     <string name="auth_mfa_totp">Authenticator app</string>
     <string name="auth_mfa_recovery">Recovery code</string>
     <string name="auth_passkey_sign_in">Sign in with a passkey</string>
+    <string name="auth_passkey_section_title">PASSKEY SIGN-IN</string>
+    <string name="auth_passkey_login_description">Use a saved passkey with your device screen lock or biometrics instead of your password.</string>
+    <string name="auth_passkey_checking">Checking passkey availability…</string>
+    <string name="auth_passkey_available">Passkey sign-in is ready on this server.</string>
+    <string name="auth_passkey_unavailable">Passkey sign-in is not enabled on this server.</string>
+    <string name="auth_passkey_check_failed">Could not check passkey support. Check your connection and try again.</string>
     <string name="auth_phone_with_country_code">Phone number with country code</string>
     <string name="auth_contact_verification_title">Verify account contacts</string>
     <string name="auth_contact_verification_message">This older account must verify its email and add a phone number before sign-in.</string>

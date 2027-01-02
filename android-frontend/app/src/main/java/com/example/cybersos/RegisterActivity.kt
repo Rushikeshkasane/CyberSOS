@@ -23,11 +23,7 @@ import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.launch
 import java.io.IOException
 
-/**
- * Two-Step Registration screen for CyberSOS 360.
- * Step 1: Personal Details
- * Step 2: Account Security
- */
+/** Registration details/password entry before email and phone OTP verification. */
 class RegisterActivity : AppCompatActivity() {
 
     // Step 1 Views
@@ -64,6 +60,7 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var tvStepHeader: TextView
     private lateinit var viewStep1Progress: View
     private lateinit var viewStep2Progress: View
+    private lateinit var viewStep3Progress: View
 
     private var currentStep = 1
 
@@ -87,6 +84,7 @@ class RegisterActivity : AppCompatActivity() {
         tvStepHeader = findViewById(R.id.tvStepHeader)
         viewStep1Progress = findViewById(R.id.viewStep1Progress)
         viewStep2Progress = findViewById(R.id.viewStep2Progress)
+        viewStep3Progress = findViewById(R.id.viewStep3Progress)
 
         // Step 1 Views
         layoutStep1 = findViewById(R.id.layoutStep1)
@@ -192,12 +190,14 @@ class RegisterActivity : AppCompatActivity() {
             tvStepHeader.setText(R.string.step1_header)
             viewStep1Progress.setBackgroundColor(getColor(R.color.accent_cyan))
             viewStep2Progress.setBackgroundColor(getColor(R.color.card_border))
+            viewStep3Progress.setBackgroundColor(getColor(R.color.card_border))
         } else {
             layoutStep1.visibility = View.GONE
             layoutStep2.visibility = View.VISIBLE
             tvStepHeader.setText(R.string.step2_header)
             viewStep1Progress.setBackgroundColor(getColor(R.color.accent_cyan))
             viewStep2Progress.setBackgroundColor(getColor(R.color.accent_cyan))
+            viewStep3Progress.setBackgroundColor(getColor(R.color.card_border))
         }
     }
 
