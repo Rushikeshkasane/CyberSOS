@@ -383,7 +383,12 @@ class LoginActivity : AppCompatActivity() {
                                 .setOnClickListener {
                                     val code = codeInput.text.toString().trim()
                                     val newPassword = passwordInput.text.toString()
-                                    if (code.length != 6 || newPassword.length < 12) {
+                                    val meetsPasswordContract = newPassword.length in 12..128 &&
+                                        newPassword.contains(Regex("[A-Z]")) &&
+                                        newPassword.contains(Regex("[a-z]")) &&
+                                        newPassword.contains(Regex("[0-9]")) &&
+                                        newPassword.contains(Regex("[^A-Za-z0-9]"))
+                                    if (code.length != 6 || !meetsPasswordContract) {
                                         Toast.makeText(
                                             this@LoginActivity,
                                             R.string.auth_reset_invalid_input,

@@ -43,6 +43,7 @@ data class AuthResponse(
     val mfa_required: Boolean? = null,
     val expires_in: Int? = null,
     val resend_after: Int? = null,
+    val session_id: String? = null,
     val provisioning_uri: String? = null,
     val recovery_codes: List<String>? = null,
     val contact_change_id: String? = null
