@@ -1,11 +1,12 @@
 package com.example.cybersos.security.automatic
 
 import android.app.Notification
-import com.example.cybersos.security.engine.AnalysisStatus
 import com.example.cybersos.security.engine.ThreatLevel
+import com.example.cybersos.security.engine.ThreatResult
 import java.security.MessageDigest
 
 internal data class NotificationEvent(
+    val eventId: String,
     val packageName: String,
     val notificationKey: String,
     val title: String?,
@@ -15,7 +16,7 @@ internal data class NotificationEvent(
     val flags: Int,
     val postedAtMillis: Long
 ) {
-    fun content(): String = listOfNotNull(title, text, bigText)
+    fun content(): String = listOfNotNull(text)
         .joinToString(separator = "\n")
         .trim()
 }
@@ -32,15 +33,14 @@ internal enum class NotificationIgnoreReason {
 
 internal sealed interface NotificationProcessingOutcome {
     data class Analyzed(
-        val resultThreatLevel: ThreatLevel,
-        val resultStatus: AnalysisStatus
+        val threatResult: ThreatResult
     ) : NotificationProcessingOutcome
 
     data class Ignored(val reason: NotificationIgnoreReason) : NotificationProcessingOutcome
 }
 
 internal data class NotificationSourcePolicy(
-    val allowedCategories: Set<String> = DEFAULT_CATEGORIES,
+    val allowedCategories: Set<String?> = DEFAULT_CATEGORIES,
     val allowedPackageNames: Set<String> = emptySet()
 ) {
     fun allows(event: NotificationEvent, ownPackageName: String): Boolean {
@@ -56,7 +56,9 @@ internal data class NotificationSourcePolicy(
     }
 
     companion object {
-        val DEFAULT_CATEGORIES = setOf(
+        val DEFAULT_CATEGORIES = setOf<String?>(
+            null,
+            "",
             Notification.CATEGORY_MESSAGE,
             Notification.CATEGORY_EMAIL,
             Notification.CATEGORY_SOCIAL
@@ -117,7 +119,7 @@ internal class NotificationDeduplicator(
 internal class NotificationDetectionProcessor(
     private val ownPackageName: String,
     private val automaticDetectionManager: AutomaticDetectionManager,
-    private val warningSink: (ThreatLevel) -> Unit,
+    private val warningSink: (String, String, ThreatResult) -> Unit,
     private val sourcePolicy: NotificationSourcePolicy = NotificationSourcePolicy(),
     private val deduplicator: NotificationDeduplicator = NotificationDeduplicator()
 ) {
@@ -152,11 +154,10 @@ internal class NotificationDetectionProcessor(
         if (result.threatLevel == ThreatLevel.SUSPICIOUS ||
             result.threatLevel == ThreatLevel.MALICIOUS
         ) {
-            warningSink(result.threatLevel)
+            warningSink(event.eventId, event.packageName, result)
         }
         return NotificationProcessingOutcome.Analyzed(
-            resultThreatLevel = result.threatLevel,
-            resultStatus = result.analysisStatus
+            threatResult = result
         )
     }
 

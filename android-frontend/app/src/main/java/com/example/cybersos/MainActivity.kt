@@ -61,6 +61,30 @@ class MainActivity : AppCompatActivity() {
                 Intent(this, com.example.cybersos.evidencevault.ui.EvidenceVaultDashboardActivity::class.java)
             )
         }
+        bindSecurityToolCard(
+            card = findViewById(R.id.cardSecurityToolBrowserMonitor),
+            iconResource = R.drawable.ic_globe_shield,
+            titleResource = R.string.browser_monitor_card_title,
+            descriptionResource = R.string.browser_monitor_card_subtitle,
+            actionResource = R.string.browser_monitor_card_action
+        ) {
+            navigationGuard.navigate(
+                this,
+                Intent(this, com.example.cybersos.browsermonitor.BrowserThreatMonitorActivity::class.java)
+            )
+        }
+        bindSecurityToolCard(
+            card = findViewById(R.id.cardSecurityToolNotificationHistory),
+            iconResource = R.drawable.ic_shield_check,
+            titleResource = R.string.notification_threat_history_title,
+            descriptionResource = R.string.notification_threat_history_description,
+            actionResource = R.string.notification_threat_history_action
+        ) {
+            navigationGuard.navigate(
+                this,
+                Intent(this, com.example.cybersos.security.automatic.NotificationThreatHistoryActivity::class.java)
+            )
+        }
     }
 
     override fun onResume() {

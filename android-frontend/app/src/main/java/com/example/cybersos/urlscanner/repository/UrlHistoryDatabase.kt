@@ -10,6 +10,10 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+import com.example.cybersos.browsermonitor.BrowserDomainThreatDao
+import com.example.cybersos.browsermonitor.BrowserDomainThreatEntity
 import com.example.cybersos.urlscanner.model.UrlAnalysisResult
 import com.example.cybersos.urlscanner.model.UrlHistoryEntry
 import com.example.cybersos.urlscanner.model.toBundle
@@ -212,11 +216,51 @@ interface UrlHistoryDao {
     fun clearAll(): Int
 }
 
-@Database(entities = [UrlHistoryEntity::class], version = 1, exportSchema = false)
+@Database(
+    entities = [UrlHistoryEntity::class, BrowserDomainThreatEntity::class],
+    version = 2,
+    exportSchema = false
+)
 abstract class UrlHistoryDatabase : RoomDatabase() {
     abstract fun historyDao(): UrlHistoryDao
+    abstract fun browserDomainThreatDao(): BrowserDomainThreatDao
 
     companion object {
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `browser_domain_threats` (
+                        `id` TEXT NOT NULL,
+                        `domain` TEXT NOT NULL,
+                        `queryType` INTEGER NOT NULL,
+                        `riskLevel` TEXT NOT NULL,
+                        `evidenceStrength` TEXT NOT NULL,
+                        `score` INTEGER NOT NULL,
+                        `reasonsJson` TEXT NOT NULL,
+                        `recommendedAction` TEXT NOT NULL,
+                        `analysisSource` TEXT NOT NULL,
+                        `timestampMillis` INTEGER NOT NULL,
+                        `hitCount` INTEGER NOT NULL,
+                        PRIMARY KEY(`id`)
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_browser_domain_threats_timestampMillis` " +
+                        "ON `browser_domain_threats` (`timestampMillis`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_browser_domain_threats_domain` " +
+                        "ON `browser_domain_threats` (`domain`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_browser_domain_threats_riskLevel` " +
+                        "ON `browser_domain_threats` (`riskLevel`)"
+                )
+            }
+        }
+
         @Volatile
         private var instance: UrlHistoryDatabase? = null
 
@@ -226,7 +270,10 @@ abstract class UrlHistoryDatabase : RoomDatabase() {
                     context.applicationContext,
                     UrlHistoryDatabase::class.java,
                     "cybersos_url_history.db"
-                ).build().also { instance = it }
+                )
+                    .addMigrations(MIGRATION_1_2)
+                    .build()
+                    .also { instance = it }
             }
     }
 }

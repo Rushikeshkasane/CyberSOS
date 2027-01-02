@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Explicitly inherits Light theme so Browser Threat Monitor stays light regardless of system theme -->
+    <style name="Theme.CyberSOS.BrowserMonitor" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bm_bg</item>
+        <item name="android:statusBarColor">@color/bm_bg</item>
+        <item name="android:navigationBarColor">@color/bm_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="colorPrimary">@color/bm_accent</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSurface">@color/bm_surface</item>
+        <item name="colorOnSurface">@color/bm_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/bm_text_secondary</item>
+        <item name="colorControlActivated">@color/bm_accent</item>
+    </style>
+
+    <style name="Theme.CyberSOS.BrowserMonitor.Result" parent="Theme.CyberSOS.BrowserMonitor">
+        <item name="android:windowBackground">@color/bm_surface</item>
+        <item name="android:statusBarColor">@color/bm_surface</item>
+        <item name="android:navigationBarColor">@color/bm_surface</item>
+    </style>
+</resources>

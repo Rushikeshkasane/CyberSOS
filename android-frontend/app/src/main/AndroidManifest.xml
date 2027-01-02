@@ -6,6 +6,8 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <uses-feature
         android:name="android.hardware.camera"
@@ -123,6 +125,24 @@
             android:theme="@style/Theme.CyberSOS.Qr"
             android:windowSoftInputMode="adjustResize" />
 
+        <activity
+            android:name=".urlscanner.ui.WebShareReceiverActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CyberSOS.Qr">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity>
+
         <!-- MAIN FEATURE DASHBOARD -->
         <activity
             android:name=".MainActivity"
@@ -144,6 +164,18 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+
+        <activity
+            android:name=".security.automatic.NotificationThreatHistoryActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.Qr"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".security.automatic.NotificationThreatDetailActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.Qr"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- DIGITAL EVIDENCE VAULT MODULE -->
         <activity
@@ -192,6 +224,38 @@
             android:name=".evidencevault.ui.EvidenceExportActivity"
             android:exported="false"
             android:theme="@style/Theme.CyberSOS.EvidenceVault"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- BROWSER THREAT MONITOR MODULE -->
+        <service
+            android:name=".browsermonitor.BrowserThreatVpnService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Browser threat monitoring and DNS security analysis" />
+        </service>
+
+        <activity
+            android:name=".browsermonitor.BrowserThreatMonitorActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.BrowserMonitor"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".browsermonitor.BrowserThreatHistoryActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.BrowserMonitor"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".browsermonitor.BrowserThreatResultActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.BrowserMonitor.Result"
             android:windowSoftInputMode="adjustResize" />
 
     </application>
