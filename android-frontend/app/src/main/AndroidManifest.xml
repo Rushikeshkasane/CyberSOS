@@ -13,6 +13,20 @@
         android:name="android.hardware.camera"
         android:required="false" />
 
+    <!-- Minimal package visibility for App Safety Scanner (no QUERY_ALL_PACKAGES) -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.accessibilityservice.AccessibilityService" />
+        </intent>
+        <intent>
+            <action android:name="android.service.notification.NotificationListenerService" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -256,6 +270,25 @@
             android:name=".browsermonitor.BrowserThreatResultActivity"
             android:exported="false"
             android:theme="@style/Theme.CyberSOS.BrowserMonitor.Result"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- APP SAFETY SCANNER MODULE -->
+        <activity
+            android:name=".appscanner.AppSafetyScannerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.BrowserMonitor"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".appscanner.AppScanResultActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.BrowserMonitor.Result"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".appscanner.AppScanHistoryActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CyberSOS.BrowserMonitor"
             android:windowSoftInputMode="adjustResize" />
 
     </application>

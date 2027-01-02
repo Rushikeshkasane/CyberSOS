@@ -12,6 +12,8 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.example.cybersos.appscanner.AppScanDao
+import com.example.cybersos.appscanner.AppScanEntity
 import com.example.cybersos.browsermonitor.BrowserDomainThreatDao
 import com.example.cybersos.browsermonitor.BrowserDomainThreatEntity
 import com.example.cybersos.urlscanner.model.UrlAnalysisResult
@@ -217,13 +219,14 @@ interface UrlHistoryDao {
 }
 
 @Database(
-    entities = [UrlHistoryEntity::class, BrowserDomainThreatEntity::class],
-    version = 2,
+    entities = [UrlHistoryEntity::class, BrowserDomainThreatEntity::class, AppScanEntity::class],
+    version = 3,
     exportSchema = false
 )
 abstract class UrlHistoryDatabase : RoomDatabase() {
     abstract fun historyDao(): UrlHistoryDao
     abstract fun browserDomainThreatDao(): BrowserDomainThreatDao
+    abstract fun appScanDao(): AppScanDao
 
     companion object {
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -261,6 +264,50 @@ abstract class UrlHistoryDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `app_scan_history` (
+                        `id` TEXT NOT NULL,
+                        `appName` TEXT NOT NULL,
+                        `packageName` TEXT NOT NULL,
+                        `versionName` TEXT,
+                        `versionCode` INTEGER,
+                        `scanType` TEXT NOT NULL,
+                        `riskLevel` TEXT NOT NULL,
+                        `riskScore` INTEGER,
+                        `analysisStatus` TEXT NOT NULL,
+                        `findingsJson` TEXT NOT NULL,
+                        `recommendationsJson` TEXT NOT NULL,
+                        `declaredPermissionsJson` TEXT NOT NULL,
+                        `grantedPermissionsJson` TEXT NOT NULL,
+                        `accessibilityServicesJson` TEXT NOT NULL,
+                        `notificationServicesJson` TEXT NOT NULL,
+                        `scannedAtMillis` INTEGER NOT NULL,
+                        PRIMARY KEY(`id`)
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_app_scan_history_scannedAtMillis` " +
+                        "ON `app_scan_history` (`scannedAtMillis`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_app_scan_history_packageName` " +
+                        "ON `app_scan_history` (`packageName`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_app_scan_history_riskLevel` " +
+                        "ON `app_scan_history` (`riskLevel`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_app_scan_history_scanType` " +
+                        "ON `app_scan_history` (`scanType`)"
+                )
+            }
+        }
+
         @Volatile
         private var instance: UrlHistoryDatabase? = null
 
@@ -271,7 +318,7 @@ abstract class UrlHistoryDatabase : RoomDatabase() {
                     UrlHistoryDatabase::class.java,
                     "cybersos_url_history.db"
                 )
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .build()
                     .also { instance = it }
             }

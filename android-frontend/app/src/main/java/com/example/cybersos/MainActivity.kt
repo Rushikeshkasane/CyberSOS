@@ -74,6 +74,18 @@ class MainActivity : AppCompatActivity() {
             )
         }
         bindSecurityToolCard(
+            card = findViewById(R.id.cardSecurityToolAppScanner),
+            iconResource = R.drawable.ic_app_scanner,
+            titleResource = R.string.app_scanner_card_title,
+            descriptionResource = R.string.app_scanner_card_subtitle,
+            actionResource = R.string.app_scanner_card_action
+        ) {
+            navigationGuard.navigate(
+                this,
+                Intent(this, com.example.cybersos.appscanner.AppSafetyScannerActivity::class.java)
+            )
+        }
+        bindSecurityToolCard(
             card = findViewById(R.id.cardSecurityToolNotificationHistory),
             iconResource = R.drawable.ic_shield_check,
             titleResource = R.string.notification_threat_history_title,
