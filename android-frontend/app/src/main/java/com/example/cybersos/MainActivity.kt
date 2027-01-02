@@ -6,6 +6,8 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.example.cybersos.evidencevault.ui.EvidenceVaultDashboardActivity
+import com.example.cybersos.urlscanner.ui.URLDashboardActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -22,7 +24,8 @@ class MainActivity : AppCompatActivity() {
             card = findViewById(R.id.cardSecurityToolQr),
             iconResource = R.drawable.ic_qr_scan_nav,
             titleResource = R.string.security_tool_qr_title,
-            descriptionResource = R.string.security_tool_qr_description
+            descriptionResource = R.string.security_tool_qr_description,
+            actionResource = R.string.security_tool_qr_action
         ) {
             navigationGuard.navigate(this, Intent(this, QRDashboardActivity::class.java))
         }
@@ -30,20 +33,28 @@ class MainActivity : AppCompatActivity() {
             card = findViewById(R.id.cardSecurityToolUrl),
             iconResource = R.drawable.ic_link,
             titleResource = R.string.security_tool_url_title,
-            descriptionResource = R.string.security_tool_url_description
+            descriptionResource = R.string.security_tool_url_description,
+            actionResource = R.string.security_tool_url_action
         ) {
-            navigationGuard.navigate(
-                this,
-                Intent(this, com.example.cybersos.urlscanner.ui.URLDashboardActivity::class.java)
-            )
+            navigationGuard.navigate(this, Intent(this, URLDashboardActivity::class.java))
         }
         bindSecurityToolCard(
             card = findViewById(R.id.cardSecurityToolMessage),
             iconResource = R.drawable.ic_email,
             titleResource = R.string.security_tool_message_title,
-            descriptionResource = R.string.security_tool_message_description
+            descriptionResource = R.string.security_tool_message_description,
+            actionResource = R.string.security_tool_message_action
         ) {
             navigationGuard.navigate(this, Intent(this, MessageAnalyzerActivity::class.java))
+        }
+        bindSecurityToolCard(
+            card = findViewById(R.id.cardSecurityToolEvidenceVault),
+            iconResource = R.drawable.ic_ev_vault_nav,
+            titleResource = R.string.ev_tool_card_title,
+            descriptionResource = R.string.ev_tool_card_description,
+            actionResource = R.string.ev_tool_card_action
+        ) {
+            navigationGuard.navigate(this, Intent(this, EvidenceVaultDashboardActivity::class.java))
         }
     }
 
@@ -57,6 +68,7 @@ class MainActivity : AppCompatActivity() {
         iconResource: Int,
         titleResource: Int,
         descriptionResource: Int,
+        actionResource: Int,
         onClick: () -> Unit
     ) {
         val title = getString(titleResource)
@@ -65,6 +77,7 @@ class MainActivity : AppCompatActivity() {
             .setImageResource(iconResource)
         card.findViewById<TextView>(R.id.tvSecurityToolTitle).text = title
         card.findViewById<TextView>(R.id.tvSecurityToolDescription).text = description
+        card.findViewById<TextView>(R.id.tvSecurityToolAction).text = getString(actionResource)
         card.contentDescription = getString(
             R.string.security_tool_accessibility,
             title,

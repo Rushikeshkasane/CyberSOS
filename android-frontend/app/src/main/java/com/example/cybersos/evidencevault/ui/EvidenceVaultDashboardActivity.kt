@@ -46,6 +46,12 @@ class EvidenceVaultDashboardActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnEvDashboardHistory).setOnClickListener {
             startActivity(Intent(this, EvidenceHistoryActivity::class.java))
         }
+        findViewById<View>(R.id.btnEvDashboardIncidents).setOnClickListener {
+            startActivity(Intent(this, IncidentManagementActivity::class.java))
+        }
+        findViewById<View>(R.id.btnEvDashboardExport).setOnClickListener {
+            startActivity(Intent(this, EvidenceExportActivity::class.java))
+        }
         findViewById<View>(R.id.btnEvDashboardBack).setOnClickListener {
             onBackPressedDispatcher.onBackPressed()
         }
