@@ -378,14 +378,13 @@ internal class AuthRepository private constructor(context: Context) {
         }
         val client = OkHttpClient.Builder()
             .addInterceptor(authInterceptor)
-            .connectTimeout(10, TimeUnit.SECONDS)
-            .readTimeout(10, TimeUnit.SECONDS)
-            .writeTimeout(10, TimeUnit.SECONDS)
+            .connectTimeout(BackendApi.CONNECT_TIMEOUT_MILLIS.toLong(), TimeUnit.MILLISECONDS)
+            .readTimeout(BackendApi.READ_TIMEOUT_MILLIS.toLong(), TimeUnit.MILLISECONDS)
+            .writeTimeout(BackendApi.READ_TIMEOUT_MILLIS.toLong(), TimeUnit.MILLISECONDS)
             .build()
 
-        val baseUrl = BuildConfig.AUTH_API_BASE_URL.trimEnd('/') + "/"
         return Retrofit.Builder()
-            .baseUrl(baseUrl)
+            .baseUrl(BackendApi.baseUrl)
             .client(client)
             .addConverterFactory(GsonConverterFactory.create(Gson()))
             .build()

@@ -24,7 +24,12 @@ SPAM_RESULT = {
     "prediction": "spam",
     "status": "suspicious",
     "risk_level": "high",
-    "user_message": "This message may be suspicious.",
+    "user_message": "This message matches patterns commonly associated with SMS scams or spam.",
+    "reasons": [
+        "Advanced SMS ML classifier predicted spam pattern.",
+        "Message content matches suspicious phishing or promotional patterns.",
+        "High risk warning flags triggered."
+    ],
     "recommendation": (
         "Do not share your OTP, PIN or password. Avoid unknown links "
         "and verify with the official service."
@@ -38,8 +43,12 @@ HAM_RESULT = {
     "status": "likely_safe",
     "risk_level": "low",
     "user_message": (
-        "No obvious spam pattern was detected. This does not guarantee safety."
+        "No obvious spam pattern was detected by the ML classifier. This does not guarantee safety."
     ),
+    "reasons": [
+        "Advanced SMS ML classifier predicted legitimate (ham) pattern.",
+        "No standard scam or phishing indicators detected."
+    ],
     "recommendation": (
         "Remain cautious and verify sensitive requests through official channels."
     ),

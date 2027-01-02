@@ -345,6 +345,24 @@ class MessageAnalysisApiTests(unittest.TestCase):
             200,
         )
 
+    def test_request_id_is_echoed_and_logged_without_request_body(self):
+        request_id = "86f7301a-5493-4891-b6f4-bdb5b87d390a"
+
+        with self.assertLogs(app.logger, level="INFO") as captured:
+            response = self.client.get(
+                "/api/health",
+                headers={"X-Request-ID": request_id},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers.get("X-Request-ID"), request_id)
+        self.assertTrue(any(
+            f"request_id={request_id}" in line
+            and "path=/api/health" in line
+            and "status=200" in line
+            for line in captured.output
+        ))
+
 
 if __name__ == "__main__":
     unittest.main()

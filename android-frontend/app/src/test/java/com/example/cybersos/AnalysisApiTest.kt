@@ -280,7 +280,7 @@ class AnalysisApiTest {
         )
 
         val exception = try {
-            api.analyze("valid request")
+            api.analyzeHybrid("valid request", "86f7301a-5493-4891-b6f4-bdb5b87d390a")
             throw AssertionError("Expected network failure.")
         } catch (expected: IOException) {
             expected
@@ -291,14 +291,13 @@ class AnalysisApiTest {
 
     @Test
     fun networkFailureMessagesIdentifyConnectionAndTimeoutProblems() {
-        val endpoint = "http://127.0.0.1:5000/analyze"
+        val endpoint = "http://localhost:5000/api/analyze-sms/"
 
         val connectionFailure = networkFailureMessage(
             endpoint,
             java.net.ConnectException("Connection refused")
         )
-
-        assertTrue(connectionFailure.contains("ADB reverse"))
+        assertTrue(connectionFailure.contains("Backend is unreachable"))
         assertTrue(connectionFailure.contains(endpoint))
 
         val timeoutFailure = networkFailureMessage(
@@ -308,6 +307,68 @@ class AnalysisApiTest {
 
         assertTrue(timeoutFailure.contains("timed out"))
         assertTrue(timeoutFailure.contains(endpoint))
+    }
+
+    @Test
+    fun healthCheckUsesGetAndRejectsUnhealthyResponses() {
+        var requestedPath: String? = null
+        val transport = object : AnalysisTransport {
+            override fun post(path: String, body: String): ApiHttpResponse {
+                throw AssertionError("Health checks must use GET.")
+            }
+
+            override fun get(path: String): ApiHttpResponse {
+                requestedPath = path
+                return ApiHttpResponse(200, """{"status":"healthy"}""")
+            }
+        }
+
+        AnalysisApi("http://localhost:5000", transport).checkHealth()
+
+        assertEquals("/api/health", requestedPath)
+
+        val runningBackendTransport = object : AnalysisTransport {
+            override fun post(path: String, body: String): ApiHttpResponse =
+                throw AssertionError("Health checks must use GET.")
+
+            override fun get(path: String): ApiHttpResponse =
+                ApiHttpResponse(200, """{"status":"ok"}""")
+        }
+        AnalysisApi("http://localhost:5000", runningBackendTransport).checkHealth()
+
+        val invalidTransport = object : AnalysisTransport {
+            override fun post(path: String, body: String): ApiHttpResponse =
+                throw AssertionError("Health checks must use GET.")
+
+            override fun get(path: String): ApiHttpResponse =
+                ApiHttpResponse(200, """{"status":"degraded"}""")
+        }
+        val error = try {
+            AnalysisApi("http://localhost:5000", invalidTransport).checkHealth()
+            throw AssertionError("Expected an unhealthy response to be rejected.")
+        } catch (expected: InvalidAnalysisResponseException) {
+            expected
+        }
+        assertTrue(error.message!!.contains("healthy"))
+    }
+
+    @Test
+    fun healthCheckSurfacesHttpErrors() {
+        val transport = object : AnalysisTransport {
+            override fun post(path: String, body: String): ApiHttpResponse =
+                throw AssertionError("Health checks must use GET.")
+
+            override fun get(path: String): ApiHttpResponse =
+                ApiHttpResponse(503, """{"message":"Maintenance"}""")
+        }
+
+        val error = try {
+            AnalysisApi("http://localhost:5000", transport).checkHealth()
+            throw AssertionError("Expected the HTTP error to be surfaced.")
+        } catch (expected: BackendApiException) {
+            expected
+        }
+        assertEquals(503, error.responseCode)
     }
 
     @Test
@@ -631,5 +692,183 @@ class AnalysisApiTest {
         assertEquals("HIGH", result.riskLevel)
         assertEquals("Suspicious.", result.assessment)
         assertEquals("Do not share OTP.", result.recommendedAction)
+    }
+
+    @Test
+    fun analyzeHybridUsesHybridEndpointAndKeepsBackendRiskAuthoritative() {
+        val requestId = "86f7301a-5493-4891-b6f4-bdb5b87d390a"
+        val api = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = hybridTransport(
+                expectedMessage = "Your appointment with Dr. Sharma is confirmed for tomorrow at 10:30 AM. Please arrive 10 minutes early.",
+                expectedRequestId = requestId,
+                responseBody = """
+                    {
+                      "prediction": "Legitimate",
+                      "risk_level": "LOW",
+                      "classification_type": "legitimate",
+                      "model_name": "hybrid-v1",
+                      "model_scores": {"legitimate": 0.98, "scam": 0.02},
+                      "secondary_prediction": "spam",
+                      "secondary_spam_score": 0.99,
+                      "reasons": ["No scam indicators found."],
+                      "recommended_action": "Continue with normal caution."
+                    }
+                """.trimIndent()
+            )
+        )
+
+        val result = api.analyzeHybrid(
+            "Your appointment with Dr. Sharma is confirmed for tomorrow at 10:30 AM. Please arrive 10 minutes early.",
+            requestId
+        )
+
+        assertEquals("/api/analyze-hybrid", AnalysisApi.HYBRID_ANALYSIS_PATH)
+        assertEquals("Legitimate", result.prediction)
+        assertEquals("LOW", result.riskLevel)
+        assertEquals("Legitimate", result.assessment)
+        assertEquals("legitimate", result.classificationType)
+        assertEquals("hybrid-v1", result.modelName)
+        assertEquals(0.98, result.modelScores!!["legitimate"]!!, 0.0)
+        assertEquals(0.99, result.secondarySpamScore!!, 0.0)
+        assertEquals(requestId, result.requestId)
+        assertEquals(requestId, result.responseRequestId)
+        assertEquals(200, result.httpStatusCode)
+    }
+
+    @Test
+    fun analyzeHybridMapsBothScamExamplesToBackendHighRisk() {
+        val examples = listOf(
+            "URGENT! Your bank account will be blocked today. Verify your KYC immediately using this link to avoid suspension." to
+                "Scam / Fraud",
+            "Congratulations! You have won a free iPhone. Click this link immediately and pay the delivery fee to claim your prize." to
+                "Scam / Fraud"
+        )
+
+        examples.forEachIndexed { index, (message, prediction) ->
+            val requestId = "86f7301a-5493-4891-b6f4-bdb5b87d390${index + 1}"
+            val api = AnalysisApi(
+                baseUrl = "http://localhost:5000",
+                transport = hybridTransport(
+                    expectedMessage = message,
+                    expectedRequestId = requestId,
+                    responseBody = """
+                        {
+                          "prediction": "$prediction",
+                          "risk_level": "HIGH",
+                          "classification_type": "fraud",
+                          "model_name": "hybrid-v1",
+                          "model_scores": {"legitimate": 0.01, "scam": 0.99},
+                          "secondary_prediction": "spam",
+                          "secondary_spam_score": 0.99,
+                          "reasons": ["Urgency and an unverified link."],
+                          "recommended_action": "Do not follow the link."
+                        }
+                    """.trimIndent()
+                )
+            )
+
+            val result = api.analyzeHybrid(message, requestId)
+
+            assertEquals(prediction, result.prediction)
+            assertEquals("HIGH", result.riskLevel)
+        }
+    }
+
+    @Test
+    fun analyzeHybridRejectsMissingRiskOrMismatchedRequestId() {
+        val requestId = "86f7301a-5493-4891-b6f4-bdb5b87d390a"
+        val missingRiskApi = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = hybridTransport(
+                expectedMessage = "message",
+                expectedRequestId = requestId,
+                responseBody = """{"prediction":"Legitimate"}"""
+            )
+        )
+        val missingRiskError = try {
+            missingRiskApi.analyzeHybrid("message", requestId)
+            throw AssertionError("Expected missing risk level to be rejected.")
+        } catch (expected: InvalidAnalysisResponseException) {
+            expected
+        }
+        assertTrue(missingRiskError.message!!.contains("risk_level"))
+
+        val invalidRiskApi = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = hybridTransport(
+                expectedMessage = "message",
+                expectedRequestId = requestId,
+                responseBody = """{"prediction":"Legitimate","risk_level":"UNKNOWN"}"""
+            )
+        )
+        val invalidRiskError = try {
+            invalidRiskApi.analyzeHybrid("message", requestId)
+            throw AssertionError("Expected invalid risk level to be rejected.")
+        } catch (expected: InvalidAnalysisResponseException) {
+            expected
+        }
+        assertTrue(invalidRiskError.message!!.contains("risk level"))
+
+        val noEchoApi = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = object : AnalysisTransport {
+                override fun post(path: String, body: String): ApiHttpResponse =
+                    throw AssertionError("Hybrid requests must include a request ID.")
+
+                override fun post(
+                    path: String,
+                    body: String,
+                    requestId: String
+                ): ApiHttpResponse = ApiHttpResponse(
+                    200,
+                    """{"prediction":"Legitimate","risk_level":"LOW"}"""
+                )
+            }
+        )
+        val noEchoResult = noEchoApi.analyzeHybrid("message", requestId)
+        assertEquals(requestId, noEchoResult.requestId)
+        assertEquals(null, noEchoResult.responseRequestId)
+
+        val mismatchedIdApi = AnalysisApi(
+            baseUrl = "http://localhost:5000",
+            transport = object : AnalysisTransport {
+                override fun post(path: String, body: String): ApiHttpResponse =
+                    throw AssertionError("Hybrid requests must include a request ID.")
+
+                override fun post(
+                    path: String,
+                    body: String,
+                    requestId: String
+                ): ApiHttpResponse = ApiHttpResponse(
+                    200,
+                    """{"prediction":"Legitimate","risk_level":"LOW"}""",
+                    "00000000-0000-0000-0000-000000000000"
+                )
+            }
+        )
+        val requestIdError = try {
+            mismatchedIdApi.analyzeHybrid("message", requestId)
+            throw AssertionError("Expected mismatched request ID to be rejected.")
+        } catch (expected: InvalidAnalysisResponseException) {
+            expected
+        }
+        assertTrue(requestIdError.message!!.contains("request ID"))
+    }
+
+    private fun hybridTransport(
+        expectedMessage: String,
+        expectedRequestId: String,
+        responseBody: String
+    ): AnalysisTransport = object : AnalysisTransport {
+        override fun post(path: String, body: String): ApiHttpResponse =
+            throw AssertionError("Hybrid requests must include a request ID.")
+
+        override fun post(path: String, body: String, requestId: String): ApiHttpResponse {
+            assertEquals("/api/analyze-hybrid", path)
+            assertEquals(expectedMessage, JSONObject(body).getString("message"))
+            assertEquals(expectedRequestId, requestId)
+            return ApiHttpResponse(200, responseBody, requestId)
+        }
     }
 }

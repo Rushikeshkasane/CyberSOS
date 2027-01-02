@@ -1,4 +1,4 @@
-package com.example.cybersos.security.manual
+﻿package com.example.cybersos.security.manual
 
 import com.example.cybersos.AnalysisResult
 import com.example.cybersos.BackendFailure
@@ -116,7 +116,7 @@ class ManualDetectionIntegrationTest {
 
         val mapped = local.withBackendUrlResult(
             UrlAnalysisApiResponse(
-                url = url,
+                submittedUrl = url,
                 predictedClass = "phishing",
                 modelScore = 0.91,
                 warning = "Potential phishing.",
@@ -150,3 +150,4 @@ class ManualDetectionIntegrationTest {
         })
     }
 }
+

@@ -1,3 +1,4 @@
+
 package com.example.cybersos
 
 import android.content.Intent
@@ -17,7 +18,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // Account security: authentication-related navigation.
+        // Account security.
         findViewById<View>(R.id.btnAccountSecurity).setOnClickListener {
             startActivity(
                 Intent(this, AuthSecurityActivity::class.java)
@@ -87,31 +88,31 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun bindSecurityToolCard(
-        card: View,
+        card: View?,
         iconResource: Int,
         titleResource: Int,
         descriptionResource: Int,
-        actionResource: Int,
+        actionResource: Int? = null,
         onClick: () -> Unit
     ) {
+        if (card == null) return
+
         val title = getString(titleResource)
         val description = getString(descriptionResource)
 
-        card.findViewById<ImageView>(
-            R.id.ivSecurityToolIcon
-        ).setImageResource(iconResource)
+        card.findViewById<ImageView>(R.id.ivSecurityToolIcon)
+            ?.setImageResource(iconResource)
 
-        card.findViewById<TextView>(
-            R.id.tvSecurityToolTitle
-        ).text = title
+        card.findViewById<TextView>(R.id.tvSecurityToolTitle)
+            ?.text = title
 
-        card.findViewById<TextView>(
-            R.id.tvSecurityToolDescription
-        ).text = description
+        card.findViewById<TextView>(R.id.tvSecurityToolDescription)
+            ?.text = description
 
-        card.findViewById<TextView>(
-            R.id.tvSecurityToolAction
-        ).setText(actionResource)
+        actionResource?.let { actionRes ->
+            card.findViewById<TextView>(R.id.tvSecurityToolAction)
+                ?.text = getString(actionRes)
+        }
 
         card.contentDescription = getString(
             R.string.security_tool_accessibility,

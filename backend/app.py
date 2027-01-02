@@ -32,8 +32,6 @@ if str(BACKEND_DIR) not in sys.path:
 
 from flask import Flask, jsonify, request
 
-from flask_jwt_extended import get_jwt
-
 from ml.url_detection.predict import (
     DEFAULT_MODEL_PATH as URL_PHISHING_MODEL_PATH
 )
@@ -182,6 +180,17 @@ def log_request_received():
 @app.after_request
 def log_response_status(response):
 
+    request_id = request.headers.get(
+        "X-Request-ID", ""
+    ).strip()
+
+    if request_id and re.fullmatch(
+        r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
+        r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+        request_id,
+    ):
+        response.headers["X-Request-ID"] = request_id
+
     log_method = (
         app.logger.warning
         if response.status_code >= 400
@@ -189,10 +198,11 @@ def log_response_status(response):
     )
 
     log_method(
-        "Request completed method=%s path=%s status=%s",
+        "Request completed method=%s path=%s status=%s request_id=%s",
         request.method,
         request.path,
         response.status_code,
+        request_id or "none",
     )
 
     return response
@@ -261,15 +271,11 @@ with app.app_context():
 
 MODEL_DIR = BASE_DIR / "ml" / "models"
 
-# Portable SMS model
-
 SMS_MODEL_PATH = (
     BACKEND_DIR
     / "models"
     / "sms_portable.json"
 )
-
-# Three-class model
 
 THREE_CLASS_MODEL_PATH = (
     MODEL_DIR / "three_class_model.joblib"
@@ -278,8 +284,6 @@ THREE_CLASS_MODEL_PATH = (
 THREE_CLASS_VECTORIZER_PATH = (
     MODEL_DIR / "three_class_tfidf_vectorizer.joblib"
 )
-
-# SMS classifier configuration
 
 app.config.setdefault(
     "CYBERSOS_SMS_MODEL_PATH",
@@ -294,8 +298,6 @@ app.config.setdefault(
     ),
 )
 
-# Marathi classifier configuration
-
 app.config.setdefault(
     "CYBERSOS_MARATHI_MODEL_PATH",
     os.environ.get(
@@ -309,8 +311,6 @@ app.config.setdefault(
     ),
 )
 
-# URL classifier configuration
-
 app.config.setdefault(
     "CYBERSOS_URL_MODEL_PATH",
     os.environ.get(
@@ -318,8 +318,6 @@ app.config.setdefault(
         str(URL_PHISHING_MODEL_PATH),
     ),
 )
-
-# Experimental multilingual model
 
 MARATHI_MODEL_PATH = (
     MODEL_DIR
@@ -336,13 +334,9 @@ MARATHI_VECTORIZER_PATH = (
 # 10. LOAD MACHINE LEARNING MODELS
 # =====================================================
 
-# Portable SMS model
-
 sms_predictor = PortablePredictor(
     SMS_MODEL_PATH
 )
-
-# Three-class model
 
 three_class_model = joblib.load(
     THREE_CLASS_MODEL_PATH
@@ -351,8 +345,6 @@ three_class_model = joblib.load(
 three_class_vectorizer = joblib.load(
     THREE_CLASS_VECTORIZER_PATH
 )
-
-# Experimental multilingual model
 
 marathi_model = joblib.load(
     MARATHI_MODEL_PATH
@@ -795,7 +787,7 @@ def generate_prediction(message, model, vectorizer):
 
 
 # =====================================================
-# 19. HOME ENDPOINT
+# 19. HOME AND HEALTH ENDPOINTS
 # =====================================================
 
 @app.route("/", methods=["GET"])
@@ -807,6 +799,16 @@ def home():
         "sms_model": "sms-char-tfidf-v1",
         "three_class_model": "available",
         "multilingual_experimental_model": "available"
+    }), 200
+
+
+@app.route("/api/health", methods=["GET"])
+def health_check():
+
+    return jsonify({
+        "status": "healthy",
+        "service": "CyberSOS Backend API",
+        "version": "1.0.0"
     }), 200
 
 
@@ -884,35 +886,25 @@ def analyze_message():
     indicators = matched_indicators(message)
 
     label = result["label"]
-
     spam_score = result["spam_score"]
-
     matched_features = result["matched_features"]
 
-    # Heuristic warning levels, not fraud probabilities
-
     if len(indicators) >= 2:
-
         risk_level = "HIGH"
 
     elif matched_features == 0:
-
         risk_level = "MEDIUM"
 
     elif label == "spam" and spam_score >= 0.75:
-
         risk_level = "HIGH"
 
     elif label == "spam" or indicators:
-
         risk_level = "MEDIUM"
 
     elif spam_score > 0.25:
-
         risk_level = "MEDIUM"
 
     else:
-
         risk_level = "LOW"
 
     reasons = [
@@ -956,7 +948,147 @@ def analyze_message():
 
 
 # =====================================================
-# 22. THREE-CLASS SINGLE MESSAGE PREDICTION
+# 22. HYBRID ANDROID MESSAGE ANALYSIS
+# Three-class primary + portable SMS secondary
+# =====================================================
+
+@app.route("/api/analyze-hybrid", methods=["POST"])
+def analyze_hybrid():
+
+    message, error = read_message()
+
+    if error is not None:
+        return error
+
+    try:
+
+        primary_result = generate_prediction(
+            message,
+            three_class_model,
+            three_class_vectorizer,
+        )
+
+    except Exception:
+
+        app.logger.exception(
+            "Hybrid analysis: three-class model inference failed."
+        )
+
+        return jsonify({
+            "status": "error",
+            "error": "primary_model_unavailable",
+            "message": (
+                "The primary scam classification service "
+                "is temporarily unavailable."
+            ),
+        }), 503
+
+    predicted_category = primary_result["predicted_category"]
+
+    secondary_result = None
+
+    try:
+
+        secondary_result = sms_predictor.predict(message)
+
+    except Exception:
+
+        app.logger.exception(
+            "Hybrid analysis: secondary SMS model inference failed."
+        )
+
+    indicators = matched_indicators(message)
+
+    if predicted_category == "Scam / Fraud":
+        risk_level = "HIGH"
+
+    elif predicted_category == "General Spam":
+        risk_level = "MEDIUM"
+
+    else:
+        risk_level = "LOW"
+
+    if len(indicators) >= 2:
+        risk_level = "HIGH"
+
+    elif indicators and risk_level == "LOW":
+        risk_level = "MEDIUM"
+
+    reasons = [
+        f"Primary three-class model prediction: {predicted_category}.",
+        "Three-class model scores: "
+        + ", ".join(
+            f"{name}: {score:.2f}%"
+            for name, score in primary_result["model_scores"].items()
+        ),
+        *indicators,
+    ]
+
+    if secondary_result is None:
+
+        secondary_status = "unavailable"
+        secondary_prediction = None
+        secondary_spam_score = None
+        secondary_model = None
+
+        reasons.append(
+            "Secondary SMS model unavailable; assessment uses "
+            "the primary model and rule indicators."
+        )
+
+    else:
+
+        secondary_status = "available"
+        secondary_prediction = secondary_result["label"]
+        secondary_spam_score = secondary_result["spam_score"]
+        secondary_model = secondary_result["model"]
+
+        reasons.extend([
+            f"Secondary SMS model prediction: {secondary_prediction}.",
+            f"Secondary SMS spam score: {secondary_spam_score:.1%}.",
+        ])
+
+        if secondary_result["matched_features"] == 0:
+
+            reasons.append(
+                "The secondary SMS model found no known features; "
+                "its prediction may be unreliable."
+            )
+
+    reasons.append(
+        "Model scores are classification outputs, not guaranteed "
+        "probabilities of fraud or proof that a message is safe."
+    )
+
+    return jsonify({
+        "status": "success",
+        "analysis_status": (
+            "Three-class primary classification with "
+            "portable SMS secondary analysis"
+        ),
+        "analysis_source": "hybrid",
+        "message": (
+            f"The primary model classified this message as "
+            f"{predicted_category}. "
+            f"Final warning level: {risk_level}."
+        ),
+        "risk_level": risk_level,
+        "prediction": predicted_category,
+        "classification_type": "three_class_scam_detection",
+        "model_name": "three_class_model.joblib",
+        "model_scores": primary_result["model_scores"],
+        "secondary_prediction": secondary_prediction,
+        "secondary_spam_score": secondary_spam_score,
+        "secondary_model": secondary_model,
+        "secondary_status": secondary_status,
+        "reasons": reasons,
+        "recommended_action": recommended_action(risk_level),
+        "received_text": message,
+    }), 200
+
+
+# =====================================================
+# 23. THREE-CLASS SINGLE MESSAGE PREDICTION
 # =====================================================
 
 @app.route("/api/predict-scam", methods=["POST"])
@@ -981,7 +1113,7 @@ def predict_scam():
 
 
 # =====================================================
-# 23. EXPERIMENTAL MARATHI / MULTILINGUAL PREDICTION
+# 24. EXPERIMENTAL MARATHI / MULTILINGUAL PREDICTION
 # =====================================================
 
 @app.route(
@@ -1015,7 +1147,7 @@ def predict_scam_marathi_experimental():
 
 
 # =====================================================
-# 24. MARATHI CLASSIFIER API
+# 25. MARATHI CLASSIFIER API
 # =====================================================
 
 @app.route("/api/predict-marathi", methods=["POST"])
@@ -1099,7 +1231,7 @@ def predict_marathi():
 
 
 # =====================================================
-# 25. THREE-CLASS BATCH PREDICTION
+# 26. THREE-CLASS BATCH PREDICTION
 # =====================================================
 
 @app.route("/api/predict-scam/batch", methods=["POST"])
@@ -1170,7 +1302,7 @@ def predict_scam_batch():
 
 
 # =====================================================
-# 26. START FLASK SERVER
+# 27. START FLASK SERVER
 # =====================================================
 
 if __name__ == "__main__":

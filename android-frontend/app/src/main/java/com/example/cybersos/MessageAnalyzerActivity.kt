@@ -24,6 +24,7 @@ import com.example.cybersos.security.manual.toMessageFallback
 import com.example.cybersos.security.manual.withLocalThreatResult
 import java.io.IOException
 import java.util.Locale
+import java.util.UUID
 
 class MessageAnalyzerActivity : AppCompatActivity() {
 
@@ -39,10 +40,18 @@ class MessageAnalyzerActivity : AppCompatActivity() {
     private lateinit var btnBank: Button
     private lateinit var btnPrize: Button
     private lateinit var btnNormal: Button
+    private var activeAnalysisRequestId: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_message_analyzer)
+        if (BuildConfig.DEBUG) {
+            Log.i(
+                TAG,
+                "startup applicationId=${BuildConfig.APPLICATION_ID} " +
+                    "buildVariant=${BuildConfig.BUILD_TYPE} apiBaseUrl=${BackendApi.baseUrl}"
+            )
+        }
 
         scrollView = findViewById(R.id.mainScrollView)
         etMessage = findViewById(R.id.etMessage)
@@ -161,6 +170,12 @@ class MessageAnalyzerActivity : AppCompatActivity() {
             tvError.visibility = View.GONE
             setLoadingState(true)
             hideKeyboard()
+            val requestId = UUID.randomUUID().toString()
+            activeAnalysisRequestId = requestId
+            val endpoint = BackendApi.endpoint(AnalysisApi.HYBRID_ANALYSIS_PATH)
+            if (BuildConfig.DEBUG) {
+                Log.i(TAG, "analysis requestId=$requestId method=POST endpoint=$endpoint")
+            }
 
             Thread({
                 try {
@@ -168,7 +183,7 @@ class MessageAnalyzerActivity : AppCompatActivity() {
                     val analysisAttempt = runBackendWithLocalFallback(
                         backendCall = {
                             AnalysisApi(BuildConfig.API_BASE_URL)
-                                .analyze(userMessage)
+                                .analyzeHybrid(userMessage, requestId)
                                 .withLocalThreatResult(localResult)
                         },
                         localFallback = { failure ->
@@ -181,6 +196,31 @@ class MessageAnalyzerActivity : AppCompatActivity() {
                     }
 
                     runOnUiThread {
+                        if (!isCurrentAnalysisRequest(requestId)) {
+                            if (BuildConfig.DEBUG) {
+                                Log.d(
+                                    TAG,
+                                    "Ignoring outdated analysis response requestId=$requestId"
+                                )
+                            }
+                            return@runOnUiThread
+                        }
+                        if (BuildConfig.DEBUG) {
+                            if (analysis.responseRequestId == null) {
+                                Log.w(
+                                    TAG,
+                                    "Backend omitted X-Request-ID response header " +
+                                        "requestId=$requestId"
+                                )
+                            }
+                            Log.i(
+                                TAG,
+                                "analysis response requestId=$requestId " +
+                                    "httpStatus=${analysis.httpStatusCode} " +
+                                    "backendRequestId=${analysis.responseRequestId ?: "missing"} " +
+                                    "prediction=${analysis.prediction} riskLevel=${analysis.riskLevel}"
+                            )
+                        }
                         showAnalysis(
                             analysis = analysis,
                             tvRiskLevel = tvRiskLevel,
@@ -196,21 +236,75 @@ class MessageAnalyzerActivity : AppCompatActivity() {
                         )
                     }
                 } catch (e: BackendApiException) {
-                    Log.w(TAG, "Analyzer returned HTTP ${e.responseCode}")
+                    if (BuildConfig.DEBUG) {
+                        Log.w(
+                            TAG,
+                            "Analysis failed requestId=$requestId responseCode=${e.responseCode} " +
+                                "exceptionType=${e.javaClass.simpleName}"
+                        )
+                    }
                     runOnUiThread {
-                        showError(e.message ?: getString(R.string.error_request_failed))
+                        if (!isCurrentAnalysisRequest(requestId)) return@runOnUiThread
+                        showError(
+                            networkFailureMessage(
+                                endpoint,
+                                e
+                            )
+                        )
                     }
                 } catch (e: InvalidAnalysisResponseException) {
-                    Log.e(TAG, "Analyzer returned an invalid response", e)
-                    runOnUiThread { showError(R.string.error_invalid_response) }
+                    if (BuildConfig.DEBUG) {
+                        Log.e(
+                            TAG,
+                            "Analysis failed requestId=$requestId " +
+                                "exceptionType=${e.javaClass.simpleName}"
+                        )
+                    }
+                    runOnUiThread {
+                        if (!isCurrentAnalysisRequest(requestId)) return@runOnUiThread
+                        showError(
+                            networkFailureMessage(
+                                endpoint,
+                                e
+                            )
+                        )
+                    }
                 } catch (e: IOException) {
-                    Log.e(TAG, "Could not reach the analyzer", e)
-                    runOnUiThread { showError(R.string.error_connection_failed) }
+                    if (BuildConfig.DEBUG) {
+                        Log.e(
+                            TAG,
+                            "Analysis failed requestId=$requestId " +
+                                "exceptionType=${e.javaClass.simpleName}"
+                        )
+                    }
+                    runOnUiThread {
+                        if (!isCurrentAnalysisRequest(requestId)) return@runOnUiThread
+                        showError(
+                            backendFailureMessage(
+                                endpoint,
+                                e
+                            )
+                        )
+                    }
                 } catch (e: Exception) {
-                    Log.e(TAG, "Unexpected analysis request failure", e)
-                    runOnUiThread { showError(R.string.error_request_failed) }
+                    if (BuildConfig.DEBUG) {
+                        Log.e(
+                            TAG,
+                            "Analysis failed requestId=$requestId " +
+                                "exceptionType=${e.javaClass.simpleName}"
+                        )
+                    }
+                    runOnUiThread {
+                        if (!isCurrentAnalysisRequest(requestId)) return@runOnUiThread
+                        showError(R.string.error_request_failed)
+                    }
                 } finally {
-                    runOnUiThread { setLoadingState(false) }
+                    runOnUiThread {
+                        if (activeAnalysisRequestId == requestId) {
+                            activeAnalysisRequestId = null
+                            setLoadingState(false)
+                        }
+                    }
                 }
             }, "CyberSOS-analysis").start()
         }
@@ -331,6 +425,9 @@ class MessageAnalyzerActivity : AppCompatActivity() {
     private fun updateCharacterCount(tvCount: TextView, length: Int) {
         tvCount.text = getString(R.string.char_count_format, length)
     }
+
+    private fun isCurrentAnalysisRequest(requestId: String): Boolean =
+        activeAnalysisRequestId == requestId && !isFinishing && !isDestroyed
 
     private fun setLoadingState(isLoading: Boolean) {
         btnAnalyze.isEnabled = !isLoading

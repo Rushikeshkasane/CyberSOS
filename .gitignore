@@ -53,3 +53,5 @@ Thumbs.db
 # URL detection model
 ml/models/url_detection/*.joblib
 !ml/models/url_detection/url_phishing_pipeline_candidate.joblib
+# Android package files
+*.apk
