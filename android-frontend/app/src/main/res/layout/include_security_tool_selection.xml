@@ -40,4 +40,25 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp" />
+
+    <include
+        android:id="@+id/cardSecurityToolBrowserMonitor"
+        layout="@layout/include_security_tool_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" />
+
+    <include
+        android:id="@+id/cardSecurityToolAppScanner"
+        layout="@layout/include_security_tool_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" />
+
+    <include
+        android:id="@+id/cardSecurityToolNotificationHistory"
+        layout="@layout/include_security_tool_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" />
 </LinearLayout>

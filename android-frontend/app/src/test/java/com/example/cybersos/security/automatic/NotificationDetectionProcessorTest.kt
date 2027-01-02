@@ -71,14 +71,131 @@ class NotificationDetectionProcessorTest {
             notificationAccessGranted = true
         )
 
-        assertEquals(
-            NotificationProcessingOutcome.Analyzed(
-                ThreatLevel.SUSPICIOUS,
-                AnalysisStatus.ANALYZED
+        assertTrue(outcome is NotificationProcessingOutcome.Analyzed)
+        assertEquals(ThreatLevel.SUSPICIOUS, (outcome as NotificationProcessingOutcome.Analyzed).threatResult.threatLevel)
+        assertEquals(listOf(ThreatLevel.SUSPICIOUS), warnings)
+    }
+
+    @Test
+    fun gmailSuspiciousEmailNotificationProducesSuspicious() {
+        val warnings = mutableListOf<ThreatLevel>()
+        val processor = processor(warnings = warnings)
+
+        val outcome = processor.process(
+            NotificationEvent(
+                eventId = "test-event-1",
+                packageName = "com.google.android.gm",
+                notificationKey = "gmail-key-1",
+                title = "Urgent Bank Account Verification",
+                text = "URGENT: Your bank account is blocked. Verify your account immediately.",
+                bigText = null,
+                category = Notification.CATEGORY_EMAIL,
+                flags = 0,
+                postedAtMillis = 1234L
             ),
+            detectionEnabled = true,
+            notificationAccessGranted = true
+        )
+
+        assertTrue(outcome is NotificationProcessingOutcome.Analyzed)
+        assertEquals(ThreatLevel.SUSPICIOUS, (outcome as NotificationProcessingOutcome.Analyzed).threatResult.threatLevel)
+        assertEquals(listOf(ThreatLevel.SUSPICIOUS), warnings)
+    }
+
+    @Test
+    fun gmailNormalEmailNotificationProducesUnknown() {
+        val warnings = mutableListOf<ThreatLevel>()
+        val processor = processor(warnings = warnings)
+
+        val outcome = processor.process(
+            NotificationEvent(
+                eventId = "test-event-2",
+                packageName = "com.google.android.gm",
+                notificationKey = "gmail-key-2",
+                title = "College Project Meeting",
+                text = "Hello, our project meeting is scheduled for tomorrow at 10 AM. Please bring your documentation.",
+                bigText = null,
+                category = Notification.CATEGORY_EMAIL,
+                flags = 0,
+                postedAtMillis = 1234L
+            ),
+            detectionEnabled = true,
+            notificationAccessGranted = true
+        )
+
+        assertTrue(outcome is NotificationProcessingOutcome.Analyzed)
+        assertEquals(ThreatLevel.UNKNOWN, (outcome as NotificationProcessingOutcome.Analyzed).threatResult.threatLevel)
+        assertTrue(warnings.isEmpty())
+    }
+
+    @Test
+    fun unsupportedNotificationSourceRemainsRejected() {
+        val processor = processor()
+        val outcome = processor.process(
+            NotificationEvent(
+                eventId = "test-event-3",
+                packageName = "com.example.music",
+                notificationKey = "music-key",
+                title = "Now Playing",
+                text = "Song title",
+                bigText = null,
+                category = Notification.CATEGORY_TRANSPORT,
+                flags = 0,
+                postedAtMillis = 1234L
+            ),
+            detectionEnabled = true,
+            notificationAccessGranted = true
+        )
+
+        assertEquals(
+            NotificationProcessingOutcome.Ignored(NotificationIgnoreReason.SOURCE_NOT_ALLOWED),
             outcome
         )
-        assertEquals(listOf(ThreatLevel.SUSPICIOUS), warnings)
+    }
+
+    @Test
+    fun normalCollegeConversationDoesNotTriggerWarning() {
+        val warnings = mutableListOf<ThreatLevel>()
+        val processor = processor(warnings = warnings)
+
+        val outcome = processor.process(
+            event(
+                title = "Friend",
+                text = "Hey! Are you coming to college tomorrow? We have a project meeting at 10 AM."
+            ),
+            detectionEnabled = true,
+            notificationAccessGranted = true
+        )
+
+        assertTrue(outcome is NotificationProcessingOutcome.Analyzed)
+        assertEquals(ThreatLevel.UNKNOWN, (outcome as NotificationProcessingOutcome.Analyzed).threatResult.threatLevel)
+        assertTrue(warnings.isEmpty())
+    }
+
+    @Test
+    fun olderSuspiciousMessageFollowedByNormalLatestMessageDoesNotTriggerWarning() {
+        val warnings = mutableListOf<ThreatLevel>()
+        val processor = processor(warnings = warnings)
+
+        val outcome = processor.process(
+            NotificationEvent(
+                eventId = "test-event-4",
+                packageName = sourcePackage,
+                notificationKey = "key",
+                title = "Contact",
+                text = "Hey! Are you coming to college tomorrow?",
+                bigText = "Transfer money immediately to avoid account suspension.\nHey! Are you coming to college tomorrow?",
+                category = Notification.CATEGORY_MESSAGE,
+                flags = 0,
+                postedAtMillis = 1234L
+            ),
+            detectionEnabled = true,
+            notificationAccessGranted = true
+        )
+
+        assertTrue(outcome is NotificationProcessingOutcome.Analyzed)
+        assertEquals(ThreatLevel.UNKNOWN, (outcome as NotificationProcessingOutcome.Analyzed).threatResult.threatLevel)
+        assertTrue(warnings.isEmpty())
     }
 
     @Test
@@ -92,13 +209,8 @@ class NotificationDetectionProcessorTest {
             notificationAccessGranted = true
         )
 
-        assertEquals(
-            NotificationProcessingOutcome.Analyzed(
-                ThreatLevel.UNKNOWN,
-                AnalysisStatus.ANALYZED
-            ),
-            outcome
-        )
+        assertTrue(outcome is NotificationProcessingOutcome.Analyzed)
+        assertEquals(ThreatLevel.UNKNOWN, (outcome as NotificationProcessingOutcome.Analyzed).threatResult.threatLevel)
         assertTrue(warnings.isEmpty())
     }
 
@@ -213,7 +325,7 @@ class NotificationDetectionProcessorTest {
             automaticDetectionManager = AutomaticDetectionManager(
                 SecurityEngine(listOf(localOnlyAnalyzer))
             ),
-            warningSink = {}
+            warningSink = { _, _, _ -> }
         )
 
         val outcome = processor.process(
@@ -234,7 +346,7 @@ class NotificationDetectionProcessorTest {
             automaticDetectionManager = AutomaticDetectionManager(
                 SecurityEngine(listOf(LocalRuleAnalyzer()))
             ),
-            warningSink = {},
+            warningSink = { _, _, _ -> },
             sourcePolicy = NotificationSourcePolicy(
                 allowedPackageNames = setOf("com.allowed.chat")
             )
@@ -269,11 +381,12 @@ class NotificationDetectionProcessorTest {
             automaticDetectionManager = AutomaticDetectionManager(
                 SecurityEngine(listOf(analyzer))
             ),
-            warningSink = warnings::add
+            warningSink = { _, _, result -> warnings.add(result.threatLevel) }
         )
     }
 
     private fun event(
+        eventId: String = "test-event-id",
         packageName: String = sourcePackage,
         key: String = "notification-key",
         title: String? = null,
@@ -281,6 +394,7 @@ class NotificationDetectionProcessorTest {
         bigText: String? = null,
         category: String? = Notification.CATEGORY_MESSAGE
     ) = NotificationEvent(
+        eventId = eventId,
         packageName = packageName,
         notificationKey = key,
         title = title,
