@@ -14,11 +14,14 @@ class AndroidApiContractTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.get_json()["status"], "success")
 
-    def test_login_and_registration_are_explicitly_unimplemented(self):
+    def test_integrated_auth_routes_exist(self):
         requests = (
-            ("/login", {"email": "user@example.test", "password": "dummy"}),
             (
-                "/register",
+                "/api/auth/login",
+                {"email": "user@example.test", "password": "dummy"},
+            ),
+            (
+                "/api/auth/register",
                 {
                     "full_name": "Test User",
                     "email": "user@example.test",
@@ -34,13 +37,9 @@ class AndroidApiContractTests(unittest.TestCase):
             with self.subTest(path=path):
                 response = self.client.post(path, json=payload)
 
-                self.assertEqual(response.status_code, 404)
+                self.assertNotEqual(response.status_code, 404)
                 self.assertTrue(response.is_json)
                 self.assertFalse(response.get_json()["success"])
-                self.assertEqual(
-                    response.get_json()["error"],
-                    "endpoint_not_implemented",
-                )
 
     def test_android_message_endpoint_returns_expected_contract(self):
         response = self.client.post(

@@ -319,8 +319,11 @@ internal class AuthRepository private constructor(context: Context) {
     ): T {
         val body = response.body()
         if (!response.isSuccessful || body == null || !success(body)) {
-            val errorBody = response.errorBody()?.string()
-            val error = errorBody?.let(::parseApiError)
+            val responseBody = response.errorBody()?.string()
+                ?.takeIf(String::isNotBlank)
+                ?: body?.let { Gson().toJson(it) }
+                ?.takeIf(String::isNotBlank)
+            val error = responseBody?.let(::parseApiError)
             val message = error?.first
                 ?: "Authentication request failed (HTTP ${response.code()})."
             throw AuthApiException(

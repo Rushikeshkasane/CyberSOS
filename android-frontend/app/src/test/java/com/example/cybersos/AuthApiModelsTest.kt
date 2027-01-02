@@ -90,6 +90,7 @@ class AuthApiModelsTest {
                   "success": true,
                   "message": "Login successful.",
                   "access_token": "test-token",
+                  "session_id": "session-id",
                   "user": {
                     "id": 7,
                     "name": "A User",
@@ -103,6 +104,7 @@ class AuthApiModelsTest {
 
         assertTrue(response.success)
         assertEquals("test-token", response.access_token)
+        assertEquals("session-id", response.session_id)
         assertEquals(7, response.user?.id)
         assertEquals("user@example.test", response.user?.email)
         assertFalse(gson.toJson(response).contains("password_hash"))
