@@ -15,13 +15,11 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
-import org.json.JSONObject
-import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
+import kotlinx.coroutines.launch
 
 /**
  * Two-Step Registration screen for CyberSOS 360.
@@ -56,7 +54,6 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var tvReqSpecial: TextView
     private lateinit var cbTerms: CheckBox
     private lateinit var tvRegisterError: TextView
-    private lateinit var btnRegisterBypass: Button
     private lateinit var btnStep2Back: Button
     private lateinit var btnPerformRegister: Button
     private lateinit var progressRegister: ProgressBar
@@ -115,7 +112,6 @@ class RegisterActivity : AppCompatActivity() {
         tvReqSpecial = findViewById(R.id.tvReqSpecial)
         cbTerms = findViewById(R.id.cbTerms)
         tvRegisterError = findViewById(R.id.tvRegisterError)
-        btnRegisterBypass = findViewById(R.id.btnRegisterBypass)
         btnStep2Back = findViewById(R.id.btnStep2Back)
         btnPerformRegister = findViewById(R.id.btnPerformRegister)
         progressRegister = findViewById(R.id.progressRegister)
@@ -135,19 +131,6 @@ class RegisterActivity : AppCompatActivity() {
 
         btnStep2Back.setOnClickListener {
             navigateToStep(1)
-        }
-
-        cbTerms.setOnClickListener {
-            Toast.makeText(
-                this,
-                getString(R.string.msg_policy_pending),
-                Toast.LENGTH_SHORT
-            ).show()
-        }
-
-        btnRegisterBypass.setOnClickListener {
-            startActivity(Intent(this, MainActivity::class.java))
-            finish()
         }
 
         btnPerformRegister.setOnClickListener {
@@ -240,7 +223,7 @@ class RegisterActivity : AppCompatActivity() {
             tilEmail.error = null
         }
 
-        if (mobile.isNotEmpty() && mobile.length != 10) {
+        if (mobile.length != 10 || mobile.any { !it.isDigit() }) {
             tilMobile.error = getString(R.string.error_invalid_mobile)
             isValid = false
         } else {
@@ -284,7 +267,12 @@ class RegisterActivity : AppCompatActivity() {
 
         var isValid = true
 
-        if (password.length < 12) {
+        val meetsPasswordContract = password.length in 12..128 &&
+            password.contains(Regex("[A-Z]")) &&
+            password.contains(Regex("[a-z]")) &&
+            password.contains(Regex("[0-9]")) &&
+            password.contains(Regex("[^A-Za-z0-9]"))
+        if (!meetsPasswordContract) {
             tilPassword.error = getString(R.string.error_password_min_length)
             isValid = false
         } else {
@@ -313,91 +301,76 @@ class RegisterActivity : AppCompatActivity() {
     private fun submitRegistration() {
         setLoadingState(true)
         tvRegisterError.visibility = View.GONE
-        btnRegisterBypass.visibility = View.GONE
 
         val fullName = etFullName.text.toString().trim()
         val email = etEmail.text.toString().trim()
-        val mobile = etMobile.text.toString().trim()
-        val selectedLanguageText = actvLanguage.text.toString().trim()
-        val languageCode = languageCodeMap[selectedLanguageText] ?: "en"
+        val phoneNumber = "+91" + etMobile.text.toString().trim()
         val password = etPassword.text.toString()
 
-        Thread({
-            var connection: HttpURLConnection? = null
+        lifecycleScope.launch {
             try {
-                val url = URL("${BuildConfig.API_BASE_URL.trimEnd('/')}/register")
-                connection = url.openConnection() as HttpURLConnection
-                connection.requestMethod = "POST"
-                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
-                connection.setRequestProperty("Accept", "application/json")
-                connection.doOutput = true
-                connection.connectTimeout = 8_000
-                connection.readTimeout = 8_000
-
-                val payload = JSONObject().apply {
-                    put("full_name", fullName)
-                    put("email", email)
-                    if (mobile.isNotEmpty()) {
-                        put("mobile_number", "+91$mobile")
-                    }
-                    put("preferred_language", languageCode)
-                    put("password", password)
-                    put("terms_accepted", true)
-                }.toString()
-
-                connection.outputStream.use { output ->
-                    output.write(payload.toByteArray(Charsets.UTF_8))
-                }
-
-                val responseCode = connection.responseCode
-                if (responseCode in 200..299) {
-                    runOnUiThread {
-                        Toast.makeText(
-                            this,
-                            "Account created successfully!",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                        finish()
-                    }
+                val response = AuthRepository.getInstance(applicationContext)
+                    .register(fullName, email, phoneNumber, password)
+                val registrationId = response.registration_id
+                    ?.takeIf(String::isNotBlank)
+                    ?: throw AuthApiException(
+                        "The registration response did not include a verification request."
+                    )
+                startActivity(Intent(this@RegisterActivity, AuthChallengeActivity::class.java).apply {
+                    putExtra(AuthChallengeActivity.EXTRA_MODE, AuthChallengeActivity.MODE_REGISTRATION)
+                    putExtra(AuthChallengeActivity.EXTRA_CHANNEL, AuthChallengeActivity.CHANNEL_EMAIL)
+                    putExtra(AuthChallengeActivity.EXTRA_REGISTRATION_ID, registrationId)
+                    putExtra(
+                        AuthChallengeActivity.EXTRA_EXPIRES_IN,
+                        response.expires_in ?: AuthChallengeActivity.DEFAULT_EXPIRES_IN
+                    )
+                    putExtra(
+                        AuthChallengeActivity.EXTRA_RESEND_AFTER,
+                        response.resend_after ?: AuthChallengeActivity.DEFAULT_RESEND_AFTER
+                    )
+                })
+                finish()
+            } catch (error: AuthApiException) {
+                val registrationId = error.registrationId
+                if (registrationId != null) {
+                    startActivity(
+                        Intent(this@RegisterActivity, AuthChallengeActivity::class.java).apply {
+                            putExtra(
+                                AuthChallengeActivity.EXTRA_MODE,
+                                AuthChallengeActivity.MODE_REGISTRATION
+                            )
+                            putExtra(
+                                AuthChallengeActivity.EXTRA_CHANNEL,
+                                AuthChallengeActivity.CHANNEL_EMAIL
+                            )
+                            putExtra(
+                                AuthChallengeActivity.EXTRA_REGISTRATION_ID,
+                                registrationId
+                            )
+                            putExtra(
+                                AuthChallengeActivity.EXTRA_INITIAL_MESSAGE,
+                                error.message ?: getString(R.string.msg_auth_request_failed)
+                            )
+                        }
+                    )
+                    finish()
                 } else {
-                    val errorText = connection.errorStream
-                        ?.bufferedReader(Charsets.UTF_8)
-                        ?.use { it.readText() }
-                        ?: ""
-                    val serverMessage = try {
-                        JSONObject(errorText).optString("error", "Registration failed")
-                    } catch (e: Exception) {
-                        "Server returned HTTP $responseCode"
-                    }
-                    runOnUiThread {
-                        showRegisterError("$serverMessage\n\n${getString(R.string.msg_auth_api_pending)}")
-                    }
-                }
-            } catch (e: IOException) {
-                Log.w(TAG, "Registration endpoint connection failed", e)
-                runOnUiThread {
                     showRegisterError(
-                        "${getString(R.string.msg_auth_api_pending)}\n\n" +
-                                "API Contract: POST ${BuildConfig.API_BASE_URL}/register\n" +
-                                "Payload: full_name, email, mobile_number, preferred_language, password, terms_accepted"
+                        error.message ?: getString(R.string.msg_auth_request_failed)
                     )
                 }
-            } catch (e: Exception) {
-                Log.e(TAG, "Registration error", e)
-                runOnUiThread {
-                    showRegisterError(getString(R.string.msg_auth_api_pending))
-                }
+            } catch (error: Exception) {
+                Log.e(TAG, "Registration request failed.", error)
+                showRegisterError(getString(R.string.msg_auth_network_error))
             } finally {
-                connection?.disconnect()
-                runOnUiThread { setLoadingState(false) }
+                setLoadingState(false)
             }
-        }, "CyberSOS-register").start()
+        }
     }
 
     private fun showRegisterError(message: String) {
         tvRegisterError.text = message
         tvRegisterError.visibility = View.VISIBLE
-        btnRegisterBypass.visibility = View.VISIBLE
     }
 
     private fun setLoadingState(isLoading: Boolean) {
@@ -411,7 +384,7 @@ class RegisterActivity : AppCompatActivity() {
     }
 
     private companion object {
+        const val TAG = "RegisterActivity"
         const val KEY_CURRENT_STEP = "key_current_step"
-        const val TAG = "CyberSOS-Register"
     }
 }

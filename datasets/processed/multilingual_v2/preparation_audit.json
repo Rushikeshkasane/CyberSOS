@@ -1,0 +1,199 @@
+{
+  "input_path": "datasets\\raw\\cybersos_multilingual_seed.csv",
+  "input_encoding": "UTF-8",
+  "rows_before_cleaning": 80,
+  "rows_after_cleaning": 80,
+  "rows_sent_for_review": 0,
+  "missing_values_by_column": {
+    "text": 0,
+    "label": 0,
+    "language": 0,
+    "category": 0,
+    "source": 0,
+    "scenario_id": 0
+  },
+  "missing_or_empty_required_values_by_column": {
+    "text": 0,
+    "label": 0,
+    "language": 0,
+    "category": 0,
+    "source": 0,
+    "scenario_id": 0
+  },
+  "duplicate_normalized_text_rows": 0,
+  "duplicate_rows_removed": 0,
+  "conflicting_normalized_texts": 0,
+  "ambiguous_label_rows": 0,
+  "before_counts": {
+    "label": {
+      "scam": 40,
+      "safe": 40
+    },
+    "language": {
+      "english": 20,
+      "hindi": 20,
+      "marathi": 20,
+      "roman_marathi": 20
+    },
+    "source": {
+      "synthetic": 80
+    }
+  },
+  "after_counts": {
+    "label": {
+      "scam": 40,
+      "safe": 40
+    },
+    "language": {
+      "English": 20,
+      "Hindi": 20,
+      "Marathi": 20,
+      "Romanized Marathi": 20
+    },
+    "source": {
+      "synthetic": 80
+    }
+  },
+  "existing_datasets_scanned": [
+    {
+      "dataset": "datasets\\marathi\\processed\\marathi_candidates.csv",
+      "rows": 4456,
+      "text_columns_checked": [
+        "message",
+        "original_english"
+      ]
+    },
+    {
+      "dataset": "datasets\\marathi\\processed\\marathi_excluded_for_review.csv",
+      "rows": 1116,
+      "text_columns_checked": [
+        "message",
+        "original_english"
+      ]
+    },
+    {
+      "dataset": "datasets\\marathi\\processed\\marathi_manual_review.xlsx::Marathi Review",
+      "rows": 100,
+      "text_columns_checked": [
+        "message",
+        "original_english"
+      ]
+    },
+    {
+      "dataset": "datasets\\marathi\\processed\\marathi_manual_review_sample.csv",
+      "rows": 100,
+      "text_columns_checked": [
+        "message",
+        "original_english"
+      ]
+    },
+    {
+      "dataset": "datasets\\marathi\\processed\\marathi_quality_report.csv",
+      "rows": 5572,
+      "text_columns_checked": [
+        "message",
+        "original_english"
+      ]
+    },
+    {
+      "dataset": "datasets\\marathi\\processed\\marathi_review.csv",
+      "rows": 5572,
+      "text_columns_checked": [
+        "message",
+        "original_english"
+      ]
+    },
+    {
+      "dataset": "datasets\\marathi\\raw\\data-augmented.csv",
+      "rows": 5572,
+      "text_columns_checked": [
+        "text"
+      ]
+    },
+    {
+      "dataset": "datasets\\marathi\\raw\\marathi_indian_dataset.csv",
+      "rows": 0,
+      "text_columns_checked": [
+        "message"
+      ]
+    },
+    {
+      "dataset": "datasets\\marathi\\raw\\marathi_scam_training_seed.csv",
+      "rows": 90,
+      "text_columns_checked": [
+        "message"
+      ]
+    },
+    {
+      "dataset": "datasets\\processed\\cleaned_messages.csv",
+      "rows": 5156,
+      "text_columns_checked": [
+        "message",
+        "cleaned_message"
+      ]
+    },
+    {
+      "dataset": "datasets\\processed\\combined_scam_dataset.csv",
+      "rows": 85679,
+      "text_columns_checked": [
+        "message"
+      ]
+    },
+    {
+      "dataset": "datasets\\processed\\combined_scam_dataset_3class.csv",
+      "rows": 85679,
+      "text_columns_checked": [
+        "message"
+      ]
+    },
+    {
+      "dataset": "datasets\\processed\\combined_scam_dataset_3class_experimental.csv",
+      "rows": 85769,
+      "text_columns_checked": [
+        "message"
+      ]
+    },
+    {
+      "dataset": "datasets\\processed\\messages.csv",
+      "rows": 5158,
+      "text_columns_checked": [
+        "message"
+      ]
+    },
+    {
+      "dataset": "datasets\\raw\\scamshield\\test\\data-00000-of-00001.arrow",
+      "rows": 8202,
+      "text_columns_checked": [
+        "text"
+      ]
+    },
+    {
+      "dataset": "datasets\\raw\\scamshield\\train\\data-00000-of-00001.arrow",
+      "rows": 69286,
+      "text_columns_checked": [
+        "text"
+      ]
+    },
+    {
+      "dataset": "datasets\\raw\\scamshield\\validation\\data-00000-of-00001.arrow",
+      "rows": 8192,
+      "text_columns_checked": [
+        "text"
+      ]
+    },
+    {
+      "dataset": "datasets\\raw\\SMSSpamCollection",
+      "rows": 5572,
+      "text_columns_checked": [
+        "message"
+      ]
+    }
+  ],
+  "exact_text_overlaps_with_existing_datasets": [],
+  "input_scenario_id_present": true,
+  "scenario_group_count": 10,
+  "feature_columns": [
+    "text"
+  ],
+  "raw_file_modified": false
+}

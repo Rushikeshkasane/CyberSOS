@@ -376,23 +376,6 @@
                 android:textColor="@color/error_red"
                 android:textSize="13sp"
                 android:visibility="gone"
-                tools:text="Registration API is pending backend implementation."
-                tools:visibility="visible" />
-
-            <!-- BYPASS / DASHBOARD BUTTON (Visible when authentication backend is pending) -->
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnRegisterBypass"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/chip_bg_selector"
-                android:paddingHorizontal="16dp"
-                android:text="@string/btn_bypass_to_analyzer"
-                android:textAllCaps="false"
-                android:textColor="@color/accent_cyan"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                android:visibility="gone"
                 tools:visibility="visible" />
 
             <!-- ACTION BUTTONS ROW: BACK & SUBMIT -->

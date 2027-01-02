@@ -36,6 +36,21 @@ server must listen on `0.0.0.0` for LAN access; the command above does so.
 Cleartext HTTP is enabled only in debug builds. Configure an HTTPS URL for
 release builds.
 
+Login and registration use `POST /api/auth/login` and
+`POST /api/auth/register`. A successful login token is encrypted with an
+AES-GCM key held by Android Keystore and checked with `GET /api/auth/me` when
+the login activity starts. Logout is available from the QR Scanner Settings
+and URL Scanner Settings screens; it calls `POST /api/auth/logout` and clears
+the local token. The Retrofit authorization interceptor sends the bearer token
+for protected authentication requests. Authentication uses the same configured
+backend URL by default and can be configured independently with
+`CYBERSOS_AUTH_API_BASE_URL` (use `http://10.0.2.2:5000/` for the Android
+emulator), for example:
+
+```powershell
+.\gradlew.bat assembleDebug -PCYBERSOS_AUTH_API_BASE_URL=http://192.168.1.25:5000/
+```
+
 The app rejects blank messages and messages longer than 5,000 characters before
 sending them to `POST /analyze`.
 

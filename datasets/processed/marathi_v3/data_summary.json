@@ -1,0 +1,230 @@
+{
+  "category_label_audit": [
+    {
+      "category": "bank_alert",
+      "fraud_label_verified": false,
+      "interpretation": "Bank notification category; includes no message-level verified provenance.",
+      "label_counts": {
+        "ham": 150
+      },
+      "script_counts": {
+        "devanagari": 150
+      }
+    },
+    {
+      "category": "community",
+      "fraud_label_verified": false,
+      "interpretation": "Community information; not inherently scam-related.",
+      "label_counts": {
+        "ham": 126
+      },
+      "script_counts": {
+        "devanagari": 126
+      }
+    },
+    {
+      "category": "electricity_scam",
+      "fraud_label_verified": false,
+      "interpretation": "Category name alleges a scam; message-level fraud is unverified.",
+      "label_counts": {
+        "spam": 41
+      },
+      "script_counts": {
+        "devanagari": 40,
+        "roman": 1
+      }
+    },
+    {
+      "category": "investment_betting",
+      "fraud_label_verified": false,
+      "interpretation": "Investment/betting promotion; may be spam without being fraud.",
+      "label_counts": {
+        "spam": 52
+      },
+      "script_counts": {
+        "devanagari": 47,
+        "roman": 5
+      }
+    },
+    {
+      "category": "job_scam",
+      "fraud_label_verified": false,
+      "interpretation": "Category name alleges a scam; message-level fraud is unverified.",
+      "label_counts": {
+        "spam": 84
+      },
+      "script_counts": {
+        "devanagari": 76,
+        "roman": 8
+      }
+    },
+    {
+      "category": "kyc_phishing",
+      "fraud_label_verified": false,
+      "interpretation": "Category name alleges phishing; message-level fraud is unverified.",
+      "label_counts": {
+        "spam": 27
+      },
+      "script_counts": {
+        "devanagari": 27
+      }
+    },
+    {
+      "category": "loan",
+      "fraud_label_verified": false,
+      "interpretation": "Loan solicitation may be fraudulent or ordinary advertising; ambiguous.",
+      "label_counts": {
+        "spam": 100
+      },
+      "script_counts": {
+        "devanagari": 95,
+        "roman": 5
+      }
+    },
+    {
+      "category": "lottery",
+      "fraud_label_verified": false,
+      "interpretation": "Prize/lottery solicitation; fraud cannot be confirmed from category alone.",
+      "label_counts": {
+        "spam": 50
+      },
+      "script_counts": {
+        "devanagari": 45,
+        "roman": 5
+      }
+    },
+    {
+      "category": "otp",
+      "fraud_label_verified": false,
+      "interpretation": "OTP-related messages; category includes legitimate and potentially unsafe contexts.",
+      "label_counts": {
+        "ham": 150
+      },
+      "script_counts": {
+        "devanagari": 120,
+        "roman": 30
+      }
+    },
+    {
+      "category": "personal",
+      "fraud_label_verified": false,
+      "interpretation": "Personal communication; not inherently scam-related.",
+      "label_counts": {
+        "ham": 102
+      },
+      "script_counts": {
+        "devanagari": 102
+      }
+    },
+    {
+      "category": "promotion",
+      "fraud_label_verified": false,
+      "interpretation": "Ordinary advertising/promotional spam; not inherently a scam.",
+      "label_counts": {
+        "spam": 70
+      },
+      "script_counts": {
+        "devanagari": 70
+      }
+    },
+    {
+      "category": "school_work",
+      "fraud_label_verified": false,
+      "interpretation": "School/work communication; not inherently scam-related.",
+      "label_counts": {
+        "ham": 99
+      },
+      "script_counts": {
+        "devanagari": 99
+      }
+    },
+    {
+      "category": "service",
+      "fraud_label_verified": false,
+      "interpretation": "Service notification; not inherently scam-related.",
+      "label_counts": {
+        "ham": 56
+      },
+      "script_counts": {
+        "devanagari": 56
+      }
+    }
+  ],
+  "class_distribution": {
+    "cleaned": {
+      "ham": 683,
+      "spam": 424
+    },
+    "source": {
+      "ham": 683,
+      "spam": 424
+    },
+    "test": {
+      "ham": 134,
+      "spam": 81
+    },
+    "train": {
+      "ham": 393,
+      "spam": 251
+    },
+    "validation": {
+      "ham": 156,
+      "spam": 92
+    }
+  },
+  "class_meanings": {
+    "ham": "dataset-labeled ham",
+    "spam": "dataset-labeled spam"
+  },
+  "exclusion_reason_counts": {},
+  "feature_policy": {
+    "excluded_predictive_fields": [
+      "id",
+      "category",
+      "script",
+      "template_id",
+      "split",
+      "source",
+      "source_row",
+      "split_group",
+      "label"
+    ],
+    "model_input": [
+      "text"
+    ],
+    "unicode_normalization": "NFC"
+  },
+  "fraud_labels_verified": false,
+  "generated_on": "2026-12-29",
+  "grouping": {
+    "crossing_group_ids": [],
+    "eligible_groups_crossing_supplied_splits": 0,
+    "group_count": 65,
+    "groups_crossing_supplied_splits": 0,
+    "near_duplicate_pairs_grouped": 7210,
+    "split_assignment_error": null,
+    "split_group_overlap": {
+      "train_vs_test": false,
+      "train_vs_validation": false,
+      "validation_vs_test": false
+    },
+    "split_strategy": "reused_existing_grouped_split",
+    "template_ids_grouped": true,
+    "training_ready": true
+  },
+  "label_task": "experimental spam-versus-ham detection; not verified scam detection",
+  "row_counts": {
+    "cleaned_eligible": 1107,
+    "excluded": 0,
+    "source": 1107,
+    "test": 215,
+    "train": 644,
+    "validation": 248
+  },
+  "source": "datasets\\raw\\marathi_sms_spam.csv",
+  "test_set": {
+    "limitation": "The held-out test is a dataset-provided or grouped synthetic/template partition; no independent real-world test set was supplied.",
+    "real_world_independent_test_available": false,
+    "reserved_before_model_selection": true
+  }
+}

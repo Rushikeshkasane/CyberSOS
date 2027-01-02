@@ -1,0 +1,130 @@
+{
+  "model_version": "advanced_v3",
+  "created_date": "2026-12-29",
+  "synthetic_data_disclosure": "All v3 training, validation, and synthetic-test examples are hand-authored synthetic messages composed from category-specific phrase families. They are not real-world measurements or verified fraud cases.",
+  "target": "experimental spam/ham classification, not verified scam detection",
+  "random_seed": 20261230,
+  "split_method": "Category/template families are assigned to train/validation/test before message variants are composed. Every script variant of a category stays in the same partition.",
+  "split_category_counts": {
+    "train": 8,
+    "validation": 2,
+    "test": 2
+  },
+  "messages_per_script_family": 27,
+  "dataset_path": "ml_practice\\data\\marathi_sms_advanced_v3.csv",
+  "regression_path": "ml_practice\\data\\marathi_sms_advanced_v3_regression.csv",
+  "regression_used_for_training_or_model_selection": false,
+  "exact_text_overlap_with_regression": {
+    "train_regression_exact": 0,
+    "validation_regression_exact": 0,
+    "test_regression_exact": 0
+  },
+  "data_audit": {
+    "row_count": 1944,
+    "class_counts": {
+      "spam": 972,
+      "ham": 972
+    },
+    "split_class_counts": {
+      "train": {
+        "spam": 648,
+        "ham": 648
+      },
+      "validation": {
+        "spam": 162,
+        "ham": 162
+      },
+      "test": {
+        "spam": 162,
+        "ham": 162
+      }
+    },
+    "script_counts_by_split": {
+      "train": {
+        "devanagari": 432,
+        "mixed": 432,
+        "roman": 432
+      },
+      "validation": {
+        "devanagari": 108,
+        "roman": 108,
+        "mixed": 108
+      },
+      "test": {
+        "devanagari": 108,
+        "mixed": 108,
+        "roman": 108
+      }
+    },
+    "group_counts_by_split": {
+      "train": 16,
+      "test": 4,
+      "validation": 4
+    },
+    "group_overlap": {
+      "train_validation": [],
+      "train_test": [],
+      "validation_test": []
+    },
+    "exact_duplicate_count": 0,
+    "near_duplicate_rows_at_similarity_0_86": 0,
+    "near_duplicate_definition": "Candidates are checked against every already accepted message using the repository NearDuplicateIndex at a SequenceMatcher ratio of 0.86."
+  },
+  "group_split_assignment": {
+    "spam:upi_wallet_payment_fraud": "train",
+    "spam:bank_account_blocking": "train",
+    "spam:otp_pin_password_theft": "train",
+    "spam:electricity_disconnection": "train",
+    "spam:delivery_parcel_fraud": "train",
+    "spam:kyc_identity_fraud": "train",
+    "spam:qr_payment_fraud": "train",
+    "spam:government_scheme_impersonation": "train",
+    "spam:fake_job_registration": "validation",
+    "spam:loan_advance_fee": "validation",
+    "spam:lottery_prize_reward": "test",
+    "spam:fake_customer_care_malicious_link": "test",
+    "ham:personal_family": "train",
+    "ham:bank_credit_debit_notification": "train",
+    "ham:utility_information": "train",
+    "ham:government_information": "train",
+    "ham:genuine_otp_notification": "train",
+    "ham:genuine_job_interview": "train",
+    "ham:meeting_notifications": "train",
+    "ham:legitimate_sensitive_vocabulary": "train",
+    "ham:genuine_shopping_offer": "validation",
+    "ham:college_messages": "validation",
+    "ham:genuine_delivery_notification": "test",
+    "ham:genuine_payment_confirmation": "test"
+  },
+  "privacy_note": "Only symbolic placeholders such as <OTP>, <URL>, and <PHONE> are used; no actual credential or personal number is included.",
+  "class_categories": {
+    "spam": [
+      "bank_account_blocking",
+      "kyc_identity_fraud",
+      "otp_pin_password_theft",
+      "lottery_prize_reward",
+      "upi_wallet_payment_fraud",
+      "qr_payment_fraud",
+      "electricity_disconnection",
+      "delivery_parcel_fraud",
+      "fake_job_registration",
+      "loan_advance_fee",
+      "government_scheme_impersonation",
+      "fake_customer_care_malicious_link"
+    ],
+    "ham": [
+      "personal_family",
+      "bank_credit_debit_notification",
+      "genuine_otp_notification",
+      "genuine_payment_confirmation",
+      "government_information",
+      "genuine_delivery_notification",
+      "genuine_job_interview",
+      "genuine_shopping_offer",
+      "college_messages",
+      "meeting_notifications",
+      "legitimate_sensitive_vocabulary",
+      "utility_information"
+    ]
+  }
+}

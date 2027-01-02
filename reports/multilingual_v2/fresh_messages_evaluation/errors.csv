@@ -1,0 +1,4 @@
+model,source_row,scenario_id,language,text,label,true_target,predicted_target,candidate_scam_score
+existing_experimental_multilingual,3,parcel_001,English,Your parcel is ready for pickup at the reception desk.,safe,0,1,0.3821735034223603
+existing_experimental_multilingual,4,account_001,English,Your account will be closed unless you verify your details immediately using this link.,scam,1,0,0.6521683460887177
+multilingual_v2_candidate,4,account_001,English,Your account will be closed unless you verify your details immediately using this link.,scam,1,0,0.6521683460887177

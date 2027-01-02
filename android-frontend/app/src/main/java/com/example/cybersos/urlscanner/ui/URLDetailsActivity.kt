@@ -92,16 +92,25 @@ class URLDetailsActivity : QrThemeActivity() {
         val yes = getString(R.string.url_details_value_yes)
         val no = getString(R.string.url_details_value_no)
         val unavailable = getString(R.string.url_details_value_unavailable)
-        tvDomainInfo.text = getString(
-            R.string.url_details_domain_info_format,
-            analysis.domain.ifBlank { unavailable },
-            analysis.hostname.ifBlank { unavailable },
-            analysis.scheme ?: unavailable,
-            if (analysis.usesIpAddress) yes else no,
-            if (analysis.isKnownShortener) yes else no,
-            if (analysis.isPhishingPattern) yes else no,
-            if (analysis.isFakeGovernmentOrBank) yes else no
-        )
+        tvDomainInfo.text = if (analysis.backendPrediction != null) {
+            getString(
+                R.string.url_result_backend_domain_info_format,
+                analysis.domain.ifBlank { unavailable },
+                analysis.hostname.ifBlank { unavailable },
+                analysis.scheme ?: unavailable
+            )
+        } else {
+            getString(
+                R.string.url_details_domain_info_format,
+                analysis.domain.ifBlank { unavailable },
+                analysis.hostname.ifBlank { unavailable },
+                analysis.scheme ?: unavailable,
+                if (analysis.usesIpAddress) yes else no,
+                if (analysis.isKnownShortener) yes else no,
+                if (analysis.isPhishingPattern) yes else no,
+                if (analysis.isFakeGovernmentOrBank) yes else no
+            )
+        }
 
         val risk = analysis.riskAssessment
         val riskState = when {
@@ -110,14 +119,25 @@ class URLDetailsActivity : QrThemeActivity() {
             risk.level == UrlRiskLevel.MEDIUM || risk.score >= 30 -> UrlRiskLevel.MEDIUM
             else -> UrlRiskLevel.LOW
         }
-        val (label, color) = when (riskState) {
-            UrlRiskLevel.HIGH -> R.string.url_result_high_risk_label to R.color.url_danger
-            UrlRiskLevel.MEDIUM -> R.string.url_result_medium_risk_label to R.color.url_warning
-            UrlRiskLevel.LOW -> R.string.url_result_low_risk_label to R.color.url_safe
-            UrlRiskLevel.UNKNOWN -> R.string.url_result_unknown_label to R.color.url_warning
+        val prediction = analysis.backendPrediction
+        if (prediction != null) {
+            tvRiskStatus.text = getString(
+                R.string.url_result_prediction_format,
+                prediction.uppercase(Locale.ROOT)
+            )
+            tvRiskStatus.setTextColor(
+                getColor(if (prediction == "phishing") R.color.url_danger else R.color.url_safe)
+            )
+        } else {
+            val (label, color) = when (riskState) {
+                UrlRiskLevel.HIGH -> R.string.url_result_high_risk_label to R.color.url_danger
+                UrlRiskLevel.MEDIUM -> R.string.url_result_medium_risk_label to R.color.url_warning
+                UrlRiskLevel.LOW -> R.string.url_result_low_risk_label to R.color.url_safe
+                UrlRiskLevel.UNKNOWN -> R.string.url_result_unknown_label to R.color.url_warning
+            }
+            tvRiskStatus.text = getString(label)
+            tvRiskStatus.setTextColor(getColor(color))
         }
-        tvRiskStatus.text = getString(label)
-        tvRiskStatus.setTextColor(getColor(color))
 
         indicatorsContainer.removeAllViews()
         val indicators = analysis.indicators.ifEmpty {
@@ -134,8 +154,12 @@ class URLDetailsActivity : QrThemeActivity() {
         }
 
         recommendationsContainer.removeAllViews()
-        val recs = analysis.riskAssessment.recommendations.ifEmpty {
-            listOf(getString(R.string.url_details_default_recommendation))
+        val recs = if (analysis.backendPrediction != null) {
+            listOfNotNull(analysis.backendDisclaimer)
+        } else {
+            analysis.riskAssessment.recommendations.ifEmpty {
+                listOf(getString(R.string.url_details_default_recommendation))
+            }
         }
         recs.forEach { rec ->
             val tv = TextView(this).apply {

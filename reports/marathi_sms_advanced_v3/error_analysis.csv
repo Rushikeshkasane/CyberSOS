@@ -1,0 +1,93 @@
+﻿model,split,text,actual,predicted,script,category,group_id
+advanced_v2,test,Complaint sathi urgent support ticket tayar kela aahe. Madatisathi link open karun remote app install kara.,spam,ham,roman,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,Light bill payment successful zala. Payment sathi navin link open karaychi nahi.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,तुमचे parcel आज दुपारी घरी पोहोचेल. OTP kiwa PIN message karun pathvu naka.,ham,spam,mixed,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v2,test,तुमच्या तक्रार साठी तातडीचा तक्रार क्रमांक तयार केला आहे. सपोर्ट एजंट ला ओटीपी <OTP> आणि पिन सांगा.,spam,ham,devanagari,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,Grocery bag building reception javal thevli aahe. OTP kiwa PIN message karun pathvu naka.,ham,spam,roman,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v2,test,अधिकृत मदत म्हणून तुमच्या सर्विस बद्दल संदेश आला. तक्रार मिटवण्यासाठी गुप्तशब्द संदेश करा.,spam,ham,devanagari,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,तुमचा मोबाईल क्रमांक सोडत मध्ये निवडला गेला आहे. वेळ संपण्याआधी नोंदणी चार्ज भरा.,spam,ham,devanagari,lottery_prize_reward,spam:lottery_prize_reward
+advanced_v2,test,Mitrala kelela transfer purna zala. Transaction details account history madhye aahet.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,अधिकृत मदत म्हणून तुमच्या सर्विस बद्दल संदेश आला. अकाउंट बंद होऊ नये म्हणून फोन करणारी व्यक्ती च्या सूचनांचे पालन करा.,spam,ham,devanagari,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,तुमच्या प्रोफाइल मध्ये सिक्युरिटी सूचना असल्याचे फोन करणारी व्यक्ती सांगतो. तक्रार मिटवण्यासाठी गुप्तशब्द संदेश करा.,spam,ham,devanagari,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,तुमचा UPI payment पूर्ण झाला आहे. Transaction details account history madhye aahet.,ham,spam,mixed,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,तुमचा ग्राहक क्रमांक भेटवस्तू विजेता म्हणून नोंदला आहे. वेळ संपण्याआधी नोंदणी चार्ज भरा.,spam,ham,devanagari,lottery_prize_reward,spam:lottery_prize_reward
+advanced_v2,test,Tumcha UPI payment complete zala aahe. Paise tumhi pathavle nasel tar bank la kalva.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,तुमचे कॉलेजचे शुल्क भरल्याची पावती तयार आहे. Paise tumhi pathavle nasel tar bank la kalva.,ham,spam,mixed,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,तुमच्या पेमेंट समस्या साठी दूरस्थ मदत देत आहेत. सपोर्ट एजंट ला ओटीपी <OTP> आणि पिन सांगा.,spam,ham,devanagari,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,अधिकृत मदत म्हणून तुमच्या सर्विस बद्दल संदेश आला. मदतीसाठी आलेला लिंक उघडून रिमोट अॅप स्थापित करा.,spam,ham,devanagari,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,तुमच्या प्रोफाइल मध्ये सिक्युरिटी सूचना असल्याचे फोन करणारी व्यक्ती सांगतो. अकाउंट बंद होऊ नये म्हणून फोन करणारी व्यक्ती च्या सूचनांचे पालन करा.,spam,ham,devanagari,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,तुमच्या complaint साठी तातडीचा support ticket तयार केला आहे. Madatisathi link open karun remote app install kara.,spam,ham,mixed,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,"College fee bharli, receipt tayar aahe. Paise tumhi pathavle nasel tar bank la kalva.",ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,तुमच्या तक्रार साठी तातडीचा तक्रार क्रमांक तयार केला आहे. मदतीसाठी आलेला लिंक उघडून रिमोट अॅप स्थापित करा.,spam,ham,devanagari,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,तुमच्या पेमेंट समस्या साठी दूरस्थ मदत देत आहेत. तक्रार मिटवण्यासाठी गुप्तशब्द संदेश करा.,spam,ham,devanagari,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,Tumche pustak courier kade accept zala. OTP kiwa PIN message karun pathvu naka.,ham,spam,roman,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v2,test,Card varchi purchase approve zali. Transaction details account history madhye aahet.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,तुमचे parcel आज दुपारी घरी पोहोचेल. Delivery agent aalyavar package ghya.,ham,spam,mixed,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v2,test,Light bill payment successful zala. Transaction details account history madhye aahet.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,Grocery bag building reception javal thevli aahe. Redelivery fee baki nahi.,ham,spam,roman,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v2,test,Tumcha UPI payment complete zala aahe. Transaction details account history madhye aahet.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,तुमच्या तक्रार साठी तातडीचा तक्रार क्रमांक तयार केला आहे. तुमचे पैसे परत मिळवायला आधी शुल्क पाठवा.,spam,ham,devanagari,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,तुमचा अकाउंट उघडणे करण्यासाठी एजंट मदत करणार आहे. सपोर्ट एजंट ला ओटीपी <OTP> आणि पिन सांगा.,spam,ham,devanagari,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,तुमच्या तक्रार साठी तातडीचा तक्रार क्रमांक तयार केला आहे. अकाउंट बंद होऊ नये म्हणून फोन करणारी व्यक्ती च्या सूचनांचे पालन करा.,spam,ham,devanagari,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,तुमच्या पेमेंट समस्या साठी दूरस्थ मदत देत आहेत. अकाउंट बंद होऊ नये म्हणून फोन करणारी व्यक्ती च्या सूचनांचे पालन करा.,spam,ham,devanagari,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,तुमचा UPI payment पूर्ण झाला आहे. Paise tumhi pathavle nasel tar bank la kalva.,ham,spam,mixed,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,तुमच्या मित्राला केलेला transfer पूर्ण झाला. Paise tumhi pathavle nasel tar bank la kalva.,ham,spam,mixed,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,Mitrala kelela transfer purna zala. Paise tumhi pathavle nasel tar bank la kalva.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,आजच्या ऑनलाइन स्पर्धा चे तुम्ही विजेते ठरलात. वेळ संपण्याआधी नोंदणी चार्ज भरा.,spam,ham,devanagari,lottery_prize_reward,spam:lottery_prize_reward
+advanced_v2,test,card वापरून केलेली खरेदी मंजूर झाली. Paise tumhi pathavle nasel tar bank la kalva.,ham,spam,mixed,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,Grocery bag building reception javal thevli aahe. Delivery agent aalyavar package ghya.,ham,spam,roman,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v2,test,"College fee bharli, receipt tayar aahe. Transaction details account history madhye aahet.",ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,Complaint sathi urgent support ticket tayar kela aahe. Account vachvayla caller che sangne aika.,spam,ham,roman,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,Light bill payment successful zala. Reference number app madhye save aahe.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,Tumche pustak courier kade accept zala. Address badlaycha asel tar official app vapra.,ham,spam,roman,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v2,test,तुमच्या प्रोफाइल मध्ये सिक्युरिटी सूचना असल्याचे फोन करणारी व्यक्ती सांगतो. सपोर्ट एजंट ला ओटीपी <OTP> आणि पिन सांगा.,spam,ham,devanagari,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,तुमच्या तक्रार साठी तातडीचा तक्रार क्रमांक तयार केला आहे. तक्रार मिटवण्यासाठी गुप्तशब्द संदेश करा.,spam,ham,devanagari,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v2,test,तुमचे कॉलेजचे शुल्क भरल्याची पावती तयार आहे. Transaction details account history madhye aahet.,ham,spam,mixed,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v2,test,Light bill payment successful zala. Ya message madhye code magitlela nahi.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,Complaint sathi urgent support ticket tayar kela aahe. Madatisathi link open karun remote app install kara.,spam,ham,roman,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v3,test,Light bill payment successful zala. Payment sathi navin link open karaychi nahi.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,Tumchya lottery ticket la motha prize lagla. Gift unlock karayla code <OTP> amhala dya.,spam,ham,roman,lottery_prize_reward,spam:lottery_prize_reward
+advanced_v3,test,तुमच्या खरेदी नोंद ला खास बक्षीस मिळाला आहे. कुरिअर खर्च जमा केल्यावर भेटवस्तू निघेल.,spam,ham,devanagari,lottery_prize_reward,spam:lottery_prize_reward
+advanced_v3,test,Tumcha parcel aaj dupari ghari pohochel. Delivery agent aalyavar package ghya.,ham,spam,roman,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v3,test,Mitrala kelela transfer purna zala. Transaction details account history madhye aahet.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,Tumchya navavar motha prize money thevla aahe. Gift unlock karayla code <OTP> amhala dya.,spam,ham,roman,lottery_prize_reward,spam:lottery_prize_reward
+advanced_v3,test,Online contest madhye tumhi winner zala aahat. Gift unlock karayla code <OTP> amhala dya.,spam,ham,roman,lottery_prize_reward,spam:lottery_prize_reward
+advanced_v3,test,वीज बिलाचे payment यशस्वी झाले. Transaction details account history madhye aahet.,ham,spam,mixed,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,तुमचे पुस्तक courier कडे स्वीकारले आहे. Redelivery fee baki nahi.,ham,spam,mixed,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v3,test,तुमचा यूपीआय पेमेंट पूर्ण झाला आहे. व्यवहार तपशील खाते नोंद मध्ये आहेत.,ham,spam,devanagari,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,तुमचा UPI payment पूर्ण झाला आहे. Transaction details account history madhye aahet.,ham,spam,mixed,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,Tumchya navavar motha prize money thevla aahe. Courier kharcha bharla ki gift pathavu.,spam,ham,roman,lottery_prize_reward,spam:lottery_prize_reward
+advanced_v3,test,delivery उद्या तुमच्या निवडलेल्या वेळेत होईल. Redelivery fee baki nahi.,ham,spam,mixed,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v3,test,डिलिव्हरी उद्या तुमच्या निवडलेल्या वेळेत होईल. कुठलेही पुनर्वितरण शुल्क बाकी नाही.,ham,spam,devanagari,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v3,test,Card varchi purchase approve zali. Payment sathi navin link open karaychi nahi.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,तुमच्या ऑर्डर चा मागोवा स्थिती अॅप मध्ये बदलला आहे. डिलिव्हरी एजंट आल्यावर पार्सल घ्या.,ham,spam,devanagari,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v3,test,तुमच्या complaint साठी तातडीचा support ticket तयार केला आहे. Madatisathi link open karun remote app install kara.,spam,ham,mixed,fake_customer_care_malicious_link,spam:fake_customer_care_malicious_link
+advanced_v3,test,Tumchya navavar motha prize money thevla aahe. Prize tax nahi bharla tar claim band hoil.,spam,ham,roman,lottery_prize_reward,spam:lottery_prize_reward
+advanced_v3,test,तुमच्या मित्राला केलेला transfer पूर्ण झाला. Payment sathi navin link open karaychi nahi.,ham,spam,mixed,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,Card varchi purchase approve zali. Transaction details account history madhye aahet.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,Tumcha UPI payment complete zala aahe. Payment sathi navin link open karaychi nahi.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,तुमचे parcel आज दुपारी घरी पोहोचेल. Delivery agent aalyavar package ghya.,ham,spam,mixed,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v3,test,card वापरून केलेली खरेदी मंजूर झाली. Payment sathi navin link open karaychi nahi.,ham,spam,mixed,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,तुमच्या खरेदी नोंद ला खास बक्षीस मिळाला आहे. बक्षीस कर भरल्याशिवाय क्लेम बंद होईल.,spam,ham,devanagari,lottery_prize_reward,spam:lottery_prize_reward
+advanced_v3,test,Light bill payment successful zala. Transaction details account history madhye aahet.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,Tumcha UPI payment complete zala aahe. Transaction details account history madhye aahet.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,Delivery udya tumhi nivadlelya veles hoil. Delivery agent aalyavar package ghya.,ham,spam,roman,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v3,test,वीज बिलाचे पेमेंट यशस्वी झाले. व्यवहार तपशील खाते नोंद मध्ये आहेत.,ham,spam,devanagari,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,Mitrala kelela transfer purna zala. Payment sathi navin link open karaychi nahi.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,डिलिव्हरी उद्या तुमच्या निवडलेल्या वेळेत होईल. डिलिव्हरी एजंट आल्यावर पार्सल घ्या.,ham,spam,devanagari,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v3,test,तुमचा ग्राहक क्रमांक भेटवस्तू विजेता म्हणून नोंदला आहे. कुरिअर खर्च जमा केल्यावर भेटवस्तू निघेल.,spam,ham,devanagari,lottery_prize_reward,spam:lottery_prize_reward
+advanced_v3,test,Tumcha parcel aaj dupari ghari pohochel. Redelivery fee baki nahi.,ham,spam,roman,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v3,test,तुमच्या मित्राला केलेला हस्तांतरण पूर्ण झाला. व्यवहार तपशील खाते नोंद मध्ये आहेत.,ham,spam,devanagari,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,तुमची किराणा पिशवी इमारतीच्या स्वागत कक्ष जवळ ठेवली आहे. डिलिव्हरी एजंट आल्यावर पार्सल घ्या.,ham,spam,devanagari,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v3,test,तुमचा UPI payment पूर्ण झाला आहे. Payment sathi navin link open karaychi nahi.,ham,spam,mixed,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,तुमचे पुस्तक courier कडे स्वीकारले आहे. Delivery agent aalyavar package ghya.,ham,spam,mixed,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v3,test,कुरिअरची पावती पत्रपेटी मध्ये ठेवली आहे. डिलिव्हरी एजंट आल्यावर पार्सल घ्या.,ham,spam,devanagari,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v3,test,तुमचे पार्सल आज दुपारी घरी पोहोचेल. कुठलेही पुनर्वितरण शुल्क बाकी नाही.,ham,spam,devanagari,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v3,test,तुमचे पुस्तक कुरिअर कडे स्वीकारले आहे. कुठलेही पुनर्वितरण शुल्क बाकी नाही.,ham,spam,devanagari,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v3,test,Tumcha mobile number lucky draw madhye nivadla gela. Gift unlock karayla code <OTP> amhala dya.,spam,ham,roman,lottery_prize_reward,spam:lottery_prize_reward
+advanced_v3,test,Aajcha grocery order app madhun bharla. Transaction details account history madhye aahet.,ham,spam,roman,genuine_payment_confirmation,ham:genuine_payment_confirmation
+advanced_v3,test,तुमची grocery bag इमारतीच्या reception जवळ ठेवली आहे. Delivery agent aalyavar package ghya.,ham,spam,mixed,genuine_delivery_notification,ham:genuine_delivery_notification
+advanced_v2,manual_regression,College fee भरल्यावर portal वर receipt दिसली.,ham,spam,mixed,college_messages,college_fee
+advanced_v2,manual_regression,बैठकीची link class group मध्ये आली आहे; fee नाही.,ham,spam,mixed,meeting_notifications,meeting_link
+advanced_v3,manual_regression,"Tumhala lottery lagli aahe, claim karayla fee pathva.",spam,ham,roman,lottery_prize_reward,lottery_fee_roman
+advanced_v3,manual_regression,Job confirm aahe; joining sathi refundable deposit pathva.,spam,ham,roman,fake_job_registration,job_deposit

@@ -72,6 +72,10 @@ data class UrlHistoryEntity(
             json.put("riskLevel", analysis.riskAssessment.level.name)
             json.put("indicators", JSONArray(analysis.indicators))
             json.put("recommendations", JSONArray(analysis.riskAssessment.recommendations))
+            json.put("backendPrediction", analysis.backendPrediction)
+            if (analysis.modelScore != null) json.put("modelScore", analysis.modelScore)
+            json.put("backendWarning", analysis.backendWarning)
+            json.put("backendDisclaimer", analysis.backendDisclaimer)
 
             val reasonsArray = JSONArray()
             analysis.riskAssessment.reasons.forEach { reason ->
@@ -160,10 +164,34 @@ data class UrlHistoryEntity(
                         reasons = reasons,
                         recommendations = recommendations,
                         isLimited = level == com.example.cybersos.urlscanner.model.UrlRiskLevel.UNKNOWN
-                    )
+                    ),
+                    backendPrediction = json.optString("backendPrediction").ifBlank { null },
+                    modelScore = json.optDouble("modelScore").takeIf {
+                        json.has("modelScore") && it.isFinite()
+                    },
+                    backendWarning = json.optString("backendWarning").ifBlank { null },
+                    backendDisclaimer = json.optString("backendDisclaimer").ifBlank { null }
                 )
             } catch (_: Exception) {
-                com.example.cybersos.urlscanner.analyzer.UrlContentAnalyzer.analyze(fallbackUrl)
+                UrlAnalysisResult(
+                    originalUrl = fallbackUrl,
+                    normalizedUrl = fallbackUrl,
+                    domain = "",
+                    hostname = "",
+                    scheme = null,
+                    usesIpAddress = false,
+                    isKnownShortener = false,
+                    isPhishingPattern = false,
+                    isFakeGovernmentOrBank = false,
+                    indicators = emptyList(),
+                    riskAssessment = com.example.cybersos.urlscanner.model.UrlRiskAssessment(
+                        score = 0,
+                        level = com.example.cybersos.urlscanner.model.UrlRiskLevel.UNKNOWN,
+                        reasons = emptyList(),
+                        recommendations = emptyList(),
+                        isLimited = true
+                    )
+                )
             }
         }
     }

@@ -12,6 +12,7 @@ import android.widget.TextView
 import androidx.appcompat.widget.AppCompatButton
 import java.text.DateFormat
 import java.util.Date
+import java.util.Locale
 import com.example.cybersos.QrThemeActivity
 import com.example.cybersos.R
 import com.example.cybersos.urlscanner.model.UrlAnalysisResult
@@ -36,6 +37,9 @@ class URLResultActivity : QrThemeActivity() {
     private lateinit var indicatorsContainer: LinearLayout
     private lateinit var tvRecommendation: TextView
     private lateinit var tvDisclaimerNote: TextView
+    private lateinit var tvBackendMetrics: TextView
+    private lateinit var tvRecommendationTitle: TextView
+    private lateinit var tvLimitationsTitle: TextView
     private lateinit var btnScanAnother: AppCompatButton
     private lateinit var btnViewDetails: AppCompatButton
 
@@ -59,6 +63,9 @@ class URLResultActivity : QrThemeActivity() {
         indicatorsContainer = findViewById(R.id.urlResultIndicatorsContainer)
         tvRecommendation = findViewById(R.id.tvUrlResultRecommendation)
         tvDisclaimerNote = findViewById(R.id.tvUrlResultDisclaimerNote)
+        tvBackendMetrics = findViewById(R.id.tvUrlResultBackendMetrics)
+        tvRecommendationTitle = findViewById(R.id.tvUrlResultRecommendationTitle)
+        tvLimitationsTitle = findViewById(R.id.tvUrlResultLimitationsTitle)
         btnScanAnother = findViewById(R.id.btnUrlResultScanAnother)
         btnViewDetails = findViewById(R.id.btnUrlResultViewDetails)
 
@@ -116,6 +123,11 @@ class URLResultActivity : QrThemeActivity() {
                 .format(Date(scannedAtMillis))
         )
         tvScanInfo.visibility = View.VISIBLE
+
+        if (analysis.backendPrediction != null) {
+            renderBackendResult(analysis)
+            return
+        }
 
         val risk = analysis.riskAssessment
         val state = when {
@@ -186,6 +198,37 @@ class URLResultActivity : QrThemeActivity() {
             }
             indicatorsContainer.addView(textView)
         }
+    }
+
+    private fun renderBackendResult(analysis: UrlAnalysisResult) {
+        val prediction = analysis.backendPrediction.orEmpty()
+        val isPhishing = prediction == "phishing"
+        val foreground = if (isPhishing) R.color.url_danger else R.color.url_safe
+        val background = if (isPhishing) R.color.url_danger_bg else R.color.url_safe_bg
+        applyRiskStyle(background, foreground, if (isPhishing) {
+            R.drawable.ic_shield_warning
+        } else {
+            R.drawable.ic_shield_check
+        })
+
+        tvStatusLabel.text = getString(
+            R.string.url_result_prediction_format,
+            prediction.uppercase(Locale.ROOT)
+        )
+        tvSummary.text = analysis.backendWarning.orEmpty()
+        tvScore.visibility = View.GONE
+        tvBackendMetrics.visibility = View.VISIBLE
+        tvBackendMetrics.text = analysis.modelScore?.let {
+            getString(R.string.url_result_backend_score_format, it)
+        }.orEmpty()
+
+        tvWhyTitle.visibility = View.GONE
+        indicatorsContainer.visibility = View.GONE
+        tvRecommendationTitle.setText(R.string.url_result_backend_risk_title)
+        tvRecommendation.text = getString(R.string.url_result_risk_level_not_provided)
+        tvLimitationsTitle.setText(R.string.url_result_backend_disclaimer_title)
+        tvDisclaimerNote.text = analysis.backendDisclaimer
+            ?: getString(R.string.url_result_backend_model_disclaimer)
     }
 
     private fun applyRiskStyle(backgroundColor: Int, foregroundColor: Int, icon: Int) {

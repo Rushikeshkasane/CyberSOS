@@ -1,0 +1,23 @@
+{
+  "version": "multilingual_v2",
+  "selected_variant": "char_tfidf",
+  "selected_title": "Character TF-IDF",
+  "scam_threshold": 0.93,
+  "classes": {
+    "0": "Legitimate",
+    "1": "Scam / Fraud"
+  },
+  "preprocessing": "TF-IDF fitted only on grouped training partition",
+  "input": "text only",
+  "metadata_excluded_from_features": [
+    "label",
+    "language",
+    "category",
+    "source",
+    "scenario_id",
+    "split_group"
+  ],
+  "threshold_tuned_on": "source/scenario-grouped validation split",
+  "test_used_for_model_selection": false,
+  "general_spam_mapped_to_scam": false
+}

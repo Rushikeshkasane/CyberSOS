@@ -1,0 +1,112 @@
+{
+  "builder_name": "json",
+  "citation": "",
+  "config_name": "default",
+  "dataset_name": "scamshield-dataset",
+  "dataset_size": 21963647,
+  "description": "",
+  "download_size": 46312358,
+  "features": {
+    "id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "text": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "language": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "source_dataset": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "is_scam": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "head1_social_engineering": {
+      "urgency": {
+        "dtype": "int64",
+        "_type": "Value"
+      },
+      "fear": {
+        "dtype": "int64",
+        "_type": "Value"
+      },
+      "authority_impersonation": {
+        "dtype": "int64",
+        "_type": "Value"
+      },
+      "reward_bait": {
+        "dtype": "int64",
+        "_type": "Value"
+      },
+      "financial_pressure": {
+        "dtype": "int64",
+        "_type": "Value"
+      }
+    },
+    "head2_scam_intent": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "split_group": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "metadata": {
+      "has_url": {
+        "dtype": "bool",
+        "_type": "Value"
+      },
+      "has_phone": {
+        "dtype": "bool",
+        "_type": "Value"
+      },
+      "has_otp": {
+        "dtype": "bool",
+        "_type": "Value"
+      },
+      "has_upi": {
+        "dtype": "bool",
+        "_type": "Value"
+      },
+      "has_amount": {
+        "dtype": "bool",
+        "_type": "Value"
+      }
+    }
+  },
+  "homepage": "",
+  "license": "",
+  "size_in_bytes": 68276005,
+  "splits": {
+    "train": {
+      "name": "train",
+      "num_bytes": 17852769,
+      "num_examples": 69286,
+      "dataset_name": "scamshield-dataset"
+    },
+    "validation": {
+      "name": "validation",
+      "num_bytes": 2048627,
+      "num_examples": 8192,
+      "dataset_name": "scamshield-dataset"
+    },
+    "test": {
+      "name": "test",
+      "num_bytes": 2062251,
+      "num_examples": 8202,
+      "dataset_name": "scamshield-dataset"
+    }
+  },
+  "version": {
+    "version_str": "0.0.0",
+    "major": 0,
+    "minor": 0,
+    "patch": 0
+  }
+}

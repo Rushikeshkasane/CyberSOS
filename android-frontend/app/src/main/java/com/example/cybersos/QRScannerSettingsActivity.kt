@@ -127,6 +127,9 @@ class QRScannerSettingsActivity : QrThemeActivity() {
         findViewById<AppCompatButton>(R.id.btnQrSettingsAbout).setOnClickListener {
             showAboutDialog()
         }
+        findViewById<AppCompatButton>(R.id.btnQrSettingsLogout).setOnClickListener {
+            AuthSessionController.confirmLogout(this)
+        }
 
         lifecycleScope.launch {
             try {

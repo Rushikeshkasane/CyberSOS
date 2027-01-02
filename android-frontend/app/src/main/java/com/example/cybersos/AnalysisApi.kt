@@ -1,4 +1,4 @@
-package com.example.cybersos
+﻿package com.example.cybersos
 
 import org.json.JSONArray
 import org.json.JSONException
@@ -35,6 +35,13 @@ internal data class QrAnalysisApiResponse(
     val recommendation: String
 )
 
+internal data class UrlAnalysisResult(
+    val url: String,
+    val predictedClass: String,
+    val modelScore: Double,
+    val warning: String,
+    val disclaimer: String
+)
 internal class AnalysisApi(
     private val baseUrl: String,
     private val transport: AnalysisTransport = UrlConnectionAnalysisTransport(baseUrl)
@@ -47,7 +54,7 @@ internal class AnalysisApi(
         }
 
         val requestBody = JSONObject().put("message", normalizedMessage).toString()
-        val response = transport.post("/analyze", requestBody)
+        val response = transport.post("/api/analyze-sms/", requestBody)
         if (response.statusCode !in 200..299) {
             throw BackendApiException(
                 response.statusCode,
@@ -56,6 +63,102 @@ internal class AnalysisApi(
             )
         }
         return AnalysisResponseParser.parse(response.body, normalizedMessage)
+    }
+    fun analyzeUrl(url: String): UrlAnalysisResult {
+    val normalizedUrl = url.trim()
+    require(normalizedUrl.isNotEmpty()) { "URL cannot be empty." }
+    require(normalizedUrl.length <= 2048) {
+        "URL cannot be longer than 2048 characters."
+    }
+
+    val uri = try {
+        java.net.URI(normalizedUrl)
+    } catch (e: java.net.URISyntaxException) {
+        throw IllegalArgumentException("Enter a valid HTTP or HTTPS URL.", e)
+    }
+
+    val scheme = uri.scheme?.lowercase(Locale.ROOT)
+    require(scheme == "http" || scheme == "https") {
+        "Only HTTP and HTTPS URLs are supported."
+    }
+    require(uri.isAbsolute && !uri.isOpaque && !uri.host.isNullOrBlank()) {
+        "Enter a valid absolute HTTP or HTTPS URL."
+    }
+    require(uri.port == -1 || uri.port in 1..65535) {
+        "URL contains an invalid port."
+    }
+
+    val requestBody = JSONObject()
+        .put("url", normalizedUrl)
+        .toString()
+
+    val response = transport.post("/api/analyze-url/", requestBody)
+
+    if (response.statusCode !in 200..299) {
+        throw BackendApiException(
+            response.statusCode,
+            AnalysisResponseParser.errorMessage(response.body)
+                ?: "URL analyzer returned HTTP ${response.statusCode}."
+        )
+    }
+
+    val json = try {
+        JSONObject(response.body)
+    } catch (e: JSONException) {
+        throw InvalidAnalysisResponseException(
+            "URL analysis response was not a JSON object.",
+            e
+        )
+    }
+
+    if (json.opt("success") != true) {
+        throw InvalidAnalysisResponseException(
+            "URL analysis was not successful."
+        )
+    }
+
+    val returnedUrl = requiredUrlString(json, "url")
+    if (returnedUrl != normalizedUrl) {
+        throw InvalidAnalysisResponseException(
+            "URL analysis response did not match the submitted URL."
+        )
+    }
+
+    val predictedClass = requiredUrlString(json, "predicted_class")
+        .lowercase(Locale.ROOT)
+
+    if (predictedClass !in setOf("phishing", "legitimate")) {
+        throw InvalidAnalysisResponseException(
+            "Unknown URL classification."
+        )
+    }
+
+    val scoreValue = json.opt("model_score")
+    val modelScore = (scoreValue as? Number)?.toDouble()
+
+    if (modelScore == null || !modelScore.isFinite() ||
+        modelScore !in 0.0..1.0
+    ) {
+        throw InvalidAnalysisResponseException(
+            "Model score must be between 0 and 1."
+        )
+    }
+
+    return UrlAnalysisResult(
+        url = returnedUrl,
+        predictedClass = predictedClass,
+        modelScore = modelScore,
+        warning = requiredUrlString(json, "warning"),
+        disclaimer = requiredUrlString(json, "disclaimer")
+    )
+}
+
+    private fun requiredUrlString(json: JSONObject, field: String): String {
+        val value = json.opt(field)
+        return (value as? String)?.trim()?.takeIf { it.isNotEmpty() }
+            ?: throw InvalidAnalysisResponseException(
+                "Required URL response field '$field' is missing."
+            )
     }
 
     fun analyzeQr(payload: String, payloadType: String): QrAnalysisApiResponse {
@@ -210,9 +313,11 @@ internal object AnalysisResponseParser {
         return AnalysisResult(
             riskLevel = riskLevel,
             assessment = optionalString(json, "message")
+                ?: optionalString(json, "user_message")
                 ?: "The analyzer completed without returning a summary.",
             reasons = reasons,
             recommendedAction = optionalString(json, "recommended_action")
+                ?: optionalString(json, "recommendation")
                 ?: "Use caution and verify unexpected requests through an official channel.",
             receivedText = receivedText,
             analysisStatus = optionalString(json, "analysis_status")
@@ -250,3 +355,24 @@ internal class BackendApiException(
     val responseCode: Int,
     message: String
 ) : Exception(message)
+
+internal fun networkFailureMessage(
+    endpoint: String,
+    error: IOException
+): String {
+    return when (error) {
+        is java.net.ConnectException ->
+            "Cannot connect to the backend at $endpoint. Check that Flask is running and, for a physical Android device, verify ADB reverse is configured."
+
+        is java.net.SocketTimeoutException ->
+            "The backend request timed out while connecting to $endpoint. Check the backend and your connection."
+
+        else ->
+            "Network error while contacting $endpoint: ${
+                error.message ?: "Unknown network failure."
+            }"
+    }
+}
+
+
+
